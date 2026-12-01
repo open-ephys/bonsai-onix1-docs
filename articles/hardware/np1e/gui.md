@@ -55,7 +55,7 @@ enabled.
 
 In addition to the absolute number of channels, there are other restrictions in place regarding
 which combinations of electrodes can be enabled at any given time. Specifically, in the
-<xref:OpenEphys.Onix1.NeuropixelsV1Electrode> there is a `Channel` property which defines the
+NeuropixelsV1Electrode there is a `Channel` property which defines the
 channel index of an electrode. Across the entire probe, no two electrodes that share the same
 `Channel` can be simultaneously enabled. 
 
@@ -221,7 +221,7 @@ combinations defined [above](#channel-constraints).
 Below is a list of available channel presets:
 - Bank [A | B | C]
     - Enables all electrodes in the chosen bank
-    - To learn more about banks, check out <xref:OpenEphys.Onix1.NeuropixelsV1Bank>.
+    - To learn more about banks, check out NeuropixelsV1Bank.
 - Single Column
     - Enables all even electrodes on Bank A, then all odd electrodes on Bank B
 - Tetrodes

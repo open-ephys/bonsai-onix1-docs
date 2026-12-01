@@ -58,7 +58,7 @@ enabled.
 
 In addition to the absolute number of channels, there are other restrictions in place regarding
 which combinations of electrodes can be enabled at any given time. Specifically, in the
-<xref:OpenEphys.Onix1.NeuropixelsV2Electrode> there is a `Channel` property which defines
+NeuropixelsV2Electrode there is a `Channel` property which defines
 the channel index of an electrode. Across the entire probe, no two electrodes that share the same
 `Channel` can be simultaneously enabled. 
 
@@ -152,8 +152,8 @@ automatically filled in with values found in the calibration file.
 Underneath the probe calibration filepath, there is a dropdown menu for choosing the reference for
 all channels. For possible values and a brief description of what they correspond to, check out the
 reference page for 
-[quad-shank](xref:OpenEphys.Onix1.NeuropixelsV2QuadShankReference) and
-[single-shank](xref:OpenEphys.Onix1.NeuropixelsV2SingleShankReference) probes.
+quad-shank and
+single-shank probes.
 
 <p align="center">
   <img src="../../../images/neuropixelsv2e-gui-tut/headstage-reference.png" width="320" height="800">
@@ -175,7 +175,7 @@ indicating that a channel preset is no longer selected.
 #### Quad-shank probe presets:
 - Shank N Bank [A | B | C | D]
     - Enables all electrodes in the chosen bank on shank N
-    - To learn more about the banks along each shank, check out the <xref:OpenEphys.Onix1.NeuropixelsV2Bank> page.
+    - To learn more about the banks along each shank, check out the NeuropixelsV2Bank page.
 - All Shanks N_M
     - Enables all electrodes starting at shank index N up to shank index M across all four shanks
 
@@ -194,9 +194,8 @@ the data again, matching the data recorded by the Open Ephys GUI or other hardwa
 
 ### Selecting probe type
 
-A dropdown menu allows you choose between a
-[quad-shank](xref:OpenEphys.Onix1.NeuropixelsV2QuadShankProbeConfiguration) probe, and a
-[single-shank](xref:OpenEphys.Onix1.NeuropixelsV2SingleShankProbeConfiguration) probe. 
+A dropdown menu allows you choose between a quad-shank probe, and a single-shank
+probe. 
 
 <p align="center">
   <img src="../../../images/neuropixelsv2e-gui-tut/headstage-choose-probe-type.png" width="320" height="800">
