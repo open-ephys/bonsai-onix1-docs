@@ -7,7 +7,7 @@ title: Using Long Tethers
 > Setting `PortVoltage` manually turns off automatic voltage discovery. The value you enter is
 > applied to the headstage port as-is. Except for the UCLA Miniscope V4, which rejects values above
 > 6.0 V, the library does not check whether a manual value is safe for the connected headstage.
-> Too high a voltage can permanently damage a headstage.
+> Excessive voltage can permanently damage a headstage.
 
 > [!WARNING]
 > The voltage that reaches the headstage depends on tether length and on how much current the
@@ -81,7 +81,7 @@ larger than the search range can make up for.
 
 1. Check the link and the voltage at the headstage. The link is locked when the port's LED on the
    breakout board is purple. Measure the DC voltage at the headstage as described on the
-   [Tether Voltage](https://open-ephys.github.io/onix-docs/Hardware%20Guide/Headstages/tether-voltage.html)
+   [Tether Voltage](https://open-ephys.github.io/onix-docs/Hardware%20Guide/Headstages/tether-voltage.html#measuring-headstage-voltage)
    page. If the link is stable and the voltage is within the headstage's required range, you are
    done.
 
