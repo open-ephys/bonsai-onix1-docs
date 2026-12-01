@@ -59,7 +59,9 @@ Download and install [git](https://git-scm.com/downloads) if it is not installed
 
 ## Build Documentation Locally
 
-To build the docs and serve locally, run in PowerShell:
+As of [e17bbd3](https://github.com/bonsai-rx/docfx-tools/commit/e17bbd36822b670bbf8888fd949a9a4780d4ca53), the workflow SVG export script in the docfx-tools submodule requires [PowerShell 7.4+](https://learn.microsoft.com/powershell/scripting/install/install-powershell).
+Run `build.ps1` with `pwsh` (not `powershell` which launches the older Windows
+PowerShell 5.1).
 
 ``` console
 ./build.ps1 --serve
