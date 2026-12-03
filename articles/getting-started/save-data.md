@@ -1,29 +1,28 @@
 ---
-uid: write-data
-title: Writing Data
+uid: save-data
+title: Saving Data
 ---
 
 In Bonsai, data is saved by passing it to a node that writes a specific data
 type to a particular file format. These nodes are [sink
 operators](https://bonsai-rx.org/docs/articles/operators.html#sink) that are
-conventionally suffixed with "Writer". This article starts with
+typically suffixed with "Writer". This article starts with
 <xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter>, the recommended writer
 for saving ONIX data, and then covers Bonsai's more general-purpose writers.
 
 ## DataFrameWriter
 
-<xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> is part of the
-OpenEphys.Onix1 package and is built specifically for writing ONIX data. It
+<xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> is built specifically for writing ONIX data. It
 accepts streams of [ONIX data frames](xref:data-elements), which almost every
 [ONIX data source operator](xref:datasource) produces. For example,
 <xref:OpenEphys.Onix1.AnalogInput> produces
 [AnalogInputDataFrames](xref:OpenEphys.Onix1.AnalogInputDataFrame), and
 <xref:OpenEphys.Onix1.MemoryMonitorData> produces
 [MemoryMonitorDataFrames](xref:OpenEphys.Onix1.MemoryMonitorDataFrame).
-Because of this, `DataFrameWriter` can connect directly to both:
+Because of this, `DataFrameWriter` can connect directly to both of these frame sources:
 
 ::: workflow
-![DataFrameWriter saving analog input and memory monitor data](../../workflows/getting-started/write-data/data-frame-writer.bonsai)
+![DataFrameWriter saving analog input and memory monitor data](../../workflows/getting-started/save-data/data-frame-writer.bonsai)
 :::
 
 Each `DataFrameWriter` saves everything from its respective data source,
@@ -34,27 +33,41 @@ usage with examples and shows how to load and plot Arrow files in Python.
 
 ## MatrixWriter
 
-<xref:Bonsai.Dsp.MatrixWriter> was the recommended way to save
-high-bandwidth ONIX data (such as analog data and ephys data) before
-`DataFrameWriter` was introduced. It writes [Mats](xref:OpenCV.Net.Mat) and
-single values or arrays of any [unmanaged
+<xref:Bonsai.Dsp.MatrixWriter> is a general-purpose writer from the Bonsai.Dsp
+package. It accepts [Mats](xref:OpenCV.Net.Mat), arrays, and single values of
+any [unmanaged
 type](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/unmanaged-types)
-(such as `int`, `double`, or `byte`) to a flat binary file exactly as it
-receives them, with no header and no information about the data type or shape.
-To save ONIX data, you would first have to [select the
-members](xref:visualize-data#select-data-members):
+(such as `int`, `double`, or `byte`), and appends the bytes of each element to a
+[flat binary file](https://en.wikipedia.org/wiki/Binary_file) exactly as it
+receives them. The file has no header: it holds
+only the data, with nothing to say what type it is or how it is shaped.
+
+`MatrixWriter` is the right choice for:
+- **Data that is not an ONIX data frame.** `DataFrameWriter` only accepts
+  [ONIX data frames](xref:data-elements). The output of a processing step,
+  such as a filtered `Mat` from Bonsai.Dsp, or a value computed in the
+  workflow, such as the camera sync times in the [video
+  alignment example](#example-aligning-video-with-onix-data) below, has to be saved with another
+  writer.
+- **The simplest possible file.** Any language can read a flat binary file with
+  one call, such as `numpy.fromfile` in Python or `fread` in MATLAB, without an
+  extra library.
+
+To save part of an ONIX data frame with `MatrixWriter`, [select the
+member](xref:visualize-data#select-data-members) to save and connect a
+`MatrixWriter` to each one:
 
 ::: workflow
-![MatrixWriter saving analog input data and clock values](../../workflows/getting-started/write-data/matrix-writer.bonsai)
+![MatrixWriter saving analog input data and clock values](../../workflows/getting-started/save-data/matrix-writer.bonsai)
 :::
 
-To load a file, you need to know its data type, number of channels (which are
-both listed on each data frame's [API page](xref:data-elements)), and how the
-[Layout](xref:Bonsai.Dsp.MatrixWriter.Layout) property is set. In the workflow
-above, `AnalogInput` with `DataType` set to `S16` produces 16-bit integers for
-12 channels, and `Clock` values are 64-bit unsigned integers. Both writers are
-set to use the default `ColumnMajor` layout. Loading in Python might look
-something like:
+To load the files, you need to know each one's data type and channel count
+(both are listed on each data frame's [API page](xref:data-elements)), and how
+the [Layout](xref:Bonsai.Dsp.MatrixWriter.Layout) property was set. In the
+workflow above, `AnalogInput` with `DataType` set to `S16` produces 16-bit
+integers for 12 channels, `Clock` values are 64-bit unsigned integers, and both
+writers use the default `ColumnMajor` layout, which interleaves the channels
+sample by sample:
 
 ```python
 import numpy as np
@@ -63,14 +76,19 @@ analog_data = np.fromfile("analog-data_0.raw", dtype=np.int16).reshape(-1, 12)
 analog_clock = np.fromfile("analog-clock_0.raw", dtype=np.uint64)
 ```
 
-`MatrixWriter` has minimal overhead and works with any unmanaged type. However:
-- There is no option for compression.
-- Loading data requires a priori knowledge of how the data is structured.
-  Loading with the wrong data type, channel count, or layout produces nonsense.
-- For the purpose of saving ONIX data, using `MatrixWriter` can result in a more
-  bloated workflow and a more complex file structure since each member of a data
-  frame requires its own `MatrixWriter` node, each of which writes to a separate
-  file.
+Compared with `DataFrameWriter`, saving ONIX data with `MatrixWriter` has
+these drawbacks:
+- **The files do not describe themselves.** `DataFrameWriter` stores the name
+  and type of every column in the file. A `MatrixWriter` file must be read with
+  the right data type, channel count, and layout, which have to be recorded
+  somewhere else. A wrong guess still loads without error, but the values are
+  meaningless.
+- **One file per member.** `DataFrameWriter` writes every member of a data frame,
+  including `Clock`, `HubClock`, and each channel, to named columns in one file.
+  With `MatrixWriter`, each member needs its own selector, writer node, and file,
+  and these files have to be kept together and matched up when loading.
+- **No compression.** `DataFrameWriter` can compress its files losslessly with
+  [Zstandard](https://github.com/facebook/zstd).
 
 ## CsvWriter
 
@@ -89,7 +107,7 @@ along with the acquisition clock frequency and block sizes of the
 <xref:OpenEphys.Onix1.MemoryMonitorDataFrame>.
 
 ::: workflow
-![CsvWriter saving acquisition metadata and memory monitor data](../../workflows/getting-started/write-data/csv-writer.bonsai)
+![CsvWriter saving acquisition metadata and memory monitor data](../../workflows/getting-started/save-data/csv-writer.bonsai)
 :::
 
 Loading in Python might look something like:
@@ -116,21 +134,16 @@ when possible.
 
 ## VideoWriter
 
-Bonsai has two `VideoWriter` operators, one from [Bonsai.Vision](#bonsaivision)
-and one from [Bonsai.FFmpeg](#bonsaiffmpeg). Both accept
-<xref:OpenCV.Net.IplImage> elements, such as the output of a
-<xref:Bonsai.Vision.CameraCapture> node streaming from a USB camera, or the
-`Image` member of a <xref:OpenEphys.Onix1.UclaMiniscopeV4CameraFrame>. Video
-files written by either node with a supported codec can be viewed in most
-mainstream video players such as [VLC](https://www.videolan.org/vlc/).
-
-### Bonsai.Vision
-
-The following workflow uses <xref:Bonsai.Vision.VideoWriter> from the
-[Bonsai.Vision](xref:Bonsai.Vision) package:
+<xref:Bonsai.Vision.VideoWriter>, from the [Bonsai.Vision](xref:Bonsai.Vision)
+package, writes <xref:OpenCV.Net.IplImage> elements to a video file. Its input
+can be, for example, the output of a <xref:Bonsai.Vision.CameraCapture> node
+streaming from a USB camera, or the `Image` member of a
+<xref:OpenEphys.Onix1.UclaMiniscopeV4CameraFrame>. Files written with a
+supported codec play in most video players, such as
+[VLC](https://www.videolan.org/vlc/).
 
 ::: workflow
-![Bonsai.Vision VideoWriter saving webcam video](../../workflows/getting-started/write-data/vision-video-writer.bonsai)
+![Bonsai.Vision VideoWriter saving webcam video](../../workflows/getting-started/save-data/vision-video-writer.bonsai)
 :::
 
 `VideoWriter` doesn't need to know the frame size in advance. It takes the size
@@ -143,47 +156,33 @@ used to encode the video:
 - `DIB ` (with a single trailing space): no compression
 - `Y800`: no compression, 8-bit greyscale only, suitable for miniscope video
 
-### Bonsai.FFmpeg
+For finer control over encoding, see the Bonsai.FFmpeg `VideoWriter` under
+[Other writers](#other-writers).
 
-The following workflow uses `VideoWriter` from the
-[Bonsai.FFmpeg](https://github.com/bonsai-rx/ffmpeg) package, which streams
-frames to [FFmpeg](https://ffmpeg.org/), a general-purpose command-line program
-for encoding/decoding video and audio. FFmpeg must be installed separately and
-added to your system's `PATH` before it can be used in Bonsai. Its
-`OutputArguments` property is passed to FFmpeg as-is, giving more precise
-control over encoding than the Bonsai.Vision writer.
+## Example: aligning video with ONIX data
 
-::: workflow
-![Bonsai.FFmpeg VideoWriter saving webcam video](../../workflows/getting-started/write-data/ffmpeg-video-writer.bonsai)
-:::
+A real recording usually needs several of these writers, each saving the data
+it suits. This example records video that can be aligned with ONIX data.
 
-This writer is intended for more advanced purposes and requires familiarity with
-[FFmpeg](https://ffmpeg.org/ffmpeg.html). Test your settings and verify the
-output before using this writer to save experimental data. For example, `-c:v
-ffv1 -pix_fmt gray -bits_per_raw_sample 8` saves 8-bit greyscale video with
-lossless compression, which is suitable for [UCLA Miniscope
-v4](xref:ucla-miniscope-v4_camera) data.
-
-## Saving video sync data
-
-> [!TIP]
-> Most scientific cameras output a sync signal. This can be connected to one of
-> the breakout board's [digital inputs](xref:breakout_digital-inputs) to
-> timestamp each pulse with ONIX's precise hardware clock, the same clock used
-> for ephys and all other ONIX data. This allows you to align each video frame
-> on the same timeline as the rest of your recording.
-
-The following workflow combines all methods of writing data discussed thus far
-into one workflow. It assumes that the camera's sync signal is connected to
-digital input 0 and that the camera produces a frame for every rising edge in
-that signal. It writes raw
-[DigitalInputDataFrames](xref:OpenEphys.Onix1.DigitalInputDataFrame) using
-`DataFrameWriter`, `Clock` values of the sync signal's rising edges using
-`MatrixWriter`, timestamped acquisition parameters using `CsvWriter`, and video
-data using `Bonsai.Vision.VideoWriter`:
+Most scientific cameras output a sync signal that pulses once per frame.
+Connecting it to one of the breakout board's [digital
+inputs](xref:breakout_digital-inputs) timestamps each pulse with the ONIX
+acquisition clock, the same clock that timestamps ephys and all other ONIX
+data, so each video frame can be placed on the same timeline as the rest of the
+recording. The workflow below assumes that the sync signal is connected to
+digital input 0 and that the camera captures one frame for each rising edge.
+It saves:
+- the video, with `Bonsai.Vision.VideoWriter`
+- every [DigitalInputDataFrame](xref:OpenEphys.Onix1.DigitalInputDataFrame),
+  with `DataFrameWriter`
+- the `Clock` value of each rising edge of the sync signal, one per video frame,
+  with `MatrixWriter`, because these values are computed in the workflow and are
+  not data frames
+- the time the workflow started and the acquisition parameters, with
+  `CsvWriter`
 
 ::: workflow
-![Saving webcam video, digital input data, timestamped acquisition parameters, and the clock values of camera sync pulses](../../workflows/getting-started/write-data/video-sync.bonsai)
+![Saving webcam video, digital input data, timestamped acquisition parameters, and the clock values of camera sync pulses](../../workflows/getting-started/save-data/video-sync.bonsai)
 :::
 
 The `DataFrameWriter` saves every change on the digital input port, along with
@@ -216,6 +215,10 @@ above:
   <xref:OpenCV.Net.IplImage> to a flat binary file, like `MatrixWriter` does for
   `Mats`.
 - <xref:Bonsai.Audio.AudioWriter> writes `Mats` of samples to a `.wav` file.
+- `VideoWriter` from the [Bonsai.FFmpeg](https://github.com/bonsai-rx/ffmpeg)
+  package gives finer control over how video is saved than the Bonsai.Vision
+  `VideoWriter` by exposing [FFmpeg](https://ffmpeg.org/)'s encoding options
+  directly.
 
 ## Next steps
 

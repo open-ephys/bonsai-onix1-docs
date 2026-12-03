@@ -96,4 +96,4 @@ For example, the MatVisualizer allows configuration of:
 > produces a sequence of compatible data. The visualizer window can be opened by
 > double-clicking the visualizer node instead of the preceding data node.
 
-Now that you can visualize data, the next step is to [save it](xref:write-data).
+Now that you can visualize data, the next step is to [save it](xref:save-data).
