@@ -96,7 +96,4 @@ For example, the MatVisualizer allows configuration of:
 > produces a sequence of compatible data. The visualizer window can be opened by
 > double-clicking the visualizer node instead of the preceding data node.
 
-## Next steps
-
-Find and run an example workflow for your particular hardware in the
-<xref:data-acq-quick-start>. After that, check out the <xref:tutorials>.
+Now that you can visualize data, the next step is to [save it](xref:save-data).
