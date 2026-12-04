@@ -3,9 +3,8 @@ name: Build docs
 
 on:
   push:
-    branches: [ main ]
+    branches: [ '**' ]
   pull_request:
-    branches: [ main ]
 
 jobs:
   build:
@@ -16,15 +15,13 @@ jobs:
         with:
           submodules: true
 
-      - name: Install DocLinkChecker
-        run: dotnet tool install DocLinkChecker --version 1.37.0
+      # Installs DocFX and DocLinkChecker at the versions .config/dotnet-tools.json pins
+      - name: Set up .NET tools
+        run: dotnet tool restore
 
       # Check for missing / broken links in the *.md files prior to building the website
       - name: Check Documentation Links
         run: .\docfx-utils.ps1 -d
-
-      - name: Setup DocFX
-        run: dotnet tool restore
 
       - name: Setup Bonsai
         working-directory: src\bonsai-onix1\.bonsai
@@ -75,7 +72,7 @@ jobs:
     name: Deploy docs
     runs-on: ubuntu-latest
     needs: [ build, check ]
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     
     permissions:
       # Both required by actions/deploy-pages
