@@ -25,9 +25,9 @@ set waveform parameters and visualize the effect. From the GUI, you can:
 This configuration GUI can be accessed by double-clicking on the `ConfigureHeadstageRhs2116`
 operator. 
 
-<p align="center">
-  <img src="../../../images/rhs2116-gui-tut/bonsai-where-to-click.png" width=750px>
-</p>
+^^^
+![ConfigureHeadstageRhs2116 operator in the workflow editor](../../../images/rhs2116-gui-tut/bonsai-where-to-click.png){width=750px}
+^^^ The `ConfigureHeadstageRhs2116` operator, which opens its GUI when double-clicked.
 
 ### Stimulus parameters
 
@@ -71,9 +71,9 @@ to upload the ProbeInterface file for the physical probe used, it can be
 Upon first opening the GUI, the main window will be blank if no stimulus parameters have been
 defined. The window should look something like this:
 
-<p align="center">
-  <img src="../../../images/rhs2116-gui-tut/no-waveforms.png" width=750px>
-</p>
+^^^
+![Stimulus sequence GUI with no waveforms](../../../images/rhs2116-gui-tut/no-waveforms.png){width=750px}
+^^^ The GUI when no stimulus parameters have been defined.
 
 ### Selecting channels
 
@@ -117,9 +117,9 @@ restriction. If any channel already has stimulation parameters, note that select
 only plot the selected channels in the main window. In the example below, channels 7, 8, 23, and 24
 are selected.
 
-<p align="center">
-  <img src="../../../images/rhs2116-gui-tut/select-channels.png" width=750px>
-</p>
+^^^
+![Channels 7, 8, 23 and 24 selected](../../../images/rhs2116-gui-tut/select-channels.png){width=750px}
+^^^ The channel selection window with channels 7, 8, 23 and 24 selected.
 
 Enter the [stimulus parameters](#stimulus-parameters) that you want to apply to the currently
 selected channel(s). Note that the value might update when the focus moves away from the current
@@ -141,9 +141,9 @@ waveforms will be plotted in the main window as shown below. The waveforms are o
 bottom, with the top waveform corresponding to channel 0, and the bottom waveform corresponding to
 channel 31.
 
-<p align="center">
-  <img src="../../../images/rhs2116-gui-tut/define-stimuli.png" width=750px>
-</p>
+^^^
+![Stimulus waveforms applied to the selected channels](../../../images/rhs2116-gui-tut/define-stimuli.png){width=750px}
+^^^ The waveforms of the selected channels after pressing <kbd>Apply</kbd>, ordered from channel 0 at the top to channel 31 at the bottom.
 
 > [!TIP]
 > If a channel already has stimulus parameters applied to it, it is easy to change individual
@@ -156,16 +156,16 @@ the value in steps and samples that could be written to the hardware. Any change
 channels parameters will be reflected in this window. An example of what the empty table looks like
 when no parameters have been set is below.
 
-<p align="center">
-  <img src="../../../images/rhs2116-gui-tut/table.png" width=500px>
-</p>
+^^^
+![Table tab with no parameters set](../../../images/rhs2116-gui-tut/table.png){width=500px}
+^^^ The `Table` tab before any parameters are set, listing the steps and samples that would be written to the hardware for all 32 channels.
 
 An alternative view of the properties can be found by clicking on the `Properties` tab, which will
 show a property grid similar to what is shown by the Bonsai editor.
 
-<p align="center">
-  <img src="../../../images/rhs2116-gui-tut/headstage-properties.png" width="400" height="700">
-</p>
+^^^
+![Properties tab of the stimulus sequence GUI](../../../images/rhs2116-gui-tut/headstage-properties.png){width=400}
+^^^ The `Properties` tab.
 
 ### Reading current parameters
 
@@ -179,9 +179,9 @@ Select a channel that has been configured and press <kbd>Read</kbd> to read that
 current parameters. For example, if you are using the workflow provided in this documentation, you
 should see the following parameters after selecting channel 8 and reading the parameters:
 
-<p align="center">
-  <img src="../../../images/rhs2116-gui-tut/read-parameters.png" width=750px>
-</p>
+^^^
+![Parameters read from channel 8](../../../images/rhs2116-gui-tut/read-parameters.png){width=750px}
+^^^ The parameters of channel 8, read with <kbd>Read</kbd>, in the workflow provided in this documentation.
 
 ### Clearing current parameters
 

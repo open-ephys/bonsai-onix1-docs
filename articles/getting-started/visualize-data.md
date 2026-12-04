@@ -23,9 +23,11 @@ Under the hood, this action produces a
 <xref:Bonsai.Expressions.MemberSelectorBuilder> operator that selects a single
 member from the output of any operator in the editor.
 
+^^^
 <video controls>
   <source src="../../images/select-member.mp4" type="video/mp4">
 </video>
+^^^ Selecting a member of an operator's output from the "Output" option of its context menu, which adds a `MemberSelector` operator.
 
 > [!NOTE]
 > Member selection is useful when an operator's output type doesn't have type
@@ -42,9 +44,11 @@ Select the visualizer you would like to use for visualizing data:
 1. Hover the cursor over the "Select Visualizer" option in the context menu.
 1. Click the visualizer you would like to use from the list of visualizers.
 
+^^^
 <video controls>
     <source src="../../images/set-visualizer.mp4" type="video/mp4">
 </video>
+^^^ Choosing a visualizer for an operator from the "Select Visualizer" option of its context menu.
 
 At this point, the visualizer should open when the workflow is started.
 
@@ -85,9 +89,11 @@ For example, the MatVisualizer allows configuration of:
   visualizer. Move between pages by using the PageUp and PageDn keys on the
   keyboard.
 
+^^^
 <video controls>
   <source src="../../images/visualize-data.mp4" type="video/mp4">
 </video>
+^^^ Configuring a MatVisualizer from the options that appear when the visualizer window is right-clicked.
 
 > [!TIP]
 > For other data visualization options, additional visualizers are available as

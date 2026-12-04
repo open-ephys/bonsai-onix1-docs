@@ -69,6 +69,18 @@ article figure video {
   border: 1px solid var(--bs-border-color);
 }
 
+/* Images that share a figure sit side by side, shrinking to fit the page.
+   NB: the docfx template wraps each image in a link once the page loads, so this counts children, not images. */
+article figure > p:has(> :nth-child(2)) {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+article figure > p:has(> :nth-child(2)) > * {
+  min-width: 0;
+}
+
 article figure figcaption {
   display: table-caption;
   caption-side: bottom;

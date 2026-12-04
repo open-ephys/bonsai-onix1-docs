@@ -29,7 +29,9 @@ features:
   - Used to tune real-time feedback loops for minimal latency.
   - Note: _disabled by default_.
 
+^^^
 ![Image of Breakout Board schematic with call outs](../../../images/breakout-edited-callouts.png)
+^^^ The Breakout Board, with call outs naming its devices.
 
 The following pages in the Breakout Board Guide provide an example workflow, a
 breakdown of its components, and a Python script for loading data.

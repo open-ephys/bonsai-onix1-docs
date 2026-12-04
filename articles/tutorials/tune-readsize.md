@@ -135,7 +135,10 @@ To understand how we came up with this calculation, visit the
 We'll setup `ConfigureLoadTester` to produce data at the same frequency and
 bandwidth as two Neuropixels 2.0 probes with the following settings:
 
-<img style="float: right; margin-bottom: 1rem" src="../../images/tutorials/tune-readsize/load-tester-configuration_properties-editor.webp" alt="screenshot of ConfigureLoadTester's property editor">
+<figure style="float: right; margin: 0 0 1rem 1rem">
+  <img src="../../images/tutorials/tune-readsize/load-tester-configuration_properties-editor.webp" alt="screenshot of ConfigureLoadTester's property editor">
+  <figcaption>The properties of <code>ConfigureLoadTester</code>, set up to produce data like two Neuropixels 2.0 probes.</figcaption>
+</figure>
 
 -   `DeviceAddress` is set to 11 because that's how this device is indexed in
     the ONIX system.
@@ -219,8 +222,10 @@ The desired output of this workflow are the [visualizers](xref:visualize-data)
 for the Histogram1D and PercentUsed nodes. Below is an example of each which we
 will explore more in the next section:
 
+^^^
 ![screenshot of Histogram1D visualizers with `ReadSize` 16384](../../images/tutorials/tune-readsize/histogram1d_16384.webp)
 ![screenshot of PercentUsed visualizers with `ReadSize` 16384](../../images/tutorials/tune-readsize/percent-used_16384.webp)
+^^^ The Histogram1D visualizer of closed-loop latencies (left) and the PercentUsed visualizer of hardware buffer use (right).
 
 The Histogram1D visualizer shows the distribution of closed-loop feedback
 latencies. The x-axis is in units of μs, and the y-axis represents the number of
@@ -242,8 +247,10 @@ buffer overflow, the goal is to maintain the percentage at or near zero.
 With `ReadSize` set to 16384 bytes, start the workflow and open the visualizers for the PercentUsed and
 Histogram1D nodes:
 
+^^^
 ![screenshot of Histogram1D visualizers with `ReadSize` 16384](../../images/tutorials/tune-readsize/histogram1d_16384.webp)
 ![screenshot of PercentUsed visualizers with `ReadSize` 16384](../../images/tutorials/tune-readsize/percent-used_16384.webp)
+^^^ The closed-loop latencies (left) and hardware buffer use (right) with `ReadSize` set to 16384 bytes.
 
 The Histogram1D visualizer shows that the average latency is about 300 μs, with
 most latencies ranging from ~60 μs to ~400 μs. This roughly matches our
@@ -271,8 +278,10 @@ Set `ReadSize` to 2048 bytes, restart the workflow (`ReadSize` is a
 [<button class="badge oe-badge-border oe-badge-yellow" data-bs-toggle="tooltip" title="Configuration properties have an effect on hardware when a workflow is started and are used to initialize the hardware state. If they are changed while a workflow is running, they will not have an effect until the workflow is restarted."> Configuration</button>](xref:OpenEphys.Onix1#configuration)
 property so it only updates when a workflow starts), and open the same visualizers:
 
+^^^
 ![screenshot of Histogram1D visualizers with `ReadSize` 2048](../../images/tutorials/tune-readsize/histogram1d_2048.webp)
 ![screenshot of PercentUsed visualizers with `ReadSize` 2048](../../images/tutorials/tune-readsize/percent-used_2048.webp)
+^^^ The closed-loop latencies (left) and hardware buffer use (right) with `ReadSize` set to 2048 bytes.
 
 The Histogram1D visualizer shows closed-loop latencies now average about 80
 μs with lower variability.
@@ -287,8 +296,10 @@ latency even further.
 
 Set `ReadSize` to 1024 bytes, restart the workflow, and open the same visualizers.
 
+^^^
 ![screenshot of Histogram1D visualizers with `ReadSize` 1024](../../images/tutorials/tune-readsize/histogram1d_1024.webp)
 ![screenshot of PercentUsed visualizers with `ReadSize` 1024](../../images/tutorials/tune-readsize/percent-used_1024.webp)
+^^^ The closed-loop latencies (left) and hardware buffer use (right) with `ReadSize` set to 1024 bytes. Latencies exceed the histogram's range and buffer use climbs steadily.
 
 The Histogram1D visualizer appears to be empty. This is because the latency
 immediately exceeds the x-axis upper limit of 1 ms. You can see this by
@@ -318,6 +329,11 @@ The results of our experimentation are as follows:
 | 2048 bytes  | ~80 μs         | Stable near 0% | Balances latency requirements with low risk of buffer overflow                                     |
 | 1024 bytes  | Rises steadily | Unstable       | Certain buffer overflow and terrible closed loop performance                                       |
 
+<figure style="float: right; margin: 0 0 1rem 1rem">
+  <img src="../../images/tutorials/tune-readsize/load-tester-configuration_properties-editor_64ch.webp" alt="screenshot of ConfigureLoadTester's property editor for a single Intan chip">
+  <figcaption>The properties of <code>ConfigureLoadTester</code>, set up to produce data like a single 64-channel Intan chip.</figcaption>
+</figure>
+
 These results may differ for your experimental system. For example, your system
 might have different bandwidth requirements (if you are using different devices,
 data is produced at a different rate) or use a computer with different
@@ -326,7 +342,7 @@ For example, here is a similar table made by configuring the Load Tester device
 to produce data at a rate similar to a single 64-channel Intan chip (such as
 what is on the <xref:hs64>), ~4.3 MB/s:
 
-![screenshot of ConfigureLoadTester's property editor for a single Intan chips](../../images/tutorials/tune-readsize/load-tester-configuration_properties-editor_64ch.webp)
+<div style="clear: both"></div>
 
 | `ReadSize` | Latency | Buffer Usage | Notes                                                                             |
 | ---------- | ------- | ------------ | --------------------------------------------------------------------------------- |
@@ -341,7 +357,9 @@ determined by the size of the largest data frame produced by enabled devices
 there is very little risk of overflowing the buffer. The PercentUsed visualizer
 shows that the hardware buffer does not accumulate data:
 
-![](../../images/tutorials/tune-readsize/percent-used_256_lower-payload.png)
+^^^
+![screenshot of PercentUsed visualizer with `ReadSize` 256 and a single Intan chip's data rate](../../images/tutorials/tune-readsize/percent-used_256_lower-payload.png)
+^^^ The hardware buffer use with `ReadSize` set to 256 bytes at a single Intan chip's data rate, which stays at zero.
 
 > [!TIP]
 > -   The only constraint on `ReadSize` is the lower limit as demonstrated in

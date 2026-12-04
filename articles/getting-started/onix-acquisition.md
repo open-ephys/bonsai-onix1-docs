@@ -43,11 +43,15 @@ identical names, "HeadstageNeuropixelsV2e/PolledBno055". The two headstages and
 their devices must be disambiguated. To do this, you must edit one or both of
 headstages' `Name` property:
 
+^^^
 ![Editing the name property of a configuration operator](../../images/edit-name-property.png){width=650px}
+^^^ Renaming a headstage by editing the `Name` property of its configuration operator.
 
 After this, the disambiguated source can be selected for each data operator
 
+^^^
 ![Select a source for a Data operator](../../images/select-alternative-data-sources.png){width=650px}
+^^^ Choosing the device a data operator reads from, using the dropdown of its `DeviceName` property.
 
 In the following workflow, the `Name` property of each
 <xref:OpenEphys.Onix1.ConfigureHeadstageNeuropixelsV2e> has been changed from
