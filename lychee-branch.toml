@@ -1,0 +1,3 @@
+exclude = [
+    '^https://github\.com/open-ephys/bonsai-onix1(-docs)?/blob/',
+]

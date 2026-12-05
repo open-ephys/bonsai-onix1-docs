@@ -47,6 +47,14 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
+      - name: Checkout lychee settings
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            lychee.toml
+            lychee-branch.toml
+          sparse-checkout-cone-mode: false
+
       - name: Download Artifact
         uses: actions/download-artifact@v8
         with:
@@ -65,7 +73,10 @@ jobs:
       - name: Check HTML Links After Building
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --root-dir "${{ github.workspace }}/_site" --exclude ^https://github\.com.*merge.* --exclude ^https://github\.com.*apiSpec.* --max-retries 0 --max-concurrency 32 --cache --max-cache-age 1d '**/*.html'
+          args: >-
+            --verbose --no-progress --root-dir "${{ github.workspace }}/_site" --config lychee.toml
+            ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main') && '--config lychee-branch.toml' || '' }}
+            '**/*.html'
           fail: true
 
   deploy:

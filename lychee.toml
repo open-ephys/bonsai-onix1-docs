@@ -1,0 +1,9 @@
+max_retries = 0
+max_concurrency = 32
+cache = true
+max_cache_age = "1d"
+
+exclude = [
+    '^https://github\.com.*merge.*',
+    '^https://github\.com.*apiSpec.*',
+]
