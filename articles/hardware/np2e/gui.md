@@ -31,16 +31,16 @@ effect. From the GUI, you can:
 This configuration GUI can be accessed by double-clicking on the
 <xref:OpenEphys.Onix1.ConfigureHeadstageNeuropixelsV2e> operator when the workflow is not running.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv2e-gui-tut/where-to-click.png">
-</p>
+^^^
+![ConfigureHeadstageNeuropixelsV2e operator in the workflow editor](../../../images/neuropixelsv2e-gui-tut/where-to-click.png)
+^^^ The `ConfigureHeadstageNeuropixelsV2e` operator, which opens its GUI when double-clicked.
 
 Once opened, if no probe calibration file has been selected the window should look like the image
 below. To view the probe, follow the steps [below](#choosing-a-probe-calibration-file).
 
-<p align="center">
-  <img src="../../../images/neuropixelsv2e-gui-tut/headstage-configuration-dialog.png">
-</p>
+^^^
+![Headstage Configuration GUI](../../../images/neuropixelsv2e-gui-tut/headstage-configuration-dialog.png)
+^^^ The headstage GUI before a probe calibration file is chosen.
 
 ### Channel constraints
 
@@ -106,16 +106,16 @@ There are two ways to access the interface for each Neuropixels V2 probe:
    headstage GUI is opened. To view the electrode configuration of the other probe, click on the
    `ProbeConfiguration` property and the view of the electrodes in the middle will update.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv2e-gui-tut/headstage-dialog-probe-a.png">
-</p>
+^^^
+![ProbeConfigurationA selected in the headstage GUI](../../../images/neuropixelsv2e-gui-tut/headstage-dialog-probe-a.png)
+^^^ The headstage GUI with `ProbeConfigurationA` selected on the left.
 
 2. From the main Bonsai editor, select the `ProbeConfigurationA` property from the Devices
    category, and click on the <kbd>...</kbd> button to the right of the name.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv2e-gui-tut/probe-a-ellipsis.png">
-</p>
+^^^
+![ProbeConfigurationA property in the Bonsai editor](../../../images/neuropixelsv2e-gui-tut/probe-a-ellipsis.png)
+^^^ The <kbd>...</kbd> button of the `ProbeConfigurationA` property, which opens the probe's GUI on its own.
 
 Whichever method is used to open the GUI, the descriptions below will be the same for both.
 However, if method 2 is used, other devices are not available from the same window; the
@@ -130,9 +130,9 @@ the window will be mostly blank. To populate the window with a drawing of the pr
 ellipsis button to the right of the empty text box under "Probe Calibration File:" (see below). This
 will open a file dialog, where the calibration file can be searched for and selected. 
 
-<p align="center">
-  <img src="../../../images/neuropixelsv2e-gui-tut/headstage-choose-calibration-file.png">
-</p>
+^^^
+![Choosing the probe calibration file](../../../images/neuropixelsv2e-gui-tut/headstage-choose-calibration-file.png)
+^^^ The <kbd>...</kbd> button under "Probe Calibration File:".
 
 > [!NOTE]
 > Files are expected to be named `XXXXXXXXXXX_gainCalValues.csv`, where "XXXXXXXXXXX" is the probe serial number.
@@ -143,9 +143,9 @@ the Probe Configuration GUI that has been opened for `Probe A` with a gain calib
 selected. Note that the `Gain Correction` textbox and the `Gain Calibration SN: ` status strip are
 automatically filled in with values found in the calibration file.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv2e-gui-tut/headstage-file-selected.png">
-</p>
+^^^
+![Probe Configuration GUI with Probe shown](../../../images/neuropixelsv2e-gui-tut/headstage-file-selected.png)
+^^^ The GUI for `Probe A` with a calibration file chosen, drawing the probe and filling in its gain correction and serial number.
 
 ### Selecting channel reference
 
@@ -155,9 +155,9 @@ reference page for
 quad-shank and
 single-shank probes.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv2e-gui-tut/headstage-reference.png" width="320" height="800">
-</p>
+^^^
+![Reference dropdown](../../../images/neuropixelsv2e-gui-tut/headstage-reference.png){width=320}
+^^^ The dropdown that chooses the reference for all channels.
 
 ### Channel presets
 
@@ -168,9 +168,9 @@ combinations defined [above](#channel-constraints).
 If electrodes are manually enabled, the `Channel Presets` dropdown will change to **None**,
 indicating that a channel preset is no longer selected.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv2e-gui-tut/headstage-channel-presets.png" width="320" height="800">
-</p>
+^^^
+![Channel Presets dropdown](../../../images/neuropixelsv2e-gui-tut/headstage-channel-presets.png){width=320}
+^^^ The `Channel Presets` dropdown.
 
 #### Quad-shank probe presets:
 - Shank N Bank [A | B | C | D]
@@ -188,18 +188,18 @@ A checkbox indicates whether the ephys data will be inverted or not. This option
 default, as Neuropixels hardware inverts neural data; therefore, leaving this option enabled will invert
 the data again, matching the data recorded by the Open Ephys GUI or other hardware sources.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv2e-gui-tut/headstage-invert-polarity.png" width="320" height="800">
-</p>
+^^^
+![Invert polarity checkbox](../../../images/neuropixelsv2e-gui-tut/headstage-invert-polarity.png){width=320}
+^^^ The checkbox that inverts the polarity of the ephys data, enabled by default.
 
 ### Selecting probe type
 
 A dropdown menu allows you choose between a quad-shank probe, and a single-shank
 probe. 
 
-<p align="center">
-  <img src="../../../images/neuropixelsv2e-gui-tut/headstage-choose-probe-type.png" width="320" height="800">
-</p>
+^^^
+![Probe type dropdown](../../../images/neuropixelsv2e-gui-tut/headstage-choose-probe-type.png){width=320}
+^^^ The dropdown that chooses between a quad-shank and a single-shank probe.
 
 > [!NOTE]
 > Switching to a new probe type will reset the calibration file, reference, electrode selection, and
@@ -238,9 +238,9 @@ There are no restrictions when panning the probe, meaning that it is possible to
 where it is out of view, and difficult to find. To reset the view at any time, click on the `Reset
 Zoom` button to fully zoom out the panel.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv2e-gui-tut/reset-zoom.png" width="900" height="700">
-</p>
+^^^
+![Reset Zoom button](../../../images/neuropixelsv2e-gui-tut/reset-zoom.png){width=900}
+^^^ The `Reset Zoom` button, which zooms the panel out to show the whole probe.
 
 ### Manually enabling electrodes
 
@@ -260,11 +260,9 @@ translate using the scroll bar. Note that once electrodes are manually enabled, 
 Presets` drop-down changes to `None`. Then, once the selected electrodes match the preset, it is
 automatically changed back to `Shank0BankA`.
 
-<div>
-  <img src="../../../images/neuropixelsv2e-gui-tut/headstage-configuration-enable-electrodes.gif">
-</div>
-
-<br>
+^^^
+![Selecting and enabling electrodes](../../../images/neuropixelsv2e-gui-tut/headstage-configuration-enable-electrodes.gif)
+^^^ Selecting electrodes, clearing the selection, enabling the selected electrodes, and moving along the probe with the scroll bar.
 
 ## Loading and saving channel configurations
 
@@ -274,9 +272,9 @@ the default configuration is for a quad-shank `Neuropixels 2.0` probe, with the 
 preset selected. To load a new configuration, load the default configuration, or save the current
 configuration, go to the File drop-down menu (see below) and choose the relevant option.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv2e-gui-tut/headstage-file-menu.png">
-</p>
+^^^
+![File menu of the headstage GUI](../../../images/neuropixelsv2e-gui-tut/headstage-file-menu.png)
+^^^ The `File` menu, for opening, saving, importing and loading the default channel configuration.
 
 ### Load ProbeInterface file
 
@@ -330,6 +328,6 @@ disabled by selecting the appropriate value from the drop-down menu next to `Ena
 `DeviceAddress` and `DeviceName` values are modifiable here, they have no affect on the underlying
 device configuration; only changes to the `Enable` property will be respected.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv2e-gui-tut/headstage-bno055.png">
-</p>
+^^^
+![Headstage Configuration GUI with Bno055](../../../images/neuropixelsv2e-gui-tut/headstage-bno055.png)
+^^^ The `Bno055` tab, where only the `Enable` property has an effect.

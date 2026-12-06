@@ -99,5 +99,7 @@ to files with the following format: `analog-clock_<filecount>.raw` and
 > `Output` in the resulting context menu to examine the output type. A <code>MemberSelector</code> can be added by
 > left-clicking the desired expanded property of the `Output` type.
 >
-> ![Add a MemberSelector](../../../images/hardware/breakout/add-member-selector.gif){width=600px,align=center}
+> ^^^
+> ![Add a MemberSelector](../../../images/hardware/breakout/add-member-selector.gif){width=600px}
+> ^^^ Adding a `MemberSelector` from the `Output` option of a node's context menu.
 

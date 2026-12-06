@@ -31,13 +31,17 @@ effect. From the GUI, you can:
 To open the headstage configuration GUI, double-click the
 <xref:OpenEphys.Onix1.ConfigureHeadstageNeuropixelsV1e> operator.
 
-![Open the GUI](../../..//images/neuropixelsv1e-gui-tut/where-to-click.png)
+^^^
+![Open the GUI](../../../images/neuropixelsv1e-gui-tut/where-to-click.png)
+^^^ The `ConfigureHeadstageNeuropixelsV1e` operator, which opens its GUI when double-clicked.
 
 Once opened, if the calibration files have not been selected the window should look like the image
 below. To view the probe, follow the steps below to [choose calibration
 files](#choosing-probe-calibration-files).
 
-![Headstage Configuration GUI](../../..//images/neuropixelsv1e-gui-tut/headstage-configuration-dialog.png)
+^^^
+![Headstage Configuration GUI](../../../images/neuropixelsv1e-gui-tut/headstage-configuration-dialog.png)
+^^^ The headstage GUI before calibration files are chosen.
 
 ### Channel constraints
 
@@ -99,9 +103,9 @@ time.
 An alternative view of the properties can be found by clicking on the `Properties` tab, which will
 show a property grid similar to what is shown by the Bonsai editor.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv1e-gui-tut/headstage-properties.png" width="350" height="800">
-</p>
+^^^
+![Properties tab of the probe configuration](../../../images/neuropixelsv1e-gui-tut/headstage-properties.png){width=350}
+^^^ The `Properties` tab.
 
 ### Choosing probe calibration files
 
@@ -112,17 +116,17 @@ empty text box under "ADC Calibration File" (see below). This will open a file d
 calibration file can be searched for and selected. Once the file is selected, press `Open` or
 <kbd>Enter</kbd>. This will populate the text box with the filepath to the calibration file.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv1e-gui-tut/headstage-adc-calibration-choose-file.png" width="400" height="850">
-</p>
+^^^
+![Choosing the ADC calibration file](../../../images/neuropixelsv1e-gui-tut/headstage-adc-calibration-choose-file.png){width=400}
+^^^ The <kbd>...</kbd> button under "ADC Calibration File".
 
 This process is then repeated for the gain calibration file; click on the <kbd>...</kbd> button to
 the right of the empty text box under `Gain Calibration File` (see below). This will open a file
 dialog, where the gain calibration file can be searched for and selected. 
 
-<p align="center">
-  <img src="../../../images/neuropixelsv1e-gui-tut/headstage-gain-calibration-choose-file.png" width="400" height="850">
-</p>
+^^^
+![Choosing the gain calibration file](../../../images/neuropixelsv1e-gui-tut/headstage-gain-calibration-choose-file.png){width=400}
+^^^ The <kbd>...</kbd> button under `Gain Calibration File`.
 
 > [!NOTE] 
 > Files are expected to be named `XXXXXXXXXXX_ADCCalibration.csv` and
@@ -131,7 +135,9 @@ dialog, where the gain calibration file can be searched for and selected.
 Once both files are selected, this will enable visualization of the electrodes. Below is a view of
 the configuration GUI that has been opened after both calibration files have been selected.
 
-![Probe Configuration GUI with Probe shown](../../..//images/neuropixelsv1e-gui-tut/headstage-files-selected.png)
+^^^
+![Probe Configuration GUI with Probe shown](../../../images/neuropixelsv1e-gui-tut/headstage-files-selected.png)
+^^^ The headstage GUI with both calibration files chosen, drawing the probe and its electrodes.
 
 ### Status strip
 
@@ -154,7 +160,9 @@ button will be enabled. This button can be pressed to open a new dialog that dis
 values for all ADCs. Refer to <xref:OpenEphys.Onix1.NeuropixelsV1Adc> for more details on the
 specific calibration values.
 
+^^^
 ![View ADC correction values](../../../images/neuropixelsv1e-gui-tut/view-adc-calibration-values.png)
+^^^ The dialog opened by <kbd>View ADC Correction Values</kbd>, listing the correction values of every ADC.
 
 ### Selecting AP gain
 
@@ -163,9 +171,9 @@ possible gain values, check out <xref:OpenEphys.Onix1.NeuropixelsV1Gain>. If a g
 has been selected and is valid, the gain correction that will be applied is displayed in the textbox
 underneath the dropdown menu and is updated based on the current gain selected.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv1e-gui-tut/headstage-ap-correction.png" width="400" height="850">
-</p>
+^^^
+![AP gain dropdown and gain correction](../../../images/neuropixelsv1e-gui-tut/headstage-ap-correction.png){width=400}
+^^^ The `AP Gain` dropdown, with the gain correction for the selected gain shown beneath it.
 
 ### Selecting LFP gain
 
@@ -174,9 +182,9 @@ possible gain values, check out <xref:OpenEphys.Onix1.NeuropixelsV1Gain>. If a g
 has been selected and is valid, the gain correction that will be applied is displayed in the textbox
 underneath the dropdown menu and is updated based on the current gain selected.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv1e-gui-tut/headstage-lfp-correction.png" width="400" height="850">
-</p>
+^^^
+![LFP gain dropdown and gain correction](../../../images/neuropixelsv1e-gui-tut/headstage-lfp-correction.png){width=400}
+^^^ The `LFP Gain` dropdown, with the gain correction for the selected gain shown beneath it.
 
 ### Enabling spike filter
 
@@ -184,9 +192,9 @@ A checkbox allows enabling or disabling of the spike-band filter. If enabled, th
 300 Hz high-pass filter which will be activated. If set to false, the high-pass filter will not to
 be activated.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv1e-gui-tut/headstage-spike-filter.png" width="400" height="850">
-</p>
+^^^
+![Spike filter checkbox](../../../images/neuropixelsv1e-gui-tut/headstage-spike-filter.png){width=400}
+^^^ The checkbox that enables the 300 Hz high-pass spike-band filter.
 
 ### Inverting the polarity of ephys data
 
@@ -194,9 +202,9 @@ A checkbox indicates whether the ephys data will be inverted or not. This option
 default, as Neuropixels hardware inverts neural data; therefore, leaving this option enabled will invert
 the data again, matching the data recorded by the Open Ephys GUI or other hardware sources.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv1e-gui-tut/headstage-invert-polarity.png" width="400" height="850">
-</p>
+^^^
+![Invert polarity checkbox](../../../images/neuropixelsv1e-gui-tut/headstage-invert-polarity.png){width=400}
+^^^ The checkbox that inverts the polarity of the ephys data, enabled by default.
 
 ### Selecting channel reference
 
@@ -204,9 +212,9 @@ Underneath the probe calibration filepath, there is a dropdown menu for choosing
 all channels. For possible values and a brief description of what they correspond to, check out the
 [references page](xref:OpenEphys.Onix1.NeuropixelsV1ReferenceSource).
 
-<p align="center">
-  <img src="../../../images/neuropixelsv1e-gui-tut/headstage-reference.png" width="400" height="850">
-</p>
+^^^
+![Reference dropdown](../../../images/neuropixelsv1e-gui-tut/headstage-reference.png){width=400}
+^^^ The dropdown that chooses the reference for all channels.
 
 ### Channel presets
 
@@ -214,9 +222,9 @@ To save time, it is possible to select a preset channel combination from the `Ch
 dropdown. These presets are defined to work within the constraints of `NeuropixelsV1e` channel
 combinations defined [above](#channel-constraints).
 
-<p align="center">
-  <img src="../../../images/neuropixelsv1e-gui-tut/headstage-channel-presets.png" width="400" height="850">
-</p>
+^^^
+![Channel Presets dropdown](../../../images/neuropixelsv1e-gui-tut/headstage-channel-presets.png){width=400}
+^^^ The `Channel Presets` dropdown.
 
 Below is a list of available channel presets:
 - Bank [A | B | C]
@@ -263,9 +271,9 @@ There are no restrictions when panning the probe, meaning that it is possible to
 where it is out of view, and difficult to find. To reset the view at any time, click on the `Reset
 Zoom` button to fully zoom out the panel.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv1e-gui-tut/reset-zoom.png">
-</p>
+^^^
+![Reset Zoom button](../../../images/neuropixelsv1e-gui-tut/reset-zoom.png)
+^^^ The `Reset Zoom` button, which zooms the panel out to show the whole probe.
 
 ### Manually enabling electrodes
 
@@ -285,9 +293,9 @@ translate using the scroll bar. Note that once electrodes are manually enabled, 
 Presets` drop-down changes from `BankA` to `None`. Then, once the selected electrodes match the
 preset, it is automatically changed back to `BankA`.
 
-<div>
-  <img src="../../../images/neuropixelsv1e-gui-tut/headstage-configuration-enable-electrodes.gif">
-</div>
+^^^
+![Selecting and enabling electrodes](../../../images/neuropixelsv1e-gui-tut/headstage-configuration-enable-electrodes.gif)
+^^^ Selecting electrodes, clearing the selection, enabling the selected electrodes, and moving along the probe with the scroll bar.
 
 ## Loading and saving channel configurations
 
@@ -297,9 +305,9 @@ the default configuration is for a single-shank `NeuropixelsV1e` probe, with the
 preset selected. To load a new configuration, load the default configuration, or save the current
 configuration, go to the File drop-down menu (see below) and choose the relevant option.
 
-<p align="center">
-  <img src="../../../images/neuropixelsv1e-gui-tut/headstage-configuration-file-menu.png">
-</p>
+^^^
+![File menu of the headstage GUI](../../../images/neuropixelsv1e-gui-tut/headstage-configuration-file-menu.png)
+^^^ The `File` menu, for opening, saving, importing and loading the default channel configuration.
 
 ### Open ProbeInterface file
 
@@ -353,4 +361,6 @@ disabled by selecting the appropriate value from the drop-down menu next to `Ena
 properties are displayed here, they have no effect on the underlying device configuration; only
 changes to the `Enable` property will be respected.
 
+^^^
 ![Headstage Configuration GUI with Bno055](../../../images/neuropixelsv1e-gui-tut/headstage-bno055.png)
+^^^ The `Bno055` tab, where only the `Enable` property has an effect.

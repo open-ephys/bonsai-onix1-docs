@@ -88,7 +88,9 @@ larger than the search range can make up for.
 1. Otherwise, stop the workflow, select the headstage's configuration operator, and enter a
    value in its `PortVoltage` property:
 
+    ^^^
     ![Screenshot of the PortVoltage property of ConfigureHeadstageNeuropixelsV2e](../../images/tutorials/port-voltage/port-voltage-hs-npx2e.png)
+    ^^^ The `PortVoltage` property of `ConfigureHeadstageNeuropixelsV2e` in the property editor.
 
     Start from the automatically applied value from step 1, or from the highest automatic voltage
     in the table above if automatic mode failed.
