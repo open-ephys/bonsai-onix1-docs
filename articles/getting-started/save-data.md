@@ -12,14 +12,16 @@ for saving ONIX data, and then covers Bonsai's more general-purpose writers.
 
 ## DataFrameWriter
 
-<xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> is built specifically for writing ONIX data. It
-accepts streams of [ONIX data frames](xref:data-elements), which almost every
-[ONIX data source operator](xref:datasource) produces. For example,
+<xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> is built specifically
+for writing ONIX data. It accepts streams of [ONIX data
+frames](xref:data-elements), which almost every [ONIX data source
+operator](xref:datasource) produces. For example,
 <xref:OpenEphys.Onix1.AnalogInput> produces
 [AnalogInputDataFrames](xref:OpenEphys.Onix1.AnalogInputDataFrame), and
 <xref:OpenEphys.Onix1.MemoryMonitorData> produces
 [MemoryMonitorDataFrames](xref:OpenEphys.Onix1.MemoryMonitorDataFrame).
-Because of this, `DataFrameWriter` can connect directly to both of these frame sources:
+Because of this, `DataFrameWriter` can connect directly to both of these frame
+sources:
 
 ::: workflow
 ![DataFrameWriter saving analog input and memory monitor data](../../workflows/getting-started/save-data/data-frame-writer.bonsai)
@@ -39,16 +41,16 @@ any [unmanaged
 type](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/unmanaged-types)
 (such as `int`, `double`, or `byte`), and appends the bytes of each element to a
 [flat binary file](https://en.wikipedia.org/wiki/Binary_file) exactly as it
-receives them. The file has no header: it holds
-only the data, with nothing to say what type it is or how it is shaped.
+receives them. The file has no header: it holds only the data, with nothing to
+say what type it is or how it is shaped.
 
 `MatrixWriter` is the right choice for:
 - **Data that is not an ONIX data frame.** `DataFrameWriter` only accepts
   [ONIX data frames](xref:data-elements). The output of a processing step,
   such as a filtered `Mat` from Bonsai.Dsp, or a value computed in the
-  workflow, such as the camera sync times in the [video
-  alignment example](#example-aligning-video-with-onix-data) below, has to be saved with another
-  writer.
+  workflow, such as the camera sync times in the [video alignment
+  example](#example-aligning-video-with-onix-data) below, has to be saved with
+  another writer.
 - **The simplest possible file.** Any language can read a flat binary file with
   one call, such as `numpy.fromfile` in Python or `fread` in MATLAB, without an
   extra library.
@@ -64,15 +66,15 @@ member](xref:visualize-data#select-data-members) to save and connect a
 To load the files, you need to know each one's data type and channel count
 (both are listed on each data frame's [API page](xref:data-elements)), and how
 the [Layout](xref:Bonsai.Dsp.MatrixWriter.Layout) property was set. In the
-workflow above, `AnalogInput` with `DataType` set to `S16` produces 16-bit
-integers for 12 channels, `Clock` values are 64-bit unsigned integers, and both
+workflow above, `AnalogInput` with `DataType` set to `Volts` produces 32-bit
+floats for 12 channels, `Clock` values are 64-bit unsigned integers, and both
 writers use the default `ColumnMajor` layout, which interleaves the channels
 sample by sample:
 
 ```python
 import numpy as np
 
-analog_data = np.fromfile("analog-data_0.raw", dtype=np.int16).reshape(-1, 12)
+analog_data = np.fromfile("analog-data_0.raw", dtype=np.float32).reshape(-1, 12)
 analog_clock = np.fromfile("analog-clock_0.raw", dtype=np.uint64)
 ```
 
@@ -83,10 +85,11 @@ these drawbacks:
   the right data type, channel count, and layout, which have to be recorded
   somewhere else. A wrong guess still loads without error, but the values are
   meaningless.
-- **One file per member.** `DataFrameWriter` writes every member of a data frame,
-  including `Clock`, `HubClock`, and each channel, to named columns in one file.
-  With `MatrixWriter`, each member needs its own selector, writer node, and file,
-  and these files have to be kept together and matched up when loading.
+- **One file per member.** `DataFrameWriter` writes every member of a data
+  frame, including `Clock`, `HubClock`, and each channel, to named columns in
+  one file. With `MatrixWriter`, each member needs its own selector, writer
+  node, and file, and these files have to be kept together and matched up when
+  loading.
 - **No compression.** `DataFrameWriter` can compress its files losslessly with
   [Zstandard](https://github.com/facebook/zstd).
 
@@ -99,11 +102,10 @@ low-bandwidth data streams that have simple values and small structures. The
 written. Setting `IncludeHeader` to `true` writes the member names as the first
 line.
 
-In the following workflow, a <xref:Bonsai.Reactive.Timestamp> operator
-connected to `ConfigureBreakoutBoard` saves the time the workflow started,
-along with the acquisition clock frequency and block sizes of the
-<xref:OpenEphys.Onix1.ContextTask>. A second `CsvWriter` saves the `Clock`,
-`BytesUsed`, and `PercentUsed` members of each
+In the following workflow, a <xref:Bonsai.Reactive.Timestamp> operator connected
+to `ConfigureBreakoutBoard` saves the time the workflow started, along with the
+acquisition parameters of the <xref:OpenEphys.Onix1.ContextTask>. A second
+`CsvWriter` saves the `Clock`, `BytesUsed`, and `PercentUsed` members of each
 <xref:OpenEphys.Onix1.MemoryMonitorDataFrame>.
 
 ::: workflow
@@ -116,16 +118,18 @@ Loading in Python might look something like:
 import numpy as np
 
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
-      'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt)
+      'formats': ('U40', 'u4', 'u4', 'u4')}
+meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, usecols=(0, 2, 8, 9))
 
 dt = {'names': ('clock', 'bytes', 'percent'),
       'formats': ('u8', 'u4', 'f8')}
 memory_use = np.genfromtxt("memory-use_0.csv", delimiter=',', dtype=dt, skip_header=1)
 ```
 
-When `IncludeHeader` is set to `true`, skip the first line of files by
-setting `skip_header=1`.
+`usecols` selects the timestamp, acquisition clock rate, and block size columns
+from `start-time_0.csv`. `skip_header=1` skips the first line of
+`memory-use_0.csv`, which holds the column names because `IncludeHeader` is set
+to `true` in the workflow.
 
 CSV files are human-readable and can be opened in a text editor or spreadsheet
 software. However, converting values to text incurs CPU overhead and produces
@@ -143,8 +147,11 @@ supported codec play in most video players, such as
 [VLC](https://www.videolan.org/vlc/).
 
 ::: workflow
-![Bonsai.Vision VideoWriter saving webcam video](../../workflows/getting-started/save-data/vision-video-writer.bonsai)
+![Bonsai.Vision VideoWriter saving webcam video](../../workflows/getting-started/save-data/video-writer.bonsai)
 :::
+
+Running this workflow requires a webcam or other video source that
+`CameraCapture` can open.
 
 `VideoWriter` doesn't need to know the frame size in advance. It takes the size
 and color format from the first frame it receives and resizes any later frames
@@ -180,18 +187,21 @@ It saves:
   not data frames
 - the time the workflow started and the acquisition parameters, with
   `CsvWriter`
+- every [MemoryMonitorDataFrame](xref:OpenEphys.Onix1.MemoryMonitorDataFrame),
+  with `DataFrameWriter`
 
 ::: workflow
-![Saving webcam video, digital input data, timestamped acquisition parameters, and the clock values of camera sync pulses](../../workflows/getting-started/save-data/video-sync.bonsai)
+![Saving webcam video, digital input data, timestamped acquisition parameters, memory monitor data, and the clock values of camera sync pulses](../../workflows/getting-started/save-data/video-sync.bonsai)
 :::
 
-The `DataFrameWriter` saves every change on the digital input port, along with
-its `Clock` data. Because `DataFrameWriter` is a sink operator, it passes data
-downstream unchanged, so the rest of the chain can connect directly to it.
-`HasFlag` checks the state of the sync input, `Zip` pairs that state with the
-`Clock` value of the same frame, and `DistinctUntilChangedBy` keeps only the
-elements when that state changes. `Condition` then keeps only the rising
-edges, and `MatrixWriter` saves their `Clock` values.
+The digital input `DataFrameWriter` saves every change on the digital input
+port, along with its `Clock` data. Because `DataFrameWriter` is a sink
+operator, it passes data downstream unchanged, so the rest of the chain can
+connect directly to it. `HasFlag` checks the state of the sync input, `Zip`
+pairs that state with the `Clock` value of the same frame, and
+`DistinctUntilChangedBy` keeps only the elements when that state changes.
+`Condition` then keeps only the rising edges, and `MatrixWriter` saves their
+`Clock` values.
 
 > [!TIP]
 > To avoid accidentally overwriting data, leave `Overwrite` set to `false` and
