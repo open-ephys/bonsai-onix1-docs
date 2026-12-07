@@ -6,10 +6,21 @@ title: OpenEphys.Onix1
 `OpenEphys.Onix1` is a [Bonsai](https://bonsai-rx.org/) library for the [ONIX
 PCIe Acquisition System](https://open-ephys.org/onix/oeps-9006). It supports:
 
-- Recording from [Neuropixels](https://www.neuropixels.org/) 1.0, 2.0 beta, and 2.0
-  probes, [UCLA Miniscope V4](https://open-ephys.org/miniscope-v4), tetrodes and other
-  passive electrodes through [Intan-based headstages](https://open-ephys.org/onix/oeps-7741),
-  and more.
+- Recording from:
+  - [Neuropixels](https://www.neuropixels.org/) 1.0 probes:
+    - Standard (NP1000, NP1001)
+    - NHP (NP1010–NP1017, NP1020–NP1022, NP1030–NP1033, NP1040–NP1042, NP1050,
+      NP1051)
+    - UHD fixed (NP1100, NP1120–NP1123)
+    - UHD switchable (NP1110)
+  - [Neuropixels](https://www.neuropixels.org/) 2.0 probes:
+    - Single-shank (NP2000, NP2003–NP2006)
+    - Quad-shank (NP2010, NP2013, NP2014)
+  - [Neuropixels](https://www.neuropixels.org/) 2.0 beta probes
+  - [UCLA Miniscope V4](https://open-ephys.org/miniscope-v4)
+  - Tetrodes and other passive electrodes through [Intan-based
+    headstages](https://open-ephys.org/onix/oeps-7741)
+  - And more
 - Automatic hardware synchronization across all data streams.
 - Torque-free commutation of ultra-thin (down to ~0.2 mm diameter) tethers.
 - High-performance closed-loop feedback (~100 µs loop times).
