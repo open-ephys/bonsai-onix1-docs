@@ -253,7 +253,7 @@ neighboring channels easier to see.
 Check that your electrodes pick up spikes. One channel's spike shapes can show whether it records a
 unit, and help you set a threshold for detecting them. With **Rate** chosen, the probe then shows
 the spike rate of every electrode. Like the
-[electrode survey](xref:neuropixels-configuration#survey-the-electrodes), the ProbeScope counts
+[electrode survey](xref:neuropixels-configuration#surveying-the-electrodes), the ProbeScope counts
 threshold crossings, not sorted units.
 
 1. Choose `Spike` from **Band**, or `AP` on a Neuropixels 1.0 probe with its spike filter on.

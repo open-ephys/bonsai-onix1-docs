@@ -12,10 +12,10 @@ This tutorial walks you through configuring Neuropixels probes with the GUIs of 
 <xref:OpenEphys.Onix1.ConfigureHeadstageNeuropixelsV1e> nodes, including how to:
 
 - scan for the probes connected to the headstage
-- adjust each probe's signal settings: its calibration files, reference, and polarity inversion,
-  and, on a Neuropixels 1.0 probe, its gains and spike-band filter
-- survey the electrodes for activity and choose the electrodes to record from, saving both to a
-  [ProbeInterface](https://probeinterface.readthedocs.io/en/main/format_spec.html) file
+- load each probe's calibration files and set its amplifier options: its reference and polarity
+  inversion, and, on a Neuropixels 1.0 probe, its gains and spike-band filter
+- survey the electrodes for activity and configure each probe's channel map, which sets the
+  electrodes it records from
 - save the configuration
 
 > [!TIP]
@@ -37,11 +37,11 @@ substantially, this tutorial has a tab for each: select the one for your headsta
 - Have each probe's calibration files on hand. Each probe's calibration files are named with its
   serial number.
 
-## Set up the workflow
+## Getting started with the GUI
 
-Copy the following workflow for your headstage into the Bonsai editor with the clipboard icon at its
-top right. The headstage configuration node in the top-level chain provides a GUI for configuring
-Neuropixels probes.
+A Neuropixels configuration GUI belongs to a headstage configuration node, such as the
+`ConfigureHeadstageNeuropixelsV2e` node in the following workflow. To get started, copy the workflow
+for your headstage into the Bonsai editor with the clipboard icon at its top right.
 
 # [Neuropixels 1.0](#tab/np1)
 
@@ -57,18 +57,50 @@ Neuropixels probes.
 
 ---
 
-## Configure the probes
+Double-click the headstage configuration node to open its GUI. The GUI only opens while the workflow
+is stopped.
 
-### Open the GUI
-
-To open the configuration GUI, double-click the headstage configuration node before starting the
-workflow.
-
+<!-- TODO: replace with a screenshot with the four areas below outlined and numbered -->
 ^^^
 ![The NeuropixelsV2e configuration GUI when opened for the first time](../../images/tutorials/neuropixels-configuration/np2-empty.png)
-^^^ The NeuropixelsV2e GUI when opened for the first time, with a tab for each of its two probes.
+^^^ The NeuropixelsV2e GUI when opened for the first time. The number labels correspond to the areas described in the list below.
 
-### Scan and enable probes
+The GUI has four areas:
+
+1. The **Headstage Control** panel, on the left, holds what applies to the whole headstage: the
+   connection to the hardware, the [scan](#scanning-for-and-enabling-probes) for connected probes, which
+   probes are enabled, and the [electrode survey](#surveying-the-electrodes). The arrow button at its
+   top collapses it, to give the other areas more room.
+1. The **device tabs**, along the top, select which of the headstage's devices the area below
+   shows: one tab for each probe (`NeuropixelsV2A` and `NeuropixelsV2B` on a Neuropixels 2.0
+   headstage, `NeuropixelsV1` on a Neuropixels 1.0 headstage), and a tab for the headstage's BNO055
+   orientation sensor. A dot on a probe's tab marks a channel map with unsaved changes.
+1. The **probe configuration area** shows the selected probe's channel map in the probe view, and
+   beside it, the probe's **Probe Settings** and the controls for editing its channel map. The probe
+   view appears once the probe has a [channel map](#configuring-the-channel-map).
+1. The **Log**, at the bottom, lists what the GUI does, and any warnings and errors, such as the
+   part and serial numbers a scan finds, or why it failed. To copy lines, click them (hold
+   <kbd>Shift</kbd> or <kbd>Ctrl</kbd> to select several), then press
+   <kbd>Ctrl</kbd>+<kbd>C</kbd>, or right-click and choose **Copy Selected**. To copy the whole log,
+   right-click any text and choose **Copy All**. The arrow button beside **Log** collapses it.
+
+### Where settings are saved
+
+The GUI's settings are stored in two places, which are saved at different times:
+
+| Settings | Stored in | Saved when |
+| :--- | :--- | :--- |
+| The port and port voltage, which probes are enabled, each probe's **Probe Settings**, and the path to each probe's ProbeInterface file | The headstage configuration node's properties, in the `.bonsai` workflow file | Clicking **OK** or closing the GUI with **X** applies them to the node. They're written to disk when you save the workflow in the Bonsai editor. |
+| Each probe's channel map, which electrodes are enabled and pinned, and the electrode survey's settings and results | The probe's [ProbeInterface](https://probeinterface.readthedocs.io/en/main/format_spec.html) file | Written to disk when you click **Save** in the probe's tab, or press <kbd>Ctrl</kbd>+<kbd>S</kbd> in the GUI. If you click **OK** with unsaved changes, the GUI asks whether to save them. |
+
+Clicking **Cancel**, or pressing <kbd>Esc</kbd>, puts the node's properties back as they were when
+the GUI opened, but doesn't undo changes already saved to a ProbeInterface file. The connection
+settings **Driver**, **Slot**, and **Permissive validation** aren't saved anywhere: they're reset
+each time the GUI opens.
+
+## Configuring Neuropixels probes
+
+### Scanning for and enabling probes
 
 The first step, before editing the configuration, is to find out which probes are connected to the
 headstage. A scan reads their part numbers and serial numbers, so that the GUI can automatically
@@ -76,7 +108,7 @@ select the correct probe geometry to load, list the matching calibration files, 
 software configuration doesn't match the hardware.
 
 1. The GUI opens its own connection to the ONIX hardware, outside the workflow, so that it can scan
-   and run the [electrode survey](#survey-the-electrodes). Before scanning, check this connection
+   and run the [electrode survey](#surveying-the-electrodes). Before scanning, check this connection
    under **Hardware configuration**, and click **Edit** to change it:
    - the **Driver** and **Slot**, equivalent to the `Driver` and `Index` properties of
      [CreateContext](xref:OpenEphys.Onix1.CreateContext). They're reset to `riffa` and 0 each time
@@ -87,14 +119,15 @@ software configuration doesn't match the hardware.
      calibration file for another probe. It's unchecked each time the GUI opens, and doesn't change
      the workflow's `ValidationLevel`.
 1. Click **Scan**. The GUI reads the part and serial numbers of detected probes, without configuring
-   or streaming, and lists the result for each of the headstage's ports. **Cancel** stops the scan.
+   or streaming, and lists the result for each of the headstage's ports, and in the log.
+   **Cancel** stops the scan.
    - A detected probe is listed in green, with its part number and serial number. If its tab
-     already holds a [ProbeInterface file](#create-and-edit-a-probeinterface-file) for a different
-     probe, amber text beside it says so, because the workflow won't run until they match.
-   - If a detected probe is enabled and its tab has no ProbeInterface file yet, the GUI offers to
-     load the default ProbeInterface file for its model. You can click **Yes** to load this
-     automatically selected probe geometry, or load one later, as described in
-     [Create or open the file](#create-or-open-the-file).
+     already holds a [channel map](#configuring-the-channel-map) for a different probe, amber text
+     beside it says so, because the workflow won't run until they match.
+   - If a detected probe is enabled and its tab has no channel map yet, the GUI offers to load the
+     default channel map for its model. You can click **Yes** to load this automatically selected
+     probe geometry, or load one later, as described in
+     [Creating or opening a channel map](#creating-or-opening-a-channel-map).
    - A port with nothing plugged in is listed as *not detected*.
 1. Under **Enabled probes**, uncheck any probes you don't want enabled. For example, on a
    Neuropixels 2.0 headstage with only one probe plugged in, disable the other probe. A disabled
@@ -105,16 +138,9 @@ software configuration doesn't match the hardware.
 ![The upper left of the GUI after a scan, with the Headstage Control panel and the probe tabs](../../images/tutorials/neuropixels-configuration/np2-scanned.png)
 ^^^ The Headstage Control panel after a scan that found an NP2014 for `NeuropixelsV2A` and nothing for `NeuropixelsV2B`, which is then disabled. The number labels correspond to the steps described in the ordered list above.
 
-After scanning, the **Log** at the bottom of the GUI prints the part number and serial number of
-each detected probe, or why the scan failed. More generally, the log prints the GUI's actions,
-warnings, and errors. To copy lines from the log, click them (hold <kbd>Shift</kbd> or
-<kbd>Ctrl</kbd> to select several), then press <kbd>Ctrl</kbd>+<kbd>C</kbd> or right-click and
-choose **Copy Selected**. To copy the whole log, right-click any text and choose **Copy All**. The
-arrow button beside **Log** collapses it to give the probe view more room.
+### Calibration files and amplifier options
 
-### Adjust the probe's signal settings
-
-The settings under **Probe Settings**, on the right of the tab, determine how data is
+The settings under **Probe Settings**, on the right of the probe's tab, determine how its data is
 corrected, referenced, and scaled.
 
 # [Neuropixels 1.0](#tab/np1)
@@ -134,21 +160,6 @@ corrected, referenced, and scaled.
 ![The Probe Settings of a Neuropixels 1.0 probe, on the right of its tab](../../images/tutorials/neuropixels-configuration/np1-settings.png)
 ^^^ The settings of `NeuropixelsV1` are on the right of its tab. The number labels correspond to the steps described in the ordered list above.
 
-> [!NOTE]
-> All the configuration described thus far is saved in the `.bonsai` workflow file as properties
-> of the headstage configuration node. This includes:
->
-> - the port and the port voltage
-> - whether the probe is enabled
-> - the gain and ADC calibration file paths
-> - the spike and LFP gains
-> - the reference
-> - whether the 300 Hz spike-band filter is on
-> - polarity inversion
->
-> The ProbeInterface file path, which is discussed in the next section, is also saved in the
-> workflow file.
-
 # [Neuropixels 2.0](#tab/np2)
 
 1. Under **Gain Calibration File**, click **Open...** and choose the gain calibration file to ensure
@@ -163,48 +174,40 @@ corrected, referenced, and scaled.
 ![The Probe Settings of a Neuropixels 2.0 probe, on the right of its tab](../../images/tutorials/neuropixels-configuration/np2-settings.png)
 ^^^ The settings of `NeuropixelsV2A` are on the right of its tab. The number labels correspond to the steps described in the ordered list above.
 
-> [!NOTE]
-> All the configuration described thus far is saved in the `.bonsai` workflow file as properties
-> of the headstage configuration node. This includes:
->
-> - the port and the port voltage
-> - which probes are enabled
-> - the gain calibration file paths
-> - the references, and the shanks of a `Tip` reference
-> - polarity inversion
->
-> The ProbeInterface file paths, which are discussed in the next section, are also saved in the
-> workflow file.
-
 ---
 
-### Create and edit a ProbeInterface file
+### Configuring the channel map
 
-A ProbeInterface file describes a probe's geometry: the position, shape, and shank of each of its
-electrodes. OpenEphys.Onix1 also uses it to store the probe's part and serial numbers, along with
-electrode-specific information: which electrodes are enabled, which are pinned, and the results of
-the electrode survey. This section covers what these electrode-specific settings mean.
+A probe's channel map sets which of its electrodes are recorded: it assigns one electrode to each of
+the probe's recording channels. This section shows how to find the most active electrodes with the
+electrode survey, and how to choose the electrodes to record from.
 
-#### Create or open the file
+The channel map is stored in a
+[ProbeInterface](https://probeinterface.readthedocs.io/en/main/format_spec.html) file, along with
+the probe's geometry (the position, shape, and shank of each of its electrodes), its part and serial
+numbers, which electrodes are pinned, and the results of the electrode survey. The workflow loads
+this file each time it starts.
 
-If the node already has a ProbeInterface file, the GUI loads it when it opens. Otherwise, load one
-in any of these ways:
+#### Creating or opening a channel map
 
-- Click **Yes** when the GUI offers a default ProbeInterface file after a scan, or later click
+If the node already has a ProbeInterface file, the GUI loads it when it opens. Otherwise, load a
+channel map in any of these ways:
+
+- Click **Yes** when the GUI offers a default channel map after a scan, or later click
   **Create new config.** beside the probe in the Headstage Control panel. With either option, the
   GUI automatically selects the geometry of the probe model the scan detected.
-- Choose a default ProbeInterface file yourself from **New** in the tab.
-- Click **Open...** to load an existing file, with its enabled electrodes, pins, and survey results
-  if they were saved.
+- Choose a probe model's default channel map yourself from **New** in the tab.
+- Click **Open...** to load a saved ProbeInterface file, with its enabled electrodes, pins, and
+  survey results.
 
-Loading a ProbeInterface file replaces the one already in the tab. Edits aren't written to disk
-until you [save the file](#save-the-probeinterface-file).
+Loading a channel map replaces the one already in the tab. Edits aren't written to disk until you
+[save the channel map](#saving-the-channel-map).
 
 ^^^
 ![The GUI after Create new config., with the controls for creating and opening a file enlarged below it](../../images/tutorials/neuropixels-configuration/np2-file.png)
-^^^ The GUI once a ProbeInterface file is loaded. For clarity, the outlined areas are shown enlarged below the screenshot: **Create new config.** in the Headstage Control panel (left), and **New** and **Open...** in the tab of `NeuropixelsV2A` (right).
+^^^ The GUI once a channel map is loaded. For clarity, the outlined areas are shown enlarged below the screenshot: **Create new config.** in the Headstage Control panel (left), and **New** and **Open...** in the tab of `NeuropixelsV2A` (right).
 
-Once a file is loaded, the probe view appears:
+Once a channel map is loaded, the probe view appears:
 
 1. The **minimap** shows the whole probe, with a yellow box around the part shown in the zoomed
    view. Drag in it to move the zoomed view.
@@ -215,27 +218,22 @@ Once a file is loaded, the probe view appears:
 
 The options on the right allow:
 
-- editing the ProbeInterface file. The file stores which electrodes to record from, and the
-  workflow loads it when it starts.
+- editing the channel map
 - changing the view of the probe
 - reading the details of the selected electrodes
 - taking distance measurements across the probe
-
-To give the probe view more room, collapse the Headstage Control panel with its arrow button.
 
 ^^^
 ![The tab of a probe once a file is loaded, with the minimap, the zoomed view, the mouse cursor's position, and the options on the right outlined](../../images/tutorials/neuropixels-configuration/np2-view.png)
 ^^^ The tab of `NeuropixelsV2A` once a file is loaded. The number labels correspond to the parts listed above.
 
-#### Survey the electrodes
+#### Surveying the electrodes
 
-A probe can only record from a fraction of its electrodes at once, and activity varies along its
-length, so it's useful to know which electrodes pick up the most activity before choosing which ones
-to record from. The electrode survey helps with this. On every enabled probe, it records briefly
-from each bank in turn, after 5 s for the amplifiers to settle, and detects spikes as threshold
-crossings. From these, it measures each electrode's SNR and rate of threshold crossings. Shown as
-colors on the probe view, these measurements point you to the electrodes that are likely to record
-the most activity.
+The electrode survey records briefly from all the electrodes of every enabled probe at once, a bank
+at a time, so that every electrode can be checked for activity before you choose the electrodes to record
+from. After 5 s for the amplifiers to settle, it records each bank and detects spikes as threshold
+crossings. From these, it measures each electrode's SNR and rate of threshold crossings, and shows
+them as colors on the probe view.
 
 1. In the Headstage Control panel, set the **Spike threshold (uV)**, the voltage a signal must
    cross to count as a spike, and the **Time per bank (s)**, the time each bank is recorded for.
@@ -249,8 +247,7 @@ the most activity.
    - a `.json` ProbeInterface file of the channel map it was recorded with, which you can load by
      following the
      [probeinterface documentation](https://probeinterface.readthedocs.io/en/main/api.html#probeinterface.read_probeinterface)
-1. Click **Start Survey**. Every enabled probe is surveyed at once, and each needs a ProbeInterface
-   file. Each bank records for 5 s while the amplifiers settle, then for **Time per bank (s)**.
+1. Click **Start Survey**. Each probe needs a ProbeInterface file. Each bank records for 5 s while the amplifiers settle, then for **Time per bank (s)**.
    **Cancel** stops the survey.
    - To survey only some banks and save time, first check **Select banks to survey (B)**, or press
      <kbd>B</kbd> over the probe view, and drag across the banks to include.
@@ -271,7 +268,7 @@ activity is. Its results are kept with the ProbeInterface file: when you open th
 GUI shows them, and warns if they're over a day old or were measured with different settings. If a
 scan finds a different serial number, the GUI hides them and says so in the log.
 
-#### Choose the electrodes to record from
+#### Choosing the electrodes to record from
 
 A probe has many more electrodes than its 384 recording channels. Each channel is multiplexed
 across a fixed set of electrodes, one in each bank, and records from one of them at a time. You
@@ -331,33 +328,20 @@ For every mouse and keyboard action, see the [Reference](#reference).
 > columns are on, and move the selection up the probe with **Offset**, which stops at the last bank. The
 > column indicator beside it only shows the preset's columns, and can't be changed directly.
 
-#### Save the ProbeInterface file
+#### Saving the channel map
 
-The configuration made above, such as which electrodes to record from, is loaded from the file when
-the workflow starts. Save it before closing the GUI. A tab with unsaved changes is marked with a
-dot, and says so at its top right. Click **Save**, or press <kbd>Ctrl</kbd>+<kbd>S</kbd>. If
-there's no file yet, choose where to save one. Next to the workflow is a good place.
+Save the channel map to its ProbeInterface file before closing the GUI: the workflow loads it from
+the file when it starts. A tab with unsaved changes is marked with a dot, and says so at its top
+right. Click **Save**, or press <kbd>Ctrl</kbd>+<kbd>S</kbd>. If there's no file yet, choose where
+to save one. Next to the workflow is a good place.
 
-> [!NOTE]
-> All configuration parameters described in
-> [Create and edit a ProbeInterface file](#create-and-edit-a-probeinterface-file) are saved in the
-> ProbeInterface file, not in the `.bonsai` workflow file. This includes:
->
-> - which electrodes are enabled and pinned
-> - each electrode's spike amplitude, spike rate, and noise, from the survey
-> - which banks were surveyed
-> - the survey's spike threshold, time per bank, and date
-> - the serial number of the surveyed probe
+### Applying and saving the configuration
 
-### Save the probe configuration
-
-Now that you've edited the probe configuration, apply the changes to the workflow by clicking
-**OK** at the bottom of the GUI or **X** at its top right. If you have unsaved changes, the GUI asks
-whether to save them before it closes. If there is no ProbeInterface file yet, it offers to save
-them to a new one, and warns that the workflow won't run without it. Clicking **Cancel** or
-pressing <kbd>Esc</kbd> instead restores the node's properties to what they were when the GUI
-opened, but it won't undo changes already saved to the ProbeInterface file. Finally, save the workflow, so that
-the settings are kept the next time you open it.
+Click **OK** at the bottom of the GUI, or **X** at its top right, to apply the settings to the
+headstage configuration node. If a channel map has unsaved changes, the GUI asks whether to save
+them first. If a probe has no ProbeInterface file yet, it offers to save one, and warns that the
+workflow won't run without it. Then save the workflow in the Bonsai editor, so that the node's
+settings are kept the next time you open it. See [Where settings are saved](#where-settings-are-saved).
 
 Your probe is now configured. The next time you
 [start the workflow](xref:workflow-editor#starting-the-workflow), it records from the electrodes
@@ -373,7 +357,7 @@ you chose. To watch their signals live, laid out on the probe, see
 ^^^ The gestures of each mouse button and the wheel over the probe view.
 
 - Clicking away from the electrodes also clears the selection.
-- The ProbeScope's probe pane is a [zoomed view](#create-or-open-the-file) without the minimap, and
+- The ProbeScope's probe pane is a [zoomed view](#creating-or-opening-a-channel-map) without the minimap, and
   works the same way. See [Viewing Ephys and Analog Data](xref:view-ephys-data#probe-pane).
 
 ### Keyboard actions
@@ -388,6 +372,8 @@ you chose. To watch their signals live, laid out on the probe, see
   the GUI.
 
 ### Rulers
+
+<!-- TODO: add an image of a ruler on the probe view -->
 
 To measure between two points on the probe, click **Add** next to **Rulers**, or press
 <kbd>R</kbd>, then drag from one point to the other. A ruler gives the distance across the probe
