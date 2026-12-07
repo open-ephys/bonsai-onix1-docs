@@ -14,7 +14,7 @@ electrode depth.
 
 > [!NOTE]
 > - To plot probeinterface data, [save the probe's ProbeInterface file](xref:neuropixels-configuration#save-the-probeinterface-file) 
->   into the same directory of your data.
+>   in the same directory as your data.
 > - By default, this script only populates plots for the Neuropixels 2.0 probe A and leaves plots
 >   for Neuropixels 2.0 probe B empty. If you are recording from both probes and want to plot probe
 >   B ephys and probe data, uncomment the relevant lines in the script.

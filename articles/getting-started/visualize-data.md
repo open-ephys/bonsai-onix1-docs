@@ -104,11 +104,10 @@ For example, the MatVisualizer allows configuration of:
 
 ## Use dedicated visualizer nodes
 
-As Bonsai's default type visualizers are meant to be agnostic to the type of
-data produced, they are not as featureful as visualizers designed to be dedicated
-to viewing a specific kind of data, such as ephys data or, more specifically,
-Neuropixels data. For this reason, Bonsai accommodates nodes that can serve as
-dedicated visualizers for specific data. `OpenEphys.Onix1.Design` provides the
+Bonsai's default type visualizers work with any type of data, so they can't offer
+features specific to one kind of data, such as ephys or Neuropixels data. For
+this reason, Bonsai supports nodes that serve as dedicated visualizers for
+specific data. `OpenEphys.Onix1.Design` provides the
 following dedicated visualizer nodes:
 
 - `WaveformScope`, a generic node for viewing analog and ephys data.

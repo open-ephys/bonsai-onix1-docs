@@ -12,22 +12,22 @@ This tutorial shows how to watch ephys and analog data live with two kinds of vi
 - The `WaveformScope` draws each channel's waveform, whatever device the data comes from. It
   accepts a matrix of samples, such as the `AmplifierData` member of a data frame.
 - The `NeuropixelsV1ProbeScope` and `NeuropixelsV2ProbeScope` are specific to Neuropixels probes.
-  They accept the whole data frames of a <xref:OpenEphys.Onix1.NeuropixelsV1eData> or
+  They accept whole data frames from a <xref:OpenEphys.Onix1.NeuropixelsV1eData> or
   <xref:OpenEphys.Onix1.NeuropixelsV2eData> node, draw the probe beside its channels' waveforms,
-  and add features to find, filter and group channels.
+  and add features to find, filter, and group channels.
 
 The ProbeScopes are built on the WaveformScope's viewer, so the two work the same way. Where they
 look different, a section has a tab for each: select **ProbeScope** or **WaveformScope**. Sections
-that only apply to the ProbeScopes say so. The tutorial starts with the features you'll use most,
+that only apply to the ProbeScopes say so. The tutorial starts with the features you'll use most
 and moves on to more specialized ones.
 
 > [!TIP]
 > Each GUI element has a tooltip that describes its function, shown when you hover over it with
 > your mouse cursor.
 
-The screenshots show data from a recording of area CA1 of a mouse hippocampus with a Neuropixels
-2.0 quad-shank probe, from [DANDI:001470](https://dandiarchive.org/dandiset/001470/draft)
-(Mohapatra, Leaman, Janssen, Baker and van der Meer, CC BY 4.0).
+The screenshots show data from a recording of area CA1 of mouse hippocampus with a Neuropixels 2.0
+quad-shank probe, from [DANDI:001470](https://dandiarchive.org/dandiset/001470/draft)
+(Mohapatra, Leaman, Janssen, Baker, and van der Meer, CC BY 4.0).
 
 ## Prerequisites
 
@@ -67,7 +67,7 @@ Neuropixels 2.0:
 </div>
 </div>
 
-You must [configure your probe(s)](xref:neuropixels-configuration) to start the workflow.
+You must [configure your probe(s)](xref:neuropixels-configuration) before starting the workflow.
 
 The ProbeScope screenshots show the `NeuropixelsV2ProbeScope`, but the `NeuropixelsV1ProbeScope`'s
 GUI is very similar. Where the two differ substantially, a note says so.
@@ -81,28 +81,29 @@ This workflow shows the amplifier data of a headstage-64's RHD2164:
 :::
 
 A WaveformScope accepts single-channel [Mats](xref:OpenCV.Net.Mat) of any depth, with a row for
-each channel and a column for each sample, such as the `AmplifierData` of an
-<xref:OpenEphys.Onix1.Rhd2164Data> or <xref:OpenEphys.Onix1.Rhs2116Data> data frame, or the
-`AnalogData` of an <xref:OpenEphys.Onix1.AnalogInput> data frame. It doesn't accept a whole
+each channel and a column for each sample, such as the `AmplifierData` member of the data frames
+from an <xref:OpenEphys.Onix1.Rhd2164Data> or <xref:OpenEphys.Onix1.Rhs2116Data> node, or the
+`AnalogData` member of the data frames from an <xref:OpenEphys.Onix1.AnalogInput> node. It doesn't accept a whole
 [ONIX data frame](xref:data-elements), so
 [select the member](xref:visualize-data#select-data-members) that holds the data, as in the
 workflow above.
 
 A WaveformScope has no prior knowledge of the device that produces the data, so it can't know the
-data's sample rate, units or limits. You must fill these in yourself, in its properties in the
+data's sample rate, units, or limits. You must fill these in yourself, in its properties in the
 Bonsai editor's property grid:
 
 <div class="side-by-side wide-text">
 <div>
 
-1. **SampleRate**, and **Scale** and **Offset**, which convert each sample into the units drawn:
+1. **SampleRate**, **Scale**, and **Offset**. **SampleRate** is the data's sample rate.
+   **Scale** and **Offset** convert each sample into the units drawn:
    (sample − **Offset**) × **Scale**. For the RHD2164, an **Offset** of 32768 and a **Scale** of
    0.195 give microvolts.
 1. **SaturationLow** and **SaturationHigh**, the sample values at which a channel clips. Leave them
-   empty for integer data that fills its type, such as the RHD2164's. Set them for floating point
+   empty for integer data that fills its type, such as the RHD2164's. Set them for floating-point
    data, or for an ADC that doesn't fill its integer type.
-1. **HistorySize**, how much recent signal is kept to scroll back through while paused, in
-   megabytes.
+1. **HistorySize**, the memory, in megabytes, kept for scrolling back through the signal while
+   paused.
 1. **ColorGroupingEnabled** and **ColorGrouping**, which draw neighboring channels in a shared
    color, in groups of a fixed size.
 
@@ -132,8 +133,8 @@ node.
 Data starts accumulating in the record, which holds the data you can view after pausing the
 display. Once the record is full, the oldest data is dropped as the newest is added. The record
 clears and starts accumulating again when you resume the display after pausing. The bar under
-**Pause** shows how full the record is, and **Record Length** how many seconds of data it holds, out
-of the most it can hold.
+**Pause** shows how full the record is, and **Record Length** shows how many seconds of data it
+holds, out of its capacity.
 
 # [ProbeScope](#tab/probescope)
 
@@ -142,7 +143,7 @@ of the most it can hold.
 ^^^ A ProbeScope with its default settings: the wideband signal at a 2.5 s timebase, ordered by depth with a lane for each shank, beside the probe pane.
 
 A ProbeScope's record holds a fixed amount of time, which its `HistorySeconds` property sets
-(10 s by default). A Neuropixels probe's 10 s take about 460 MB of memory.
+(10 s by default). Ten seconds of data from a Neuropixels probe takes about 460 MB of memory.
 
 # [WaveformScope](#tab/waveformscope)
 
@@ -164,15 +165,15 @@ Every setting is a property of the node, and is saved when you save the workflow
 > This section doesn't apply to the WaveformScope, which draws the channels in the order of the
 > rows of its data.
 
-The order of the rows decides what you can compare at a glance. Ordered by depth, the default,
-neighboring electrodes sit in neighboring rows, so a spike seen on several electrodes, or a rhythm
+The order of the rows decides what you can compare at a glance. When the rows are ordered by depth
+(the default), neighboring electrodes sit in neighboring rows, so a spike seen on several electrodes, or a rhythm
 that changes with depth, shows as one pattern. Ordered physically, each row also sits at its
 electrode's depth, so the plot is laid out to the probe's scale: stretches with no enabled
 electrodes show as gaps of their size, and electrodes at the same depth overlap. Ordered by channel
 number, the rows match the channels in the recorded data, which helps when you track down a channel
 by its number.
 
-1. Choose the order from **Order**: `Depth`, `Physical` or `Channel`.
+1. Choose the order from **Order**: `Depth`, `Physical`, or `Channel`.
 1. On a multi-shank probe ordered by depth or physically, check **Shanks** (<kbd>K</kbd>) to draw
    each shank in a lane of its own. To widen a lane, click the button in its top corner, or press
    <kbd>L</kbd>.
@@ -221,8 +222,8 @@ For every key and gesture, see the [Reference](#reference).
 
 If you do want to see every channel simultaneously, the heatmap can facilitate this: it draws each
 channel as a row of color instead of a trace. Negative values are blue and positive ones red to
-yellow, brighter the larger they are, fading to black near zero. You can see all the channels at
-once, and more easily inspect activity across neighboring channels.
+yellow, brighter the larger they are, fading to black near zero. This makes activity across
+neighboring channels easier to see.
 
 1. Check **Heatmap**, or press <kbd>H</kbd>.
 1. Check **Fit**, or press <kbd>F</kbd>, to fit every channel into the plot.
@@ -251,15 +252,17 @@ once, and more easily inspect activity across neighboring channels.
 
 Check that your electrodes pick up spikes. One channel's spike shapes can show whether it records a
 unit, and help you set a threshold for detecting them. With **Rate** chosen, the probe then shows
-the event rate of every electrode.
+the spike rate of every electrode. Like the
+[electrode survey](xref:neuropixels-configuration#survey-the-electrodes), the ProbeScope counts
+threshold crossings, not sorted units.
 
-1. Choose `Spike` from **Band**.
+1. Choose `Spike` from **Band**, or `AP` on a Neuropixels 1.0 probe with its spike filter on.
 1. Click an electrode on the probe to select its channel. The bottom of the probe pane names the
-   channel, electrode and shank.
+   channel, electrode, and shank.
 1. Double-click the electrode, or the channel's trace, to expand the channel.
 1. Press <kbd>U</kbd>, or check the box under **Threshold (uV)**, to detect threshold crossings.
    The channel's waveforms build up in the event pane beside it.
-1. Choose **Rate** above the probe to color each electrode by its channel's event rate.
+1. Choose **Rate** above the probe to color each electrode by its channel's spike rate.
 
 ^^^
 <video controls style="width:100%">
@@ -269,11 +272,9 @@ the event rate of every electrode.
 
 Set the threshold in the field beside its box, or drag the dashed line in the event pane. Choosing
 **Rate** turns on detection if it's off. The **...** button sets each waveform's window (2 ms) and
-pre-trigger time (0.5 ms), and the time constant the event rate is averaged over (1 s). **Clear**
-starts the events over. With **Rate** chosen, set the brightest rate in the field beside the color
-scale, and drag the handle on the scale to set the darkest. Like the
-[electrode survey](xref:neuropixels-configuration#survey-the-electrodes), the ProbeScope counts
-threshold crossings, not sorted units.
+pre-trigger time (0.5 ms), and the time constant the spike rate is averaged over (1 s). **Clear**
+discards the collected waveforms. With **Rate** chosen, set the brightest rate in the field beside
+the color scale, and drag the handle on the scale to set the darkest.
 
 ### Change the timebase
 
@@ -289,8 +290,7 @@ double-click again to collapse it.
 
 At short timebases, where a sweep lasts 10 refreshes of the display or fewer (on a 60 Hz display,
 0.1 s and shorter), each frame shows the last whole sweep, as on a triggered oscilloscope. The
-longest timebase is the length of the record, and while paused, what the record
-holds.
+longest timebase is the length of the record and, while paused, the span of data in the record.
 
 # [ProbeScope](#tab/probescope)
 
@@ -321,11 +321,13 @@ as the interval between two spikes, or a spike's height against the noise.
 1. Press <kbd>Space</kbd>, or click **Pause**.
 1. Press <kbd>C</kbd>, or check **Cursors**. They measure the selected channel: click its trace to
    select it.
-1. Drag a cursor's line to move it. <kbd>←</kbd> and <kbd>→</kbd> step the active cursor a pixel
+1. Drag a cursor's line to move it. <kbd>←</kbd> and <kbd>→</kbd> step the active cursor one pixel
    column at a time.
-1. Click **+ Add cursor**, or press <kbd>+</kbd>, to add a cursor, up to four.
+1. Click **+ Add cursor**, or press <kbd>+</kbd>, to add a cursor (up to four).
 1. Read each cursor's time and amplitude in the table, and its distance from the reference cursor,
-   **C0**: **dt** and its frequency **1/dt**, and the amplitude difference **dy**.
+   **C0**:
+   - **dt**, the time difference, and **1/dt**, its frequency
+   - **dy**, the amplitude difference
 
 # [ProbeScope](#tab/probescope)
 
@@ -344,22 +346,22 @@ A WaveformScope doesn't know the units of its data, so it labels amplitudes in a
 
 ---
 
-Click a cursor's time label to make it the reference. <kbd>Delete</kbd> removes the active cursor,
-**Home** brings every cursor into view, and while paused, a cursor's button in the table centers
-the view on it. Where a pixel column holds several samples, a cursor reads their minimum and
+Click a cursor's time label to make it the reference. <kbd>Delete</kbd> removes the active cursor.
+The **Home** button, beside **+ Add cursor**, brings the cursors back into view, keeping their
+spacing. While paused, a cursor's button in the table centers the view on it. Where a pixel column holds several samples, a cursor reads their minimum and
 maximum, so **dy** is given as a range.
 
 ### Watch for clipping
 
 A clipping channel has hit the limit of its range, and the signal beyond it is lost for good.
-Watch for it so you can fix the cause, such as a poor reference or, on a Neuropixels 1.0 probe, too
-high a gain, before you record.
+Watch for it so you can fix the cause, such as a poor reference or, on a Neuropixels 1.0 probe, an
+excessive gain, before you record.
 
-1. Watch the channel labels. A label flashes red while its channel has reached the limit within the
-   last second.
+1. Watch the channel labels. A label flashes red if its channel reached the limit in the last
+   second.
 1. When **CLIPPING** flashes in the plot's top right corner, click it to bring the first clipping
    channel into view.
-1. To silence the warnings, uncheck **Clipping**. Hidden channels don't warn.
+1. To silence the warnings, uncheck **Clipping**. Hidden channels don't raise warnings.
 
 # [ProbeScope](#tab/probescope)
 
@@ -373,7 +375,7 @@ high a gain, before you record.
 ![The clipping warning](../../images/tutorials/view-ephys-data/waveform-clipping.png)
 ^^^ The clipping warning, paused, which holds the marks steady. This recording never clipped, so for this screenshot **SaturationLow** and **SaturationHigh** were set to −120 and 120 µV. The number labels correspond to the steps described in the ordered list above.
 
-A WaveformScope finds the limits from its **SaturationLow** and **SaturationHigh** properties, or
+A WaveformScope finds the limits from its **SaturationLow** and **SaturationHigh** properties or,
 when they are empty, from the range of the data's integer type. See
 [Set up the workflow](#set-up-the-workflow).
 
@@ -385,17 +387,18 @@ when they are empty, from the range of the data's integer type. See
 > This section doesn't apply to the WaveformScope, which draws its data as it receives it. To filter
 > it, place a filter node, such as a <xref:Bonsai.Dsp.Butterworth>, before the WaveformScope.
 
-The raw signal mixes slow field potentials, spikes and noise. Filters pick out the part you want to
+The raw signal mixes slow field potentials, spikes, and noise. Filters pick out the part you want to
 look at, and remove noise the channels share.
 
 1. Leave **AC** checked to remove each channel's offset with a 1 Hz high-pass filter.
 1. Check **CMR** (common median reference) to subtract from each channel the median of the channels
    that share its ADC, which removes noise they have in common.
-1. Choose the signal from **Band**: `Wideband`, `Spike` or `LFP`.
+1. Choose the signal from **Band**: `Wideband`, `Spike`, or `LFP`. On a Neuropixels 1.0 probe with
+   its spike filter on, the choices are `AP` and `LFP`.
 
 > [!NOTE]
 > The bands differ between the `NeuropixelsV1ProbeScope` and the `NeuropixelsV2ProbeScope`, as
-> Neuropixels 1.0 probes record their own spike and LFP bands. See [Bands](#bands).
+> Neuropixels 1.0 probes record their own AP and LFP bands. See [Bands](#bands).
 
 ^^^
 <video controls style="width:100%">
@@ -438,13 +441,13 @@ Groups mark channels that belong together, so you can pick them out in a crowded
 # [ProbeScope](#tab/probescope)
 
 A ProbeScope's groups are channels you choose, such as those near one unit, and you can come back to
-them in one keypress. They're saved with the workflow.
+them with one keypress. They're saved with the workflow.
 
 1. Drag a box over electrodes on the probe to select them.
-1. Press <kbd>Ctrl</kbd>+<kbd>1</kbd>, or <kbd>Ctrl</kbd>+click swatch **1**, to make them group 1.
+1. Press <kbd>Ctrl</kbd>+<kbd>1</kbd>, or <kbd>Ctrl</kbd>+click the **1** swatch, to make them group 1.
    <kbd>Shift</kbd> adds them to the group instead.
 1. Check **Groups**, or choose **Groups** above the probe, or press <kbd>G</kbd>, to draw each
-   grouped channel in its group's color, and the others grey.
+   grouped channel in its group's color, and the others gray.
 
 ^^^
 ![Channels in groups 1 to 4](../../images/tutorials/view-ephys-data/groups.png)
@@ -481,15 +484,15 @@ are saved with the workflow.
 ![The ProbeScope's control panel with numbered controls](../../images/tutorials/view-ephys-data/control-panel.png)
 ^^^ The ProbeScope's control panel. The number labels correspond to the list below.
 
-1. **Band**, **CMR** and **AC** set the signal drawn (see [Bands](#bands)). **Heatmap**,
-   **Cursors**, **Clipping** and **Groups** turn those features on.
+1. **Band**, **CMR**, and **AC** set the signal drawn (see [Bands](#bands)). **Heatmap**,
+   **Cursors**, **Clipping**, and **Groups** turn those features on.
 1. **Order** and **Shanks** set the order of the rows.
 1. **Timebase (s)** sets the time one sweep spans.
-1. **Chan. Height (px)**, **Fit** and **Range (uV)** set the row height and the amplitude each row
+1. **Chan. Height (px)**, **Fit**, and **Range (uV)** set the row height and the amplitude each row
    spans (**Color** in the heatmap).
 1. **Palette** sets the trace colors.
-1. **Threshold (uV)** detects threshold crossings. **...** sets the detection, and **Clear**
-   starts it over.
+1. **Threshold (uV)** detects threshold crossings. **...** sets the detection parameters, and
+   **Clear** discards the collected waveforms.
 1. **Pause** pauses the display. The bar shows how full the record is.
 
 # [WaveformScope](#tab/waveformscope)
@@ -499,19 +502,19 @@ are saved with the workflow.
 ^^^ The WaveformScope's control panel. The number labels correspond to the list below.
 
 1. **Timebase (s)** sets the time one sweep spans.
-1. **Chan. Height (px)**, **Fit** and **Range** set the row height and the amplitude each row spans
-   (**Color** in the heatmap).
+1. **Chan. Height (px)**, **Fit**, and **Range** set the row height and the amplitude each row
+   spans (**Color** in the heatmap).
 1. **Palette** sets the trace colors.
 1. **Color Groups** draws neighboring channels in a shared color, in groups of the size beside it.
-1. **Heatmap**, **Cursors** and **Clipping** turn those features on.
+1. **Heatmap**, **Cursors**, and **Clipping** turn those features on.
 1. **Pause** pauses the display. The bar shows how full the record is.
 
 ---
 
-The arrow beside **Control Panel** folds the panel away, or brings it back.
+The arrow beside **Control Panel** collapses or expands the panel.
 
 > [!NOTE]
-> Number fields, such as **Timebase**, **Range** and **Threshold (uV)**, take effect when you leave
+> Number fields, such as **Timebase**, **Range**, and **Threshold (uV)**, take effect when you leave
 > the field, by pressing <kbd>Enter</kbd> or clicking elsewhere.
 
 ### Keys
@@ -524,7 +527,7 @@ The keys follow one scheme. Keys are ignored while you type in a field.
 
 - <kbd>W</kbd> and <kbd>S</kbd> scroll through the channels, and <kbd>A</kbd> and <kbd>D</kbd>
   move through time while paused.
-- <kbd>Shift</kbd> makes a move larger, most of a screen.
+- <kbd>Shift</kbd> makes each move larger: most of a screen.
 - <kbd>Ctrl</kbd> zooms: with <kbd>W</kbd> and <kbd>S</kbd> the row height, with <kbd>A</kbd> and
   <kbd>D</kbd> the timebase.
 - <kbd>Alt</kbd> with <kbd>W</kbd> and <kbd>S</kbd> sets the range.
@@ -532,9 +535,9 @@ The keys follow one scheme. Keys are ignored while you type in a field.
 With a channel expanded, <kbd>Q</kbd> and <kbd>E</kbd> expand the previous or next channel.
 <kbd>Esc</kbd> cancels a zoom box.
 
-The keys for the probe pane, shanks, threshold crossings and groups (<kbd>P</kbd>, <kbd>K</kbd>,
+The keys for the probe pane, shanks, threshold crossings, and groups (<kbd>P</kbd>, <kbd>K</kbd>,
 <kbd>L</kbd>, <kbd>U</kbd>, <kbd>G</kbd>, and <kbd>1</kbd> to <kbd>9</kbd>) only apply to the
-ProbeScopes. <kbd>1</kbd> to <kbd>9</kbd> select a group's electrodes, and pressed twice, fit its
+ProbeScopes. <kbd>1</kbd> to <kbd>9</kbd> select a group's electrodes and, pressed twice, fit its
 channels to the plot.
 
 ### Mouse
@@ -552,7 +555,8 @@ channels to the plot.
 > [!NOTE]
 > This section doesn't apply to the WaveformScope, which has no probe pane.
 
-The probe pane moves, selects and measures as the zoomed view of the configuration GUI does, with
+The probe pane supports moving, selecting, and measuring as the zoomed view of the configuration
+GUI does, with
 the same mouse and keyboard actions and rulers, as described in the probe configuration GUI's
 [Reference](xref:neuropixels-configuration#reference) section (though it can't change the
 probe's configuration). **Ruler** adds a ruler, like **Add** beside **Rulers** in the configuration
@@ -568,9 +572,12 @@ resizes it.
 | Band | Neuropixels 2.0 | Neuropixels 1.0 |
 | :--- | :--- | :--- |
 | `Wideband` | 0.5 Hz to 10 kHz, 30 kHz | 0.2 Hz to 10 kHz, 30 kHz, only with the probe's 300 Hz spike filter off |
-| `Spike` | 300 Hz to 6 kHz, 30 kHz | 300 Hz to 10 kHz as the probe records it, or 300 Hz to 6 kHz filtered from `Wideband` |
+| `AP` | Not offered | 300 Hz to 10 kHz, 30 kHz, as the probe records it, only with the probe's 300 Hz spike filter on |
+| `Spike` | 300 Hz to 6 kHz, 30 kHz | 300 Hz to 6 kHz, 30 kHz, filtered from `Wideband`, only with the probe's 300 Hz spike filter off |
 | `LFP` | 0.5 Hz to 500 Hz, 2.5 kHz | 0.2 Hz to 500 Hz, 2.5 kHz |
 
 Neuropixels 2.0 probes record a wideband signal, and the ProbeScope filters the other bands from it.
-Neuropixels 1.0 probes record their own spike and LFP bands. All bands are in microvolts. The
-`Spike` band is high-pass filtered already, so **AC** is disabled for it.
+Neuropixels 1.0 probes record their own AP and LFP bands. With the probe's spike filter off, its AP
+band is wideband instead, and the ProbeScope filters the `Spike` band from it. All bands are in
+microvolts. The `AP` and `Spike` bands are high-pass filtered already, so **AC** is disabled for
+them.

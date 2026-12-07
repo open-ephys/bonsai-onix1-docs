@@ -5,15 +5,15 @@ title: Configuring Neuropixels Probes
 
 ^^^
 ![The NeuropixelsV2e configuration GUI after an electrode survey](../../images/tutorials/neuropixels-configuration/np2-hero.png)
-^^^ The NeuropixelsV2e configuration GUI after an electrode survey of a recording from mouse hippocampus. Electrode color shows SNR × Rate, which is high where an electrode records large, frequent spikes, so that you can select electrodes that are measuring the most activity to record from.
+^^^ The NeuropixelsV2e configuration GUI after an electrode survey of a recording from mouse hippocampus. Electrode color shows SNR × Rate, which is high on electrodes that detect large, frequent spikes.
 
 This tutorial walks you through configuring Neuropixels probes with the GUIs of the
 <xref:OpenEphys.Onix1.ConfigureHeadstageNeuropixelsV2e> and
 <xref:OpenEphys.Onix1.ConfigureHeadstageNeuropixelsV1e> nodes, including how to:
 
 - scan for the probes connected to the headstage
-- adjust each probe's signal settings: its calibration files, reference and polarity inversion, and
-  on a Neuropixels 1.0 probe, its gains and spike-band filter as well
+- adjust each probe's signal settings: its calibration files, reference, and polarity inversion,
+  and, on a Neuropixels 1.0 probe, its gains and spike-band filter
 - survey the electrodes for activity and choose the electrodes to record from, saving both to a
   [ProbeInterface](https://probeinterface.readthedocs.io/en/main/format_spec.html) file
 - save the configuration
@@ -22,9 +22,9 @@ This tutorial walks you through configuring Neuropixels probes with the GUIs of 
 > Each GUI element has a tooltip that describes its function, shown when you hover over it with
 > your mouse cursor.
 
-The screenshots show the NeuropixelsV2e GUI, with data from a recording of area CA1 of a mouse
+The screenshots show the NeuropixelsV2e GUI, with data from a recording of area CA1 of mouse
 hippocampus with a Neuropixels 2.0 quad-shank probe, from
-[DANDI:001470](https://dandiarchive.org/dandiset/001470/draft) (Mohapatra, Leaman, Janssen, Baker
+[DANDI:001470](https://dandiarchive.org/dandiset/001470/draft) (Mohapatra, Leaman, Janssen, Baker,
 and van der Meer, CC BY 4.0). The NeuropixelsV1e GUI works the same way, and where the two differ
 substantially, this tutorial has a tab for each: select the one for your headstage.
 
@@ -34,8 +34,8 @@ substantially, this tutorial has a tab for each: select the one for your headsta
   `OpenEphys.Onix1.Design` package.
 - Connect the Neuropixels 1.0 or 2.0 headstage to a port of the ONIX breakout board, and switch the
   port on.
-- Have each probe's calibration files on hand. A probe's respective calibration file(s) should
-  match its serial number.
+- Have each probe's calibration files on hand. Each probe's calibration files are named with its
+  serial number.
 
 ## Set up the workflow
 
@@ -66,7 +66,7 @@ workflow.
 
 ^^^
 ![The NeuropixelsV2e configuration GUI when opened for the first time](../../images/tutorials/neuropixels-configuration/np2-empty.png)
-^^^ The NeuropixelsV2e GUI when opened for the first time, with a tab for each of its two probes. The NeuropixelsV1e GUI has a single probe tab, `NeuropixelsV1`.
+^^^ The NeuropixelsV2e GUI when opened for the first time, with a tab for each of its two probes.
 
 ### Scan and enable probes
 
@@ -78,7 +78,7 @@ software configuration doesn't match the hardware.
 1. The GUI opens its own connection to the ONIX hardware, outside the workflow, so that it can scan
    and run the [electrode survey](#survey-the-electrodes). Before scanning, check this connection
    under **Hardware configuration**, and click **Edit** to change it:
-   - the **Driver** and **Slot**, as for the `Driver` and `Index` properties of
+   - the **Driver** and **Slot**, equivalent to the `Driver` and `Index` properties of
      [CreateContext](xref:OpenEphys.Onix1.CreateContext). They're reset to `riffa` and 0 each time
      the GUI opens.
    - the **Port** and the port voltage, which also set the headstage node's `Port` and
@@ -93,13 +93,13 @@ software configuration doesn't match the hardware.
      probe, amber text beside it says so, because the workflow won't run until they match.
    - If a detected probe is enabled and its tab has no ProbeInterface file yet, the GUI offers to
      load the default ProbeInterface file for its model. You can click **Yes** to load this
-     automatically selected probe geometry, or defer until
+     automatically selected probe geometry, or load one later, as described in
      [Create or open the file](#create-or-open-the-file).
    - A port with nothing plugged in is listed as *not detected*.
 1. Under **Enabled probes**, uncheck any probes you don't want enabled. For example, on a
    Neuropixels 2.0 headstage with only one probe plugged in, disable the other probe. A disabled
-   probe isn't configured, recorded or surveyed. Clicking the tab of a disabled probe will show its
-   controls as greyed out.
+   probe isn't configured, recorded, or surveyed. A disabled probe's tab shows its controls grayed
+   out.
 
 ^^^
 ![The upper left of the GUI after a scan, with the Headstage Control panel and the probe tabs](../../images/tutorials/neuropixels-configuration/np2-scanned.png)
@@ -107,15 +107,15 @@ software configuration doesn't match the hardware.
 
 After scanning, the **Log** at the bottom of the GUI prints the part number and serial number of
 each detected probe, or why the scan failed. More generally, the log prints the GUI's actions,
-warnings and errors. To copy lines from the log, click them, with <kbd>Shift</kbd> or
-<kbd>Ctrl</kbd> to select several, then press <kbd>Ctrl</kbd>+<kbd>C</kbd> or right-click and
+warnings, and errors. To copy lines from the log, click them (hold <kbd>Shift</kbd> or
+<kbd>Ctrl</kbd> to select several), then press <kbd>Ctrl</kbd>+<kbd>C</kbd> or right-click and
 choose **Copy Selected**. To copy the whole log, right-click any text and choose **Copy All**. The
-arrow button beside **Log** collapses it, to give the probe view more room.
+arrow button beside **Log** collapses it to give the probe view more room.
 
 ### Adjust the probe's signal settings
 
 The settings under **Probe Settings**, on the right of the tab, determine how data is
-corrected, referenced and scaled.
+corrected, referenced, and scaled.
 
 # [Neuropixels 1.0](#tab/np1)
 
@@ -125,7 +125,7 @@ corrected, referenced and scaled.
 1. Choose the **Spike Gain** and **LFP Gain**. Higher gains resolve smaller signals but clip sooner.
    The defaults, 1000x and 50x, suit most recordings.
 1. Choose the **Reference**, the signal every recording channel is measured against.
-1. Leave **300 Hz spike-band high-pass filter** checked unless you need the spike band from DC. The
+1. Leave **300 Hz spike-band high-pass filter** checked unless you need the spike band down to DC. The
    survey always records with it on.
 1. Leave **Invert polarity** checked. Neuropixels amplifiers invert the signal, and this flips it
    back, so spikes are negative.
@@ -155,7 +155,7 @@ corrected, referenced and scaled.
    data accuracy. After a scan, the file browser shows only the files named with the probe's
    serial number.
 1. Choose the **Reference**, the signal every recording channel is measured against. With `Tip`,
-   check the shanks whose tips to use.
+   check which shanks' tips to use.
 1. Leave **Invert polarity** checked. Neuropixels amplifiers invert the signal, and this flips it
    back, so spikes are negative.
 
@@ -180,45 +180,43 @@ corrected, referenced and scaled.
 
 ### Create and edit a ProbeInterface file
 
-A ProbeInterface file describes a probe's geometry: the position, shape and shank of each of its
-electrodes. OpenEphys.Onix1 also uses it to store the probe's part and serial numbers, and
-electrode-specific information such as which electrodes are enabled and pinned and the results of
-the electrode survey. This section will cover what these electrode-specific configurations
-mean.
+A ProbeInterface file describes a probe's geometry: the position, shape, and shank of each of its
+electrodes. OpenEphys.Onix1 also uses it to store the probe's part and serial numbers, along with
+electrode-specific information: which electrodes are enabled, which are pinned, and the results of
+the electrode survey. This section covers what these electrode-specific settings mean.
 
 #### Create or open the file
 
-If the node already has a ProbeInterface file, the GUI loads it when opened. Otherwise, load one
+If the node already has a ProbeInterface file, the GUI loads it when it opens. Otherwise, load one
 in any of these ways:
 
 - Click **Yes** when the GUI offers a default ProbeInterface file after a scan, or later click
   **Create new config.** beside the probe in the Headstage Control panel. With either option, the
   GUI automatically selects the geometry of the probe model the scan detected.
 - Choose a default ProbeInterface file yourself from **New** in the tab.
-- Click **Open...** to load an existing file, with its enabled electrodes, pins and survey results
-  if saved.
+- Click **Open...** to load an existing file, with its enabled electrodes, pins, and survey results
+  if they were saved.
 
-Loading a ProbeInterface file replaces the one in the tab if you had already loaded one. Any edits
-to a ProbeInterface file aren't written to a file until you
-[save it](#save-the-probeinterface-file).
+Loading a ProbeInterface file replaces the one already in the tab. Edits aren't written to disk
+until you [save the file](#save-the-probeinterface-file).
 
 ^^^
-![The GUI after Create new config., with the controls for creating and opening a file zoomed-in below it](../../images/tutorials/neuropixels-configuration/np2-file.png)
-^^^ The GUI once a ProbeInterface file is loaded. The outlined areas are zoomed-in below the GUI: **Create new config.** in the Headstage Control panel (left), and **New** and **Open...** in the tab of `NeuropixelsV2A` (right).
+![The GUI after Create new config., with the controls for creating and opening a file enlarged below it](../../images/tutorials/neuropixels-configuration/np2-file.png)
+^^^ The GUI once a ProbeInterface file is loaded. For clarity, the outlined areas are shown enlarged below the screenshot: **Create new config.** in the Headstage Control panel (left), and **New** and **Open...** in the tab of `NeuropixelsV2A` (right).
 
 Once a file is loaded, the probe view appears:
 
 1. The **minimap** shows the whole probe, with a yellow box around the part shown in the zoomed
    view. Drag in it to move the zoomed view.
 1. The **zoomed view** is drawn to scale, in micrometers.
-1. The pointer's position is shown in the zoomed view's lower right corner.
+1. The mouse cursor's position is shown in the zoomed view's lower right corner.
 1. On the right are more options: **Preset**, **Electrode Selection**, **Electrode Survey**,
-   **Contact Info** and **Rulers**.
+   **Contact Info**, and **Rulers**.
 
 The options on the right allow:
 
-- editing the ProbeInterface file, which stores which electrodes to record from, and which the
-  workflow loads when it starts
+- editing the ProbeInterface file. The file stores which electrodes to record from, and the
+  workflow loads it when it starts.
 - changing the view of the probe
 - reading the details of the selected electrodes
 - taking distance measurements across the probe
@@ -226,7 +224,7 @@ The options on the right allow:
 To give the probe view more room, collapse the Headstage Control panel with its arrow button.
 
 ^^^
-![The tab of a probe once a file is loaded, with the minimap, the zoomed view, the pointer's position and the options on the right outlined](../../images/tutorials/neuropixels-configuration/np2-view.png)
+![The tab of a probe once a file is loaded, with the minimap, the zoomed view, the mouse cursor's position, and the options on the right outlined](../../images/tutorials/neuropixels-configuration/np2-view.png)
 ^^^ The tab of `NeuropixelsV2A` once a file is loaded. The number labels correspond to the parts listed above.
 
 #### Survey the electrodes
@@ -260,17 +258,18 @@ the most activity.
    measured, and choose what to color by:
    - **SNR**: the size of its spikes relative to its noise, which is highest close to a neuron,
      however often that neuron fires
-   - **Firing Rate (Hz)**: how often the signal crosses the threshold, which noise also adds to
+   - **Firing Rate (Hz)**: how often the signal crosses the threshold, which noise also contributes
+     to
    - **SNR × Rate**: high only where spikes are both large and frequent, so usually the best guide
 
 ^^^
 ![The survey controls in the Headstage Control panel and in the probe's tab](../../images/tutorials/neuropixels-configuration/np2-survey.png)
-^^^ The survey controls in the Headstage Control panel and in the tab of `NeuropixelsV2A`, after a survey. The outlined areas are zoomed-in below the GUI. The number labels correspond to the steps described in the ordered list above.
+^^^ The survey controls in the Headstage Control panel and in the tab of `NeuropixelsV2A`, after a survey. For clarity, the outlined areas are shown enlarged below the screenshot. The number labels correspond to the steps described in the ordered list above.
 
 The survey counts threshold crossings, not sorted units, so treat its numbers as a guide to where
 activity is. Its results are kept with the ProbeInterface file: when you open the file again, the
 GUI shows them, and warns if they're over a day old or were measured with different settings. If a
-scan finds a different serial number, it hides them and says so in the log.
+scan finds a different serial number, the GUI hides them and says so in the log.
 
 #### Choose the electrodes to record from
 
@@ -286,7 +285,7 @@ that shares its channel. Your choice is written to the hardware each time the wo
    to add to the selection, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd> to remove from it.
 1. Click **Enable (E)** to record from the selected electrodes. Enabling more electrodes later, for
    example to add another region, disables any of these electrodes that share a channel with the new
-   ones. To keep the selected electrodes no matter what you enable afterwards, click
+   ones. To keep the selected electrodes no matter what you enable afterward, click
    **Enable & Pin (P)** instead. This pins each electrode's channel to that electrode, so the other
    electrodes that share the channel are blocked from being selected until the pin is released.
 
@@ -294,13 +293,13 @@ that shares its channel. Your choice is written to the hardware each time the wo
 ![The probe view and tab with the most active electrodes of shank 0 enabled](../../images/tutorials/neuropixels-configuration/np2-electrodes.png)
 ^^^ The most active stretch of shank 0 selected and enabled. The number labels correspond to the steps described in the ordered list above.
 
-**Contact Info**, at the bottom of the tab, describes the selected electrodes, or the one
-under the pointer: their indices, channels, shanks, banks, positions and survey measurements, and
-whether they're pinned or blocked. For a blocked electrode, it names the electrode holding its
-channel, with a button to release that pin.
+**Contact Info**, at the bottom of the tab, describes the selected electrodes, or the one under
+the mouse cursor: their indices, channels, shanks, banks, positions, and survey measurements, as
+well as whether they're pinned or blocked. For a blocked electrode, it names the electrode holding
+its channel, with a button to release that pin.
 
 Instead of selecting electrodes by hand, you can choose a ready-made selection from **Preset**,
-such as one bank, or on a multi-shank probe the same stretch of every shank. It replaces the
+such as one bank or, on a multi-shank probe, the same stretch of every shank. It replaces the
 selection and clears any pins.
 
 The video below demonstrates navigating the probe view as well as electrode selection and
@@ -329,7 +328,7 @@ For every mouse and keyboard action, see the [Reference](#reference).
 > Neuropixels 1.0 UHD probes don't let you choose electrodes one at a time. UHD fixed probes
 > (`NP1100`, `NP1120` to `NP1123`) have exactly 384 electrodes, always enabled. The UHD switchable
 > probe (`NP1110`) switches its electrodes in tiles: choose a **Preset**, which sets which of its 8
-> columns are on, and move it up the probe with **Offset**, which stops at the last bank. The
+> columns are on, and move the selection up the probe with **Offset**, which stops at the last bank. The
 > column indicator beside it only shows the preset's columns, and can't be changed directly.
 
 #### Save the ProbeInterface file
@@ -345,19 +344,19 @@ there's no file yet, choose where to save one. Next to the workflow is a good pl
 > ProbeInterface file, not in the `.bonsai` workflow file. This includes:
 >
 > - which electrodes are enabled and pinned
-> - each electrode's spike amplitude, firing rate and noise, from the survey
+> - each electrode's spike amplitude, spike rate, and noise, from the survey
 > - which banks were surveyed
-> - the survey's spike threshold, time per bank and date
+> - the survey's spike threshold, time per bank, and date
 > - the serial number of the surveyed probe
 
 ### Save the probe configuration
 
 Now that you've edited the probe configuration, apply the changes to the workflow by clicking
 **OK** at the bottom of the GUI or **X** at its top right. If you have unsaved changes, the GUI asks
-whether to save them before it closes. If they have no ProbeInterface file to go to yet, it offers
-to save them to a new one, and warns that the workflow won't run without it. Clicking **Cancel** or
-pressing <kbd>Esc</kbd> instead puts back the node's properties as they were when the GUI opened,
-but it won't undo a ProbeInterface file you've already saved. Finally, save the workflow, so that
+whether to save them before it closes. If there is no ProbeInterface file yet, it offers to save
+them to a new one, and warns that the workflow won't run without it. Clicking **Cancel** or
+pressing <kbd>Esc</kbd> instead restores the node's properties to what they were when the GUI
+opened, but it won't undo changes already saved to the ProbeInterface file. Finally, save the workflow, so that
 the settings are kept the next time you open it.
 
 Your probe is now configured. The next time you
@@ -383,8 +382,8 @@ you chose. To watch their signals live, laid out on the probe, see
 ![The keyboard, with the GUI's keys colored by what they act on](../../images/tutorials/neuropixels-configuration/keyboard.png)
 ^^^ The GUI's keys, colored by what they act on.
 
-- Keys act on the tab you're in, and not while you're typing in a field.
-- <kbd>B</kbd> works with the pointer over the probe view.
+- Keys act on the current tab and are ignored while you type in a field.
+- <kbd>B</kbd> works with the mouse cursor over the probe view.
 - <kbd>Esc</kbd> first cancels a box or ruler being drawn, then clears the selection, then cancels
   the GUI.
 
@@ -392,6 +391,6 @@ you chose. To watch their signals live, laid out on the probe, see
 
 To measure between two points on the probe, click **Add** next to **Rulers**, or press
 <kbd>R</kbd>, then drag from one point to the other. A ruler gives the distance across the probe
-(`x`), along it (`y`) and in a straight line (`r`), in µm, and its angle. Click a ruler to select
+(`x`), along it (`y`), and in a straight line (`r`), in µm, and its angle. Click a ruler to select
 it, and press <kbd>Delete</kbd> to remove it. **Clear**, or <kbd>Shift</kbd>+<kbd>Delete</kbd>,
 removes every ruler. Rulers aren't saved.
