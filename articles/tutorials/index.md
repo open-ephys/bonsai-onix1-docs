@@ -34,8 +34,9 @@ Tutorials include:
   configuration GUI in full: giving each probe a channel configuration, choosing and pinning
   electrodes, setting gain and reference, finding active electrodes with the electrode survey, and
   saving the configuration to the workflow and the ProbeInterface file.
-- [Viewing Ephys and Analog Data](xref:view-ephys-data): shows how to:
-  - use a WaveformScope to visualize ephys and analog data, with trace plots, the heatmap, the
-    timebase, cursors, and clipping warnings
-  - use a ProbeScope to visualize Neuropixels data, with the same features plus band filtering,
-    spike detection, and each electrode's spike rate shown on the probe
+- [Viewing Ephys and Analog Data](xref:view-ephys-data): shows how to set up a WaveformScope for
+  headstage ephys data or the breakout board's analog inputs, and use it to inspect the signals
+  with trace plots, the heatmap, the timebase, cursors, and clipping warnings.
+- [Viewing Neuropixels Data](xref:view-neuropixels-data): shows how to use a ProbeScope to
+  visualize Neuropixels data, with the same features as the WaveformScope plus band filtering,
+  spike detection, and each electrode's spike rate shown on the probe.

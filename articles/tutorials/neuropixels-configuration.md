@@ -76,13 +76,68 @@ The GUI has four areas:
    headstage, `NeuropixelsV1` on a Neuropixels 1.0 headstage), and a tab for the headstage's BNO055
    orientation sensor. A dot on a probe's tab marks a channel map with unsaved changes.
 1. The **probe configuration area** shows the selected probe's channel map in the probe view, and
-   beside it, the probe's **Probe Settings** and the controls for editing its channel map. The probe
-   view appears once the probe has a [channel map](#configuring-the-channel-map).
+   beside it, the probe's **Probe Settings** and the controls for editing its channel map. The
+   [probe view](#the-probe-view) appears once the probe has a
+   [channel map](#configuring-the-channel-map).
 1. The **Log**, at the bottom, lists what the GUI does, and any warnings and errors, such as the
    part and serial numbers a scan finds, or why it failed. To copy lines, click them (hold
    <kbd>Shift</kbd> or <kbd>Ctrl</kbd> to select several), then press
    <kbd>Ctrl</kbd>+<kbd>C</kbd>, or right-click and choose **Copy Selected**. To copy the whole log,
    right-click any text and choose **Copy All**. The arrow button beside **Log** collapses it.
+
+### The probe view
+
+Once a probe has a [channel map](#configuring-the-channel-map), its tab shows the probe view, where
+you see the probe's electrodes, choose the ones to record from, and see the
+[electrode survey](#surveying-the-electrodes)'s results:
+
+1. The **minimap** shows the whole probe, with a yellow box around the part shown in the zoomed
+   view. Drag in it to move the zoomed view.
+1. The **zoomed view** is drawn to scale, in micrometers.
+1. The mouse cursor's position is shown in the zoomed view's lower right corner.
+1. On the right are more options: **Preset**, **Electrode Selection**, **Electrode Survey**,
+   **Contact Info**, and **Rulers**.
+
+The options on the right allow:
+
+- editing the channel map
+- changing the view of the probe
+- reading the details of the selected electrodes
+- taking distance measurements across the probe
+
+^^^
+![The tab of a probe once a file is loaded, with the minimap, the zoomed view, the mouse cursor's position, and the options on the right outlined](../../images/tutorials/neuropixels-configuration/np2-view.png)
+^^^ The tab of `NeuropixelsV2A` once a file is loaded. The number labels correspond to the parts listed above.
+
+The ProbeScope's probe pane is a zoomed view without the minimap, and works the same way. See
+[Viewing Neuropixels Data](xref:view-neuropixels-data#the-probe-pane).
+
+### Mouse and keyboard actions
+
+^^^
+![A mouse, with the gestures of each button and the wheel](../../images/tutorials/neuropixels-configuration/mouse.png)
+^^^ The gestures of each mouse button and the wheel over the probe view.
+
+- Clicking away from the electrodes also clears the selection.
+
+^^^
+![The keyboard, with the GUI's keys colored by what they act on](../../images/tutorials/neuropixels-configuration/keyboard.png)
+^^^ The GUI's keys, colored by what they act on.
+
+- Keys act on the current tab and are ignored while you type in a field.
+- <kbd>B</kbd> works with the mouse cursor over the probe view.
+- <kbd>Esc</kbd> first cancels a box or ruler being drawn, then clears the selection, then cancels
+  the GUI.
+
+### Rulers
+
+<!-- TODO: add an image of a ruler on the probe view -->
+
+To measure between two points on the probe, click **Add** next to **Rulers**, or press
+<kbd>R</kbd>, then drag from one point to the other. A ruler gives the distance across the probe
+(`x`), along it (`y`), and in a straight line (`r`), in µm, and its angle. Click a ruler to select
+it, and press <kbd>Delete</kbd> to remove it. **Clear**, or <kbd>Shift</kbd>+<kbd>Delete</kbd>,
+removes every ruler. Rulers aren't saved.
 
 ### Where settings are saved
 
@@ -207,25 +262,7 @@ Loading a channel map replaces the one already in the tab. Edits aren't written 
 ![The GUI after Create new config., with the controls for creating and opening a file enlarged below it](../../images/tutorials/neuropixels-configuration/np2-file.png)
 ^^^ The GUI once a channel map is loaded. For clarity, the outlined areas are shown enlarged below the screenshot: **Create new config.** in the Headstage Control panel (left), and **New** and **Open...** in the tab of `NeuropixelsV2A` (right).
 
-Once a channel map is loaded, the probe view appears:
-
-1. The **minimap** shows the whole probe, with a yellow box around the part shown in the zoomed
-   view. Drag in it to move the zoomed view.
-1. The **zoomed view** is drawn to scale, in micrometers.
-1. The mouse cursor's position is shown in the zoomed view's lower right corner.
-1. On the right are more options: **Preset**, **Electrode Selection**, **Electrode Survey**,
-   **Contact Info**, and **Rulers**.
-
-The options on the right allow:
-
-- editing the channel map
-- changing the view of the probe
-- reading the details of the selected electrodes
-- taking distance measurements across the probe
-
-^^^
-![The tab of a probe once a file is loaded, with the minimap, the zoomed view, the mouse cursor's position, and the options on the right outlined](../../images/tutorials/neuropixels-configuration/np2-view.png)
-^^^ The tab of `NeuropixelsV2A` once a file is loaded. The number labels correspond to the parts listed above.
+Once a channel map is loaded, the [probe view](#the-probe-view) appears.
 
 #### Surveying the electrodes
 
@@ -319,7 +356,8 @@ deselection, enabling, pinning, and unblocking:
 </video>
 ^^^ Choosing electrodes and moving around the probe view, in the order of the steps above.
 
-For every mouse and keyboard action, see the [Reference](#reference).
+For every mouse and keyboard action, see
+[Mouse and keyboard actions](#mouse-and-keyboard-actions).
 
 > [!NOTE]
 > Neuropixels 1.0 UHD probes don't let you choose electrodes one at a time. UHD fixed probes
@@ -346,37 +384,5 @@ settings are kept the next time you open it. See [Where settings are saved](#whe
 Your probe is now configured. The next time you
 [start the workflow](xref:workflow-editor#starting-the-workflow), it records from the electrodes
 you chose. To watch their signals live, laid out on the probe, see
-[Viewing Ephys and Analog Data](xref:view-ephys-data).
+[Viewing Neuropixels Data](xref:view-neuropixels-data).
 
-## Reference
-
-### Mouse actions
-
-^^^
-![A mouse, with the gestures of each button and the wheel](../../images/tutorials/neuropixels-configuration/mouse.png)
-^^^ The gestures of each mouse button and the wheel over the probe view.
-
-- Clicking away from the electrodes also clears the selection.
-- The ProbeScope's probe pane is a [zoomed view](#creating-or-opening-a-channel-map) without the minimap, and
-  works the same way. See [Viewing Ephys and Analog Data](xref:view-ephys-data#probe-pane).
-
-### Keyboard actions
-
-^^^
-![The keyboard, with the GUI's keys colored by what they act on](../../images/tutorials/neuropixels-configuration/keyboard.png)
-^^^ The GUI's keys, colored by what they act on.
-
-- Keys act on the current tab and are ignored while you type in a field.
-- <kbd>B</kbd> works with the mouse cursor over the probe view.
-- <kbd>Esc</kbd> first cancels a box or ruler being drawn, then clears the selection, then cancels
-  the GUI.
-
-### Rulers
-
-<!-- TODO: add an image of a ruler on the probe view -->
-
-To measure between two points on the probe, click **Add** next to **Rulers**, or press
-<kbd>R</kbd>, then drag from one point to the other. A ruler gives the distance across the probe
-(`x`), along it (`y`), and in a straight line (`r`), in µm, and its angle. Click a ruler to select
-it, and press <kbd>Delete</kbd> to remove it. **Clear**, or <kbd>Shift</kbd>+<kbd>Delete</kbd>,
-removes every ruler. Rulers aren't saved.
