@@ -22,3 +22,6 @@ Tutorials include:
 - [Using Long Tethers](xref:long-tethers): explains what limits tether length and how to set the
   port voltage manually so that tethers longer than the supplied 2.5 m deliver enough voltage to the
   headstage.
+- [Restarting Recordings on Error](xref:restart-on-error): shows how to wrap an acquisition workflow
+  so that it automatically closes the hardware, reopens it, and starts a new set of data files when
+  an error occurs.
