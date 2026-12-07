@@ -26,21 +26,19 @@ Board example workflow, the `DigitalInput`'s `DeviceName` property is set to
 "BreakoutBoard/DigitalInput". This links the `DigitalInput` operator to the
 corresponding configuration operator.
 
-`Clock`, `DigitalInputs`, and `Buttons` are all members of
-`DigitalInputDataFrame` which are each selected by a
-[MemberSelector](xref:Bonsai.Expressions.MemberSelectorBuilder) operator. They
-contain the <xref:OpenEphys.Onix1.ContextTask.AcquisitionClockHz>-based sample
-times, digital port status, and buttons' status, respectively. The
-[MatrixWriter](xref:Bonsai.Dsp.MatrixWriter) operators save the selected members
-to files with the following format: `digital-clock_<filecount>.raw`,  and
-`digital-pins_<filecount>.raw`, and `digital-buttons_<filecount>.raw`,
-respectively.
+The <xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> operator saves each
+`DigitalInputDataFrame` to a file with the following format:
+`digital-input_<filecount>.arrow`. This includes the `Clock`, `DigitalInputs`,
+and `Buttons` members, which contain the
+<xref:OpenEphys.Onix1.ContextTask.AcquisitionClockHz>-based sample times,
+digital port status, and buttons' status, respectively.
 
-Because `MatrixWriter` is a _sink_ operator, its output sequence is equivalent
-to its input sequence. For example, the output of the `MatrixWriter` connected
-to `Button` is equivalent to `Button`'s output. Therefore, it's possible to
-process digital data by branching directly off the `MatrixWriter` operators. The
-selected `DigitalInputs` and `Buttons` members are both enumerator types:
+[!INCLUDE [data-writing](../../../includes/data-writing.md)]
+
+The `DigitalInputs` and `Buttons` members are also each selected by a
+[MemberSelector](xref:Bonsai.Expressions.MemberSelectorBuilder) operator so that
+digital data can be processed downstream. The selected `DigitalInputs` and
+`Buttons` members are both enumerator types:
 <xref:OpenEphys.Onix1.DigitalPortState> and
 <xref:OpenEphys.Onix1.BreakoutButtonState>, respectively. Enumerators assign
 names to values. When `DigitalPortState` or `BreakoutButtonState` is connected

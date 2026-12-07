@@ -1,8 +1,9 @@
 # Import necessary packages
 import os
 import numpy as np
+import pyarrow as pa
+import pyarrow.compute  # Needed to convert the run-end encoded LfpData columns to NumPy arrays
 import matplotlib.pyplot as plt
-import spikeinterface.extractors as se
 import probeinterface
 import probeinterface.plotting
 
@@ -17,11 +18,19 @@ start_t = 3.0                                              # Plot start time (se
 dur = 2.0                                                  # Plot time duration (seconds)
 
 # Neuropixels 1.0 constants
-fs_hz_ap = 30e3
-fs_hz_lfp = fs_hz_ap / 12
+lfp_stride = 12        # One LFP sample is acquired for every 12 AP samples
 sample_offset = 512
 sample_gain = 1171.875
-num_channels = 384
+
+def load_arrow(file_name):
+    """Memory-map an Arrow file written by DataFrameWriter. Data is read from disk only when it is used."""
+    return pa.ipc.open_file(pa.memory_map(os.path.join(data_directory, file_name))).read_all()
+
+def time_slice(table, start_t, end_t):
+    """Keep the rows of a table whose Clock is from start_t up to end_t seconds."""
+    time = table['Clock'].to_numpy() / meta['acq_clk_hz']
+    first, last = np.searchsorted(time, [start_t, end_t])
+    return table.slice(first, last - first)
 
 #%%  Load acquisition session data
 
@@ -33,41 +42,33 @@ print(f'Acquisition clock rate was {meta["acq_clk_hz"] / 1e6 } MHz')
 
 #%% Load Neuropixels 1.0 probe data
 
-# Load and scale Neuropixels 1.0 AP data
-gain_to_uV_ap = sample_gain / ap_gain
-offset_to_uV_ap = -sample_offset * gain_to_uV_ap
-rec_ap = se.read_binary(os.path.join(data_directory, f'np1-spike_{suffix}.raw'),
-                        sampling_frequency=fs_hz_ap,
-                        dtype=np.uint16,
-                        num_channels=num_channels,
-                        gain_to_uV=gain_to_uV_ap,
-                        offset_to_uV=offset_to_uV_ap)
-rec_ap.set_times(np.fromfile(os.path.join(data_directory, f'np1-clock_{suffix}.raw'), dtype=np.uint64).astype(np.double) / meta['acq_clk_hz'],
-                 with_warning=False)
-rec_ap_slice = rec_ap.time_slice(start_time=start_t, end_time=start_t+dur)
+np1 = time_slice(load_arrow(f'np1_{suffix}.arrow'), start_t, start_t + dur)
 
-# Load and scale Neuropixels 1.0 LFP data
-gain_to_uV_lfp = sample_gain / lfp_gain
-offset_to_uV_lfp = -sample_offset * gain_to_uV_lfp
-rec_lfp = se.read_binary(os.path.join(data_directory, f'np1-lfp_{suffix}.raw'),
-                         sampling_frequency=fs_hz_lfp,
-                         dtype=np.uint16,
-                         num_channels=num_channels,
-                         gain_to_uV=gain_to_uV_lfp,
-                         offset_to_uV=offset_to_uV_lfp)
-rec_lfp.set_times(rec_ap.get_times()[::12], with_warning=False)
-rec_lfp_slice = rec_lfp.time_slice(start_time=start_t, end_time=start_t+dur)
+# Convert clock cycles to seconds
+ap_time = np1['Clock'].to_numpy() / meta['acq_clk_hz']
+
+# Load and scale Neuropixels 1.0 AP data
+ap = np.asarray(np1.select([f'SpikeData{i}' for i in range(plot_num_channels)]))
+ap_uV = (ap.astype(np.float32) - sample_offset) * (sample_gain / ap_gain)
+
+# LFP data is sampled at 1/12 of the AP rate, so each LFP sample is repeated over 12 rows.
+# Keep one row per LFP sample.
+lfp = np.asarray(np1.select([f'LfpData{i}' for i in range(plot_num_channels)]))[::lfp_stride]
+lfp_uV = (lfp.astype(np.float32) - sample_offset) * (sample_gain / lfp_gain)
+lfp_time = ap_time[::lfp_stride]
 
 #%% Load BNO055 data
 
-dt = {'names': ('clock', 'euler', 'quat', 'is_quat_id', 'accel', 'grav', 'temp'),
-      'formats': ('u8', '(1,3)f8', '(1,4)f8', '?', '(1,3)f8', '(1,3)f8', 'f8')}
-bno055 = np.genfromtxt(os.path.join(data_directory, f'bno055_{suffix}.csv'), delimiter=',', dtype=dt)
+bno055_table = time_slice(load_arrow(f'bno055_{suffix}.arrow'), start_t, start_t + dur)
+bno055 = {
+    'euler': np.asarray(bno055_table.select(['EulerAngle_Yaw', 'EulerAngle_Pitch', 'EulerAngle_Roll'])),
+    'quat': np.asarray(bno055_table.select(['Quaternion_X', 'Quaternion_Y', 'Quaternion_Z', 'Quaternion_W'])),
+    'accel': np.asarray(bno055_table.select(['Acceleration_X', 'Acceleration_Y', 'Acceleration_Z'])),
+    'grav': np.asarray(bno055_table.select(['Gravity_X', 'Gravity_Y', 'Gravity_Z'])),
+}
 
 # Convert clock cycles to seconds
-bno055_time = bno055['clock'] / meta['acq_clk_hz']
-
-bno055_time_mask = np.bitwise_and(bno055_time >= start_t, bno055_time < start_t + dur)
+bno055_time = bno055_table['Clock'].to_numpy() / meta['acq_clk_hz']
 
 #%% Plot time series
 
@@ -75,43 +76,41 @@ fig = plt.figure(figsize=(12, 8))
 
 # Plot scaled Neuropixels 1.0 AP data
 plt.subplot(611)
-plt.plot(rec_ap_slice.get_times(), 
-         rec_ap_slice.get_traces(return_scaled=True, channel_ids=np.arange(plot_num_channels)))
+plt.plot(ap_time, ap_uV)
 plt.xlabel('Time (seconds)')
 plt.ylabel('µV')
 plt.title('AP Band Voltage')
 
 # Plot scaled Neuropixels 1.0 LFP data
 plt.subplot(612)
-plt.plot(rec_lfp_slice.get_times(), 
-         rec_lfp_slice.get_traces(return_scaled=True, channel_ids=np.arange(plot_num_channels)))
+plt.plot(lfp_time, lfp_uV)
 plt.xlabel('Time (seconds)')
 plt.ylabel('µV')
 plt.title('LFP Band Voltage')
 
 # Plot BNO055 data
 plt.subplot(613)
-plt.plot(bno055_time[bno055_time_mask], bno055['euler'].squeeze()[bno055_time_mask])
+plt.plot(bno055_time, bno055['euler'])
 plt.xlabel('Time (seconds)')
 plt.ylabel('degrees')
 plt.title('Euler Angles')
 plt.legend(['Yaw', 'Pitch', 'Roll'])
 
 plt.subplot(614)
-plt.plot(bno055_time[bno055_time_mask], bno055['quat'].squeeze()[bno055_time_mask])
+plt.plot(bno055_time, bno055['quat'])
 plt.xlabel('Time (seconds)')
 plt.title('Quaternion')
 plt.legend(['X', 'Y', 'Z', 'W'])
 
 plt.subplot(615)
-plt.plot(bno055_time[bno055_time_mask], bno055['accel'].squeeze()[bno055_time_mask])
+plt.plot(bno055_time, bno055['accel'])
 plt.xlabel('Time (seconds)')
 plt.ylabel('m/s\u00b2')
 plt.title('Linear Acceleration')
 plt.legend(['X', 'Y', 'Z'])
 
 plt.subplot(616)
-plt.plot(bno055_time[bno055_time_mask], bno055['grav'].squeeze()[bno055_time_mask])
+plt.plot(bno055_time, bno055['grav'])
 plt.xlabel('Time (seconds)')
 plt.ylabel('m/s\u00b2')
 plt.title('Gravity Vector')

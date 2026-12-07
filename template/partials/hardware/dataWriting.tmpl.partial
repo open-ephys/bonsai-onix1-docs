@@ -1,0 +1,12 @@
+<div class="TIP">
+  <h5>TIP</h5>
+  <p>
+    <a class="xref" href="~/api/OpenEphys.Onix1.DataFrameWriter.DataFrameWriter.html">DataFrameWriter</a>
+    saves every member of each data frame, along with its name and data type, to an <a
+    href="https://arrow.apache.org/">Apache Arrow</a> file. <a class="xref"
+    href="~/articles/getting-started/save-data.html#dataframewriter">Saving Data</a> introduces it
+    alongside Bonsai's other writers, and the <a class="xref"
+    href="~/articles/tutorials/data-frame-writer.html">DataFrameWriter tutorial</a> explains how it
+    works in greater detail.
+  </p>
+</div>

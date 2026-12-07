@@ -32,5 +32,7 @@ clipboard icon in the top right. This workflow:
 ![/workflows/hardware/ucla-miniscope-v4/ucla-miniscope-v4.bonsai workflow](../../../workflows/hardware/ucla-miniscope-v4/ucla-miniscope-v4.bonsai)
 :::
 
+[!INCLUDE [data-writing](../../../includes/data-writing.md)]
+
 The following pages in the UCLA Miniscope v4 Guide provide a breakdown of the
 above example workflow.

@@ -7,10 +7,8 @@
     <Nodes>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:NeuropixelsV2eBetaData">
-          <onix1:DeviceName>HeadstageNeuropixelsV2eBeta/NeuropixelsV2eBeta</onix1:DeviceName>
+          <onix1:DeviceName>HeadstageNeuropixelsV2eBeta/NeuropixelsV2A</onix1:DeviceName>
           <onix1:BufferSize>30</onix1:BufferSize>
-          <onix1:ProbeIndex>ProbeA</onix1:ProbeIndex>
-          <onix1:OrderByDepth>false</onix1:OrderByDepth>
         </Combinator>
       </Expression>
       <Expression xsi:type="MemberSelector">

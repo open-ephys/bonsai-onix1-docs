@@ -4,6 +4,7 @@
                  xmlns:onix1="clr-namespace:OpenEphys.Onix1;assembly=OpenEphys.Onix1"
                  xmlns:rx="clr-namespace:Bonsai.Reactive;assembly=Bonsai.Core"
                  xmlns:io="clr-namespace:Bonsai.IO;assembly=Bonsai.System"
+                 xmlns:p1="clr-namespace:OpenEphys.Onix1.DataFrameWriter;assembly=OpenEphys.Onix1"
                  xmlns:dsp="clr-namespace:Bonsai.Dsp;assembly=Bonsai.Dsp"
                  xmlns="https://bonsai-rx.org/2018/workflow">
   <Workflow>
@@ -12,6 +13,7 @@
         <Combinator xsi:type="onix1:CreateContext">
           <onix1:Driver>riffa</onix1:Driver>
           <onix1:Index>0</onix1:Index>
+          <onix1:ValidationLevel>Normal</onix1:ValidationLevel>
         </Combinator>
       </Expression>
       <Expression xsi:type="Combinator">
@@ -94,8 +96,8 @@
         <io:Append>false</io:Append>
         <io:Overwrite>false</io:Overwrite>
         <io:Suffix>FileCount</io:Suffix>
-        <io:IncludeHeader>false</io:IncludeHeader>
-        <io:Selector>Timestamp,Value</io:Selector>
+        <io:IncludeHeader>true</io:IncludeHeader>
+        <io:Selector>Timestamp,Value.AcquisitionClockHz,Value.BlockReadSize,Value.BlockWriteSize</io:Selector>
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:AnalogInput">
@@ -104,27 +106,15 @@
           <onix1:DataType>Volts</onix1:DataType>
         </Combinator>
       </Expression>
-      <Expression xsi:type="MemberSelector">
-        <Selector>Clock</Selector>
-      </Expression>
-      <Expression xsi:type="Combinator">
-        <Combinator xsi:type="dsp:MatrixWriter">
-          <dsp:Path>analog-clock_.raw</dsp:Path>
-          <dsp:Suffix>FileCount</dsp:Suffix>
-          <dsp:Overwrite>false</dsp:Overwrite>
-          <dsp:Layout>ColumnMajor</dsp:Layout>
-        </Combinator>
+      <Expression xsi:type="p1:DataFrameWriter">
+        <p1:FileName>analog-input_.arrow</p1:FileName>
+        <p1:Suffix>FileCount</p1:Suffix>
+        <p1:Buffered>true</p1:Buffered>
+        <p1:Overwrite>false</p1:Overwrite>
+        <p1:EnableCompression>false</p1:EnableCompression>
       </Expression>
       <Expression xsi:type="MemberSelector">
         <Selector>AnalogData</Selector>
-      </Expression>
-      <Expression xsi:type="Combinator">
-        <Combinator xsi:type="dsp:MatrixWriter">
-          <dsp:Path>analog-data_.raw</dsp:Path>
-          <dsp:Suffix>FileCount</dsp:Suffix>
-          <dsp:Overwrite>false</dsp:Overwrite>
-          <dsp:Layout>ColumnMajor</dsp:Layout>
-        </Combinator>
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="dsp:Butterworth">
@@ -194,16 +184,15 @@
           <onix1:DeviceName>BreakoutBoard/DigitalIO</onix1:DeviceName>
         </Combinator>
       </Expression>
+      <Expression xsi:type="p1:DataFrameWriter">
+        <p1:FileName>digital-input_.arrow</p1:FileName>
+        <p1:Suffix>FileCount</p1:Suffix>
+        <p1:Buffered>true</p1:Buffered>
+        <p1:Overwrite>false</p1:Overwrite>
+        <p1:EnableCompression>false</p1:EnableCompression>
+      </Expression>
       <Expression xsi:type="MemberSelector">
         <Selector>DigitalInputs</Selector>
-      </Expression>
-      <Expression xsi:type="Combinator">
-        <Combinator xsi:type="dsp:MatrixWriter">
-          <dsp:Path>digital-pins_.raw</dsp:Path>
-          <dsp:Suffix>FileCount</dsp:Suffix>
-          <dsp:Overwrite>false</dsp:Overwrite>
-          <dsp:Layout>ColumnMajor</dsp:Layout>
-        </Combinator>
       </Expression>
       <Expression xsi:type="HasFlag">
         <Operand xsi:type="WorkflowProperty" TypeArguments="onix1:DigitalPortState">
@@ -213,29 +202,10 @@
       <Expression xsi:type="MemberSelector">
         <Selector>Buttons</Selector>
       </Expression>
-      <Expression xsi:type="Combinator">
-        <Combinator xsi:type="dsp:MatrixWriter">
-          <dsp:Path>digital-buttons_.raw</dsp:Path>
-          <dsp:Suffix>FileCount</dsp:Suffix>
-          <dsp:Overwrite>false</dsp:Overwrite>
-          <dsp:Layout>ColumnMajor</dsp:Layout>
-        </Combinator>
-      </Expression>
       <Expression xsi:type="HasFlag">
         <Operand xsi:type="WorkflowProperty" TypeArguments="onix1:BreakoutButtonState">
           <Value>Triangle X</Value>
         </Operand>
-      </Expression>
-      <Expression xsi:type="MemberSelector">
-        <Selector>Clock</Selector>
-      </Expression>
-      <Expression xsi:type="Combinator">
-        <Combinator xsi:type="dsp:MatrixWriter">
-          <dsp:Path>digital-clock_.raw</dsp:Path>
-          <dsp:Suffix>FileCount</dsp:Suffix>
-          <dsp:Overwrite>false</dsp:Overwrite>
-          <dsp:Layout>ColumnMajor</dsp:Layout>
-        </Combinator>
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="rx:Timer">
@@ -259,13 +229,12 @@
           <onix1:DeviceName>BreakoutBoard/HarpSyncInput</onix1:DeviceName>
         </Combinator>
       </Expression>
-      <Expression xsi:type="io:CsvWriter">
-        <io:FileName>harp-sync_.csv</io:FileName>
-        <io:Append>false</io:Append>
-        <io:Overwrite>false</io:Overwrite>
-        <io:Suffix>FileCount</io:Suffix>
-        <io:IncludeHeader>false</io:IncludeHeader>
-        <io:Selector>Clock,HarpTime</io:Selector>
+      <Expression xsi:type="p1:DataFrameWriter">
+        <p1:FileName>harp-sync_.arrow</p1:FileName>
+        <p1:Suffix>FileCount</p1:Suffix>
+        <p1:Buffered>true</p1:Buffered>
+        <p1:Overwrite>false</p1:Overwrite>
+        <p1:EnableCompression>false</p1:EnableCompression>
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:OutputClockHardwareParameters">
@@ -284,13 +253,12 @@
           <onix1:DeviceName>BreakoutBoard/MemoryMonitor</onix1:DeviceName>
         </Combinator>
       </Expression>
-      <Expression xsi:type="io:CsvWriter">
-        <io:FileName>memory-use_.csv</io:FileName>
-        <io:Append>false</io:Append>
-        <io:Overwrite>false</io:Overwrite>
-        <io:Suffix>FileCount</io:Suffix>
-        <io:IncludeHeader>false</io:IncludeHeader>
-        <io:Selector>Clock,BytesUsed,PercentUsed</io:Selector>
+      <Expression xsi:type="p1:DataFrameWriter">
+        <p1:FileName>memory-monitor_.arrow</p1:FileName>
+        <p1:Suffix>FileCount</p1:Suffix>
+        <p1:Buffered>true</p1:Buffered>
+        <p1:Overwrite>false</p1:Overwrite>
+        <p1:EnableCompression>false</p1:EnableCompression>
       </Expression>
       <Expression xsi:type="MemberSelector">
         <Selector>PercentUsed</Selector>
@@ -310,27 +278,22 @@
       <Edge From="1" To="3" Label="Source1" />
       <Edge From="3" To="4" Label="Source1" />
       <Edge From="5" To="6" Label="Source1" />
-      <Edge From="5" To="8" Label="Source1" />
-      <Edge From="6" To="7" Label="Source1" />
-      <Edge From="8" To="9" Label="Source1" />
+      <Edge From="5" To="7" Label="Source1" />
+      <Edge From="7" To="8" Label="Source1" />
       <Edge From="9" To="10" Label="Source1" />
       <Edge From="11" To="12" Label="Source1" />
+      <Edge From="11" To="13" Label="Source1" />
+      <Edge From="11" To="15" Label="Source1" />
       <Edge From="13" To="14" Label="Source1" />
-      <Edge From="13" To="17" Label="Source1" />
-      <Edge From="13" To="20" Label="Source1" />
-      <Edge From="14" To="15" Label="Source1" />
       <Edge From="15" To="16" Label="Source1" />
       <Edge From="17" To="18" Label="Source1" />
       <Edge From="18" To="19" Label="Source1" />
-      <Edge From="20" To="21" Label="Source1" />
-      <Edge From="22" To="23" Label="Source1" />
+      <Edge From="19" To="20" Label="Source1" />
+      <Edge From="21" To="22" Label="Source1" />
       <Edge From="23" To="24" Label="Source1" />
-      <Edge From="24" To="25" Label="Source1" />
+      <Edge From="25" To="26" Label="Source1" />
       <Edge From="26" To="27" Label="Source1" />
       <Edge From="28" To="29" Label="Source1" />
-      <Edge From="30" To="31" Label="Source1" />
-      <Edge From="31" To="32" Label="Source1" />
-      <Edge From="33" To="34" Label="Source1" />
     </Edges>
   </Workflow>
 </WorkflowBuilder>

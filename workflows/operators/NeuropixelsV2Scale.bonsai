@@ -7,6 +7,7 @@
     <Nodes>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:NeuropixelsV2eData">
+          <onix1:DeviceName>HeadstageNeuropixelsV2e/NeuropixelsV2A</onix1:DeviceName>
           <onix1:BufferSize>30</onix1:BufferSize>
         </Combinator>
       </Expression>

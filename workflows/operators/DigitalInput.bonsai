@@ -6,7 +6,9 @@
   <Workflow>
     <Nodes>
       <Expression xsi:type="Combinator">
-        <Combinator xsi:type="onix1:DigitalInput" />
+        <Combinator xsi:type="onix1:DigitalInput">
+          <onix1:DeviceName>BreakoutBoard/DigitalIO</onix1:DeviceName>
+        </Combinator>
       </Expression>
       <Expression xsi:type="MemberSelector">
         <Selector>DigitalInputs</Selector>

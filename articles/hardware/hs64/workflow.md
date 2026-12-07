@@ -4,7 +4,7 @@ title: Headstage 64 Example Workflow
 ---
 
 The example workflow below can be copy/pasted into the Bonsai editor using the clipboard icon in the top right. This workflow:
-- Captures electrophysiology data from passive probes via the RHD2164 amplifier and saves it to disk.
+- Captures electrophysiology data from passive probes via the RHD2164 amplifier, saves it to disk, and displays it live.
 - Captures orientation data from the Bno055 IMU and saves it to disk.
 - Monitors the Headstage 64 port status.
 - Automatically commutates the tether if there is a proper commutator connection. 
@@ -17,3 +17,5 @@ The example workflow below can be copy/pasted into the Bonsai editor using the c
 ::: workflow
 ![/workflows/hardware/hs64/hs64.bonsai workflow](../../../workflows/hardware/hs64/hs64.bonsai)
 :::
+
+[!INCLUDE [data-writing](../../../includes/data-writing.md)]

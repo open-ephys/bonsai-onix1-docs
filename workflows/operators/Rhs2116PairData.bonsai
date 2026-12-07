@@ -7,6 +7,7 @@
     <Nodes>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:Rhs2116PairData">
+          <onix1:DeviceName>HeadstageRhs2116/Rhs2116Pair</onix1:DeviceName>
           <onix1:BufferSize>30</onix1:BufferSize>
         </Combinator>
       </Expression>

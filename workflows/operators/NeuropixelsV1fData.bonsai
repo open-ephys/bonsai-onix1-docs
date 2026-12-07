@@ -9,7 +9,6 @@
         <Combinator xsi:type="onix1:NeuropixelsV1fData">
           <onix1:DeviceName>HeadstageNeuropixelsV1f/NeuropixelsV1A</onix1:DeviceName>
           <onix1:BufferSize>36</onix1:BufferSize>
-          <onix1:OrderByDepth>false</onix1:OrderByDepth>
         </Combinator>
       </Expression>
       <Expression xsi:type="MemberSelector">

@@ -26,4 +26,6 @@ These are the devices available on the Headstage Rhs2116:
 ![/workflows/hardware/rhs2116/rhs2116.bonsai workflow](../../../workflows/hardware/rhs2116/rhs2116.bonsai)
 :::
 
+[!INCLUDE [data-writing](../../../includes/data-writing.md)]
+
 The following pages in the Headstage Rhs2116 Guide provide a breakdown of the above example workflow.

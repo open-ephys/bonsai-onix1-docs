@@ -9,7 +9,7 @@
   <a class="xref"
   href="~/articles/hardware/{{{oe.hardwareDirectory}}}/{{{workflowLocation}}}.html">example
   workflow</a>
-  demonstrates port status functionality and saves timestamped port status data.
+  demonstrates port status functionality and saves port status data.
 </p> 
 
 <div class="workflow"> 
@@ -26,13 +26,12 @@
 </p>
 
 <p>
-  The <a class="xref"
-  href="https://bonsai-rx.org/docs/api/Bonsai.Reactive.Timestamp.html">TimeStamp</a> operator
-  generates a sequence of UTC timestamped items from its input sequence. The <a class="xref"
-  href="https://bonsai-rx.org/docs/api/Bonsai.IO.CsvWriter.html">CsvWriter</a> operator writes
-  Timestamp as well as Clock and StatusCode members from <code>PortStatusFrame</code> to a file with
-  the following name format: <code>port-status_&lt;filecount&gt;.csv</code>.
+  The <a class="xref" href="~/api/OpenEphys.Onix1.DataFrameWriter.DataFrameWriter.html">DataFrameWriter</a>
+  operator writes each <code>PortStatusFrame</code>, including its Clock and StatusCode members, to a
+  file with the following name format: <code>port-status_&lt;filecount&gt;.arrow</code>.
 </p>
+
+{{>partials/hardware/dataWriting}}
 
 <div class="NOTE">
   <h5>NOTE</h5>

@@ -18,15 +18,25 @@ settings:
   [1 x 30 sample] Clock vector, a [32 channel x 30 sample] AmplifierData matrix,
   a [32 channel x 30 sample] DcData matrix, and [1 channel x 30 sample] recovery
   mask vector. This corresponds to 1 ms of data per data frame.
-- The DeviceName property is set to "HeadstageRhs2116/Rhs2116". This links
+- The DeviceName property is set to "HeadstageRhs2116/Rhs2116Pair". This links
   `Rhs2116PairData` to the Rhs2116s on the Headstage Rhs2116.
 
-The relevant properties are extracted from the <xref:OpenEphys.Onix1.Rhs2116PairDataFrame> by
-right-clicking the `Rhs2116PairData` operator, and choosing the following Output members: Clock,
-AmplifierData, and DcData. The [MatrixWriters](xref:Bonsai.Dsp.MatrixWriter) save the selected
-members to files with the following formats: `rhs2116pair-clock_<filecount>.raw`,
-`rhs2116pair-ac_<filecount>.raw`, `rhs2116pair-dc_<filecount>.raw`, and
-`rhs2116pair-recovery_<filecount>.raw` respectively.
+The <xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> operator saves each
+<xref:OpenEphys.Onix1.Rhs2116PairDataFrame>, including its Clock, AmplifierData, DCData, and
+RecoveryMask members, to a file with the following format: `rhs2116pair_<filecount>.arrow`.
+
+[!INCLUDE [data-writing](../../../includes/data-writing.md)]
+
+The AmplifierData member is selected by a
+[MemberSelector](xref:Bonsai.Expressions.MemberSelectorBuilder) operator and passed to a
+`WaveformScope` node, which displays all 32 channels while the workflow is running. Its properties
+are set to convert the raw amplifier samples to microvolts:
+- `SampleRate` is set to 30193, the rate at which each channel is sampled.
+- `Offset` is set to 32768 and `Scale` is set to 0.195, so that each displayed value is
+  (sample - 32768) × 0.195 µV.
+
+[Data Visualization](xref:visualize-data#use-dedicated-visualizer-nodes) introduces this node, and
+[Viewing Ephys and Analog Data](xref:view-ephys-data) explains how to use it.
 
 > [!TIP]
 > For more details about configuring the Rhs2116 and its data, read the

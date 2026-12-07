@@ -19,7 +19,9 @@
       </Expression>
       <Expression xsi:type="rx:Accumulate" />
       <Expression xsi:type="Combinator">
-        <Combinator xsi:type="onix1:DigitalOutput" />
+        <Combinator xsi:type="onix1:DigitalOutput">
+          <onix1:DeviceName>BreakoutBoard/DigitalIO</onix1:DeviceName>
+        </Combinator>
       </Expression>
     </Nodes>
     <Edges>

@@ -6,7 +6,9 @@
   <Workflow>
     <Nodes>
       <Expression xsi:type="Combinator">
-        <Combinator xsi:type="onix1:PortStatus" />
+        <Combinator xsi:type="onix1:PortStatus">
+          <onix1:DeviceName>Headstage64/Headstage64PortController</onix1:DeviceName>
+        </Combinator>
       </Expression>
     </Nodes>
     <Edges />
