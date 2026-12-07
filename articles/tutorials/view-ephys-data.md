@@ -566,7 +566,7 @@ resizes it.
 > This section doesn't apply to the WaveformScope, which has no bands.
 
 | Band | Neuropixels 2.0 | Neuropixels 1.0 |
-| :-- | :-- | :-- |
+| :--- | :--- | :--- |
 | `Wideband` | 0.5 Hz to 10 kHz, 30 kHz | 0.2 Hz to 10 kHz, 30 kHz, only with the probe's 300 Hz spike filter off |
 | `Spike` | 300 Hz to 6 kHz, 30 kHz | 300 Hz to 10 kHz as the probe records it, or 300 Hz to 6 kHz filtered from `Wideband` |
 | `LFP` | 0.5 Hz to 500 Hz, 2.5 kHz | 0.2 Hz to 500 Hz, 2.5 kHz |
