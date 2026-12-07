@@ -28,3 +28,12 @@ Tutorials include:
 - [Restarting Recordings on Error](xref:restart-on-error): shows how to wrap an acquisition workflow
   so that it automatically closes the hardware, reopens it, and starts a new set of data files when
   an error occurs or when a headstage stops sending data.
+- [Configuring Neuropixels Probes](xref:neuropixels-configuration): describes the Neuropixels
+  configuration GUI in full: giving each probe a channel configuration, choosing and pinning
+  electrodes, setting gain and reference, finding active electrodes with the electrode survey, and
+  what is saved in the workflow and what in the ProbeInterface file.
+- [Viewing Ephys and Analog Data](xref:view-ephys-data): shows how to:
+  - use a WaveformScope to visualize ephys and analog data, with trace plots, the heatmap, the
+    timebase, cursors and clipping warnings
+  - use a ProbeScope to visualize Neuropixels data, with the same features plus band filtering,
+    spike detection, and each electrode's firing rate shown on the probe

@@ -128,6 +128,30 @@ article figure > p:has(> :nth-child(2)) > * {
   min-width: 0;
 }
 
+/* Blocks that sit side by side, such as alternative workflows, each taking an equal share of the page
+   width, and stacking on narrow screens. */
+article .side-by-side {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+article .side-by-side > div {
+  min-width: 0;
+}
+
+/* Text beside a smaller image: the text column takes three fifths of the width. */
+article .side-by-side.wide-text {
+  grid-template-columns: 3fr 2fr;
+}
+
+@media (max-width: 48rem) {
+  article .side-by-side.wide-text {
+    grid-template-columns: 1fr;
+  }
+}
+
 article figure figcaption {
   display: table-caption;
   caption-side: bottom;
@@ -146,6 +170,11 @@ article figure .figure-label {
 
 ol ol, ol ul {
   margin-bottom: 1rem;
+}
+
+/* A nested list that ends its item needs no gap before the next item */
+ol li > ol:last-child, ol li > ul:last-child {
+  margin-bottom: 0;
 }
 
 ol li div {
@@ -374,15 +403,15 @@ the following equation: `Electrode Voltage (µV) = 1,171.875 / LFPGain × (ADCSa
   background-color: #6B728E;
 }
 
-li.nav-item > a.nav-link, .navbar a.btn {
+.navbar li.nav-item > a.nav-link, .navbar a.btn {
   color: rgb(255 255 255 / 65%);
 }
 
-li.nav-item > a.nav-link:hover, .navbar a.btn:hover {
+.navbar li.nav-item > a.nav-link:hover, .navbar a.btn:hover {
   color: rgb(255 255 255 / 80%);
 }
 
-li.nav-item > a.nav-link.active {
+.navbar li.nav-item > a.nav-link.active {
   color: rgb(255 255 255 / 100%);
 }
 

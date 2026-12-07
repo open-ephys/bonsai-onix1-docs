@@ -8,6 +8,10 @@ The `NeuropixelsV1e` headstage has a graphical user interface when the `OpenEphy
 package is downloaded. For more information on how to install that library, check out the
 <xref:install-configure-bonsai> page.
 
+> [!TIP]
+> For a step-by-step guide to configuring the probe with this GUI, including the electrode survey,
+> see [Configuring Neuropixels Probes](xref:neuropixels-configuration).
+
 ## Overview
 
 For `HeadstageNeuropixelsV1e`, the GUI allows for an easy way to change settings and visualize the
