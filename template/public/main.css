@@ -45,6 +45,18 @@
   padding-left: 1rem;
 }
 
+/* Landing page image, centered above the introduction */
+.landing {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.landing img {
+  width: 100%;
+  max-width: 660px;
+  height: auto;
+}
+
 .quick-links > .table-responsive > table.table.table-bordered.table-condensed {
   border: 0px hidden transparent;
 }

@@ -23,7 +23,8 @@ exports.postTransform = function (model) {
 
 /**
  * Every image and video must be in a figure with a caption. Exempt are workflows, which carry their own copy
- * button, and images that are part of something else: in a table cell, in a link, or in a line of text.
+ * button, the landing page's image, and images that are part of something else: in a table cell, in a link, or
+ * in a line of text.
  */
 function checkFigures(model) {
   var html = model.conceptual || "";
@@ -62,7 +63,7 @@ function exempt(stack, html, index, name) {
   for (var i = 0; i < stack.length; i++) {
     var element = stack[i];
     if (/^(figure|td|th|a)$/.test(element.name)) return true;
-    if (element.name === "div" && /class="[^"]*\bworkflow\b/.test(element.attributes)) return true;
+    if (element.name === "div" && /class="[^"]*\b(workflow|landing)\b/.test(element.attributes)) return true;
   }
   if (name !== "img") return false;
 

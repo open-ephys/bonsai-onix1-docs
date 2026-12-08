@@ -3,6 +3,12 @@ uid: index
 title: OpenEphys.Onix1
 ---
 
+<div class="landing">
+
+![An ONIX system running the NeuropixelsV2e example workflow in Bonsai, with a NeuropixelsV2ProbeScope showing live probe data](images/onix-np2e-bonsai.png)
+
+</div>
+
 `OpenEphys.Onix1` is a [Bonsai](https://bonsai-rx.org/) library for the [ONIX
 PCIe Acquisition System](https://open-ephys.org/onix/oeps-9006). It supports:
 
