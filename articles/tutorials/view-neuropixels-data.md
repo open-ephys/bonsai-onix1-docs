@@ -61,14 +61,17 @@ Neuropixels 2.0:
 </div>
 </div>
 
+**DeviceName** and **HistorySeconds** can only be set in the Bonsai editor's property grid: the
+ProbeScope's window has no controls for them. **DeviceName** names the device whose data is shown;
+left empty, as in the workflows above, it's the device of the data node before the ProbeScope.
+**HistorySeconds** sets how long the [record](#the-pause-button-and-record-bar) is.
+
 [Start the workflow](xref:workflow-editor#starting-the-workflow), then double-click the ProbeScope
 node to open its window. The window only opens while the workflow is running, and you can close
 and reopen it at any time.
 
-<!-- TODO: replace with a screenshot with the four areas below outlined and numbered -->
-
 ^^^
-![The ProbeScope with its default settings](../../images/tutorials/view-neuropixels-data/open.png)
+![The ProbeScope with its default settings, with its four areas outlined](../../images/tutorials/view-neuropixels-data/anatomy.png)
 ^^^ A ProbeScope with its default settings: the wideband signals at a 2.5 s timebase, ordered by depth with a lane for each shank, beside the probe pane. The number labels correspond to the list below.
 
 The window has four areas:
@@ -76,8 +79,8 @@ The window has four areas:
 1. [The probe pane](#the-probe-pane), which draws the probe and its enabled electrodes.
 1. [The plot](#the-plot), where each channel's waveform is drawn in a row.
 1. [The control panel](#the-control-panel), which sets what is drawn and how.
-1. **Pause**, which pauses the display, and the record bar below it, which shows how much of the
-   [record](#the-live-view-and-the-record) is filled.
+1. [The Pause button and record bar](#the-pause-button-and-record-bar): **Pause** pauses the
+   display, and the bar below it shows how much of the record is filled.
 
 Almost everything in the window can also be done from the keyboard and mouse. See
 [Keys and mouse](#keys-and-mouse).
@@ -87,24 +90,37 @@ very similar. Where the two differ substantially, a note says so.
 
 ### The probe pane
 
+<div class="side-by-side wide-text narrow-image">
+<div>
+
 The probe pane draws the probe to scale, with its enabled electrodes, and links it to the plot:
 hovering over an electrode highlights its channel's trace, and hovering over a trace highlights its
 electrode. Clicking an electrode selects its channel, and double-clicking it expands the channel, so
 you can go straight from a place on the probe to its signal.
 
-- **Default**, **Groups**, and **Rate**, at the top, set how the electrodes are colored: amber, by
-  [group](#channel-groups), or by [spike rate](#spikes-and-spike-rates). The swatches below them
-  select and edit the groups.
-- **Fit**, or <kbd>F</kbd> over the probe, fits the selected electrodes' channels to the plot.
-- **Ruler** adds a ruler, to measure distances on the probe.
-- The bottom of the pane gives the channel, electrode, shank, group, and spike rate of the
-  electrode under the mouse cursor, or of the selected electrode.
-- The arrow in the top corner, or <kbd>P</kbd>, hides the pane, to give the plot more room.
-  Dragging the gap beside it resizes it.
+1. **Default**, **Groups**, and **Rate**, at the top, set how the electrodes are colored: amber, by
+   [group](#channel-groups), or by [spike rate](#spikes-and-spike-rates). The swatches below them
+   select and edit the groups.
+1. **Fit**, or <kbd>F</kbd> over the probe, fits the selected electrodes' channels to the plot.
+1. **Ruler** adds a ruler, to measure distances on the probe.
+1. The bottom of the pane gives the channel, electrode, shank, group, and spike rate of the
+   electrode under the mouse cursor, or of the selected electrode.
+1. The arrow in the top corner, or <kbd>P</kbd>, hides the pane, to give the plot more room.
+   Dragging the gap beside it resizes it.
 
 You move around the probe, select electrodes, and measure with rulers as in the configuration GUI's
 [probe view](xref:neuropixels-configuration#the-probe-view), with the same mouse and keyboard
 actions, though the ProbeScope can't change the probe's configuration.
+
+</div>
+<div>
+
+^^^
+![The probe pane with its parts numbered](../../images/tutorials/view-neuropixels-data/probe-pane.png)
+^^^ The probe pane, widened by dragging the gap beside it, with channel 359 selected. The number labels correspond to the list beside it.
+
+</div>
+</div>
 
 ### The plot
 
@@ -112,21 +128,28 @@ The plot draws each channel's waveform in a row, against time. On a multi-shank 
 has a [lane](#shank-lanes) of its own. Around the waveforms, the plot shows where you are in the
 data:
 
-- **Channel labels** run down the left of each lane. The label of the channel under the mouse
-  cursor is filled in its trace color, and the label of the selected channel, which the
-  [cursors](#measuring-with-cursors) measure, is boxed. Hidden channels' labels are dimmed. When the
-  rows are shorter than the labels, only every 2nd, 5th, or 10th channel is labeled.
-- **Time labels** run along the top. While live, they show the time since the start of the sweep.
-  While paused, they show the time before the moment you paused.
-- **The sweep cursor**, a yellow line, marks where new samples are being drawn or, while paused,
-  where the display stopped. While paused, the plot right of it, which shows the previous sweep, is
-  darkened.
-- **The time scroll bar**, below the plot, shows where the view sits in the record. While paused,
-  drag it to move through time.
-- **The readout**, in the lower right, gives the channel, time, and amplitude under the mouse
-  cursor.
-- **The maximize button**, in the top right corner, or <kbd>M</kbd>, gives the plot the whole
-  window. **CLIPPING** flashes beside it when a channel [clips](#clipping-warnings).
+^^^
+![The plot, with its parts numbered](../../images/tutorials/view-neuropixels-data/plot.png)
+^^^ The plot, live, with channel 359 selected, channels 310 and 311 hidden, and the mouse cursor on channel 355. The number labels correspond to the list below.
+
+1. **Channel labels** run down the left of each lane. The label of the channel under the mouse
+   cursor is filled in its trace color, and the label of the selected channel, which the
+   [cursors](#measuring-with-cursors) measure, is boxed. Hidden channels' labels are dimmed. When
+   the rows are shorter than the labels, only every 2nd, 5th, or 10th channel is labeled.
+1. **Time labels** run along the top. While live, they show the time since the start of the sweep.
+   While paused, they show the time before the moment you paused.
+1. **The sweep cursor**, a yellow line in each lane, marks where new samples are being drawn or,
+   while paused, where the display stopped. While paused, the plot right of it, which shows the
+   previous sweep, is darkened.
+1. **Divisions**, dim grey dotted lines running down each lane, divide it into ten divisions of
+   time. They're faint, so that they don't compete with the traces, and easiest to see where no
+   trace is drawn, such as in the rows of hidden channels.
+1. **The time scroll bar**, below the plot, shows where the view sits in the record. While paused,
+   drag it to move through time.
+1. **The readout**, in the lower right, gives the channel, time, and amplitude under the mouse
+   cursor.
+1. **The maximize button**, in the top right corner, or <kbd>M</kbd>, gives the plot the whole
+   window. **CLIPPING** flashes beside it when a channel [clips](#clipping-warnings).
 
 ### The control panel
 
@@ -148,12 +171,40 @@ data:
 1. **Threshold (uV)** detects threshold crossings. **...** sets the detection parameters, and
    **Clear** discards the collected waveforms. See
    [Spikes and spike rates](#spikes-and-spike-rates).
-1. **Pause** pauses the display. The bar shows how full the [record](#the-live-view-and-the-record)
-   is.
+1. **Pause** pauses the display. The bar shows how full the
+   [record](#the-pause-button-and-record-bar) is.
 
 The arrow beside **Control Panel** collapses the panel. Number fields, such as **Timebase**,
 **Range**, and **Threshold (uV)**, take effect when you leave the field, by pressing
 <kbd>Enter</kbd> or clicking elsewhere.
+
+### The Pause button and record bar
+
+When the window opens, the waveforms start sweeping across the plot from left to right, as on an
+oscilloscope, with each sweep drawing over the last. You'll also notice the bar under **Pause**
+filling up, and **Record Length** counting the seconds beside it, out of the seconds the record can
+hold.
+
+^^^
+![Pause, with the record bar and Record Length below it](../../images/tutorials/view-neuropixels-data/record.png)
+^^^ The record filling: 6 s of the 10 s it holds.
+
+The bar shows how full the record is. The record holds the samples the ProbeScope has received, not
+just the picture on the screen, and it's what makes pausing useful. When you pause the display, you
+don't get a frozen picture: the ProbeScope redraws the plot from the record, so you can scroll back
+through the recent signals, and zoom in on them in full detail, even though they arrived before you
+paused.
+
+1. Press <kbd>Space</kbd>, or click **Pause**, to pause the display. Pausing only stops the
+   display: the workflow keeps acquiring, and nodes after the ProbeScope, such as one that saves the
+   data, keep receiving it.
+1. Press <kbd>Space</kbd> again to resume.
+
+While the display is paused, the record stops filling, so the signals you're inspecting don't
+change. When you resume, the record clears and starts filling again. Once it is full, the oldest
+samples are dropped as new ones arrive, so it always holds the most recent signals. The ProbeScope's
+**HistorySeconds** property sets how long that is: 10 s by default, which for a Neuropixels probe
+takes about 460 MB of memory.
 
 ### Keys and mouse
 
@@ -228,42 +279,13 @@ which belongs to the headstage configuration node.
 
 ## Using the ProbeScope
 
-### The live view and the record
-
-When the window opens, the waveforms start sweeping across the plot from left to right, as on an
-oscilloscope, with each sweep drawing over the last. You'll also notice the bar under **Pause**
-filling up, and **Record Length** counting the seconds beside it, out of the seconds the record can
-hold.
-
-<!-- TODO: add a close-up of Pause, the record bar, and Record Length while the record is filling -->
-
-That bar shows the record, which keeps the samples the ProbeScope receives, not just the picture on
-the screen. This is what makes pausing useful. When you pause the display, you don't get a frozen
-picture: the ProbeScope redraws the plot from the record, so you can scroll back through the recent
-signals, and zoom in on them in full detail, even though they arrived before you paused.
-
-Each pixel column of the plot is drawn from the minimum and maximum of the samples it covers, so a
-brief spike stays visible even when the plot spans seconds. Zooming in spreads the samples over more
-pixels, until each sample has a pixel of its own.
-
-1. Press <kbd>Space</kbd>, or click **Pause**, to pause the display. Pausing only stops the
-   display: the workflow keeps acquiring, and nodes after the ProbeScope, such as one that saves the
-   data, keep receiving it.
-1. Press <kbd>Space</kbd> again to resume.
-
-While the display is paused, the record stops filling, so the signals you're inspecting stay put.
-When you resume, the record clears and starts filling again. Once it is full, the oldest samples are
-dropped as new ones arrive, so it always holds the most recent signals. The ProbeScope's
-`HistorySeconds` property sets how long that is: 10 s by default, which for a Neuropixels probe
-takes about 460 MB of memory.
-
 ### Navigating the plot
 
 With 384 channels, the plot is too crowded to read all at once: each channel gets too few pixels to
 show a spike's shape, and the sweep writes over a moment before you can study it. Instead, scroll
 to the channels of interest, enlarge them, and pause the display to hold a moment and look back
-through it. The probe pane is a shortcut: click an electrode to bring its
-channel into view, or select several and press <kbd>F</kbd> to fit their channels to the plot.
+through it. The probe pane is a shortcut: click an electrode to bring its channel into view, or
+select several and press <kbd>F</kbd> to fit their channels to the plot.
 
 A typical inspection goes like this. You notice something on a few channels, such as a burst of
 spikes or an artifact. You pause before it's overwritten, step back in time to find it, and drag a
@@ -276,23 +298,26 @@ all the way out again.
 1. Press <kbd>Space</kbd> to pause the display.
 1. Hold <kbd>Shift</kbd> and turn the wheel, or press <kbd>A</kbd> and <kbd>D</kbd>, to move back
    and forward in time.
+1. Middle-drag to grab the plot and move it through the channels and, while paused, through time,
+   both at once.
 1. Right-drag a box to zoom to it: the time it spans fills the plot's width, and the channels it
-   touches fill its height. Right double-click to zoom all the way out.
+   touches fill its height. While live, a zoom box only zooms the channels, since the sweep moves
+   under it. Right double-click to zoom all the way out.
 1. Press <kbd>Space</kbd> again to resume.
+1. Hide the channels you don't need, such as those on electrodes outside the brain, which only take
+   up room: <kbd>Shift</kbd>+click their labels, or <kbd>Shift</kbd>+drag along several. Click or
+   drag along the labels again to show them. Hidden channels stay hidden when you save the workflow,
+   and don't raise [clipping warnings](#clipping-warnings).
 
 ^^^
 <video controls style="width:100%">
   <source src="../../images/tutorials/view-neuropixels-data/navigate.mp4" type="video/mp4">
 </video>
-^^^ Navigating a ProbeScope's plot, in the order of the steps above.
+^^^ Navigating a ProbeScope's plot, in the order of the steps above, ending by hiding the top 12 channels of the first lane and showing channel 318 again.
 
-A middle-drag grabs the plot and moves it through the channels and, while paused, through time, both
-at once. While live, a zoom box only zooms the channels, since the sweep moves under it.
-
-Channels you don't need, such as those on electrodes outside the brain, only take up room. Hide
-them by <kbd>Shift</kbd>+clicking their labels, or <kbd>Shift</kbd>+dragging along several. Click or
-drag along the labels again to show them. Hidden channels stay hidden when you save the workflow,
-and don't raise [clipping warnings](#clipping-warnings).
+Each pixel column of the plot is drawn from the minimum and maximum of the samples it covers, so a
+brief spike stays visible even when the plot spans seconds. Zooming in spreads the samples over more
+pixels, until each sample has a pixel of its own.
 
 ### The expanded channel
 
@@ -313,6 +338,10 @@ the view from before.
 
 With threshold crossings detected, the expanded channel's spike waveforms build up in an event pane
 beside it. See [Spikes and spike rates](#spikes-and-spike-rates).
+
+^^^
+![An expanded channel in the spike band, with its event pane](../../images/tutorials/view-neuropixels-data/expanded.png)
+^^^ Channel 215 expanded in the spike band, at 50 µV and 50 ms per division, with its 551 spike waveforms so far in the event pane.
 
 ### Channel order
 
@@ -353,7 +382,11 @@ shank, widen its lane, which shrinks the others to strips.
 1. Uncheck **Shanks**, or press <kbd>K</kbd>, to draw every shank in one lane. Electrodes at the
    same depth on different shanks then sit in neighboring rows.
 
-<!-- TODO: add a video of widening a lane, giving the lanes equal widths again, then turning Shanks off and on -->
+^^^
+<video controls style="width:100%">
+  <source src="../../images/tutorials/view-neuropixels-data/lanes.mp4" type="video/mp4">
+</video>
+^^^ Widening and restoring a shank's lane, then turning **Shanks** off and on, in the order of the steps above.
 
 **Shanks** is saved with the workflow, but the widened lane isn't.
 
@@ -445,6 +478,10 @@ channel.
 ![The spike band as a heatmap](../../images/tutorials/view-neuropixels-data/heatmap.png)
 ^^^ The spike band as a heatmap, with every channel fitted to the plot. Bursts of spikes on channels 210 to 218 show as bright marks. The number labels correspond to the steps described in the ordered list above.
 
+^^^
+![The spike band heatmap with its threshold above the noise](../../images/tutorials/view-neuropixels-data/heatmap-raster.png)
+^^^ The same heatmap with its threshold raised to 50 µV, just above the noise, so that only the spikes keep their color.
+
 The rows sit exactly where the traces do, so switching between the views keeps every channel in
 place, and each view keeps its own range. To read one row's values, double-click it to expand it
 as a trace, and double-click again to return to the heatmap.
@@ -470,19 +507,22 @@ short timebases, where a sweep lasts 10 refreshes of the display or fewer (on a 
 0.1 s and shorter), the traces stop sweeping, and each frame shows the last whole sweep instead, as
 on a triggered oscilloscope.
 
-At the other end, the longest timebase is the length of the record. While paused, it shows
+At the other end, the longest timebase is the longest **Timebase** value that fits in the record,
+which with the default **HistorySeconds** of 10 s is the whole record. While paused, it shows
 everything the record holds, which makes <kbd>T</kbd> a quick way to get an overview of the last
 seconds before you paused: press <kbd>T</kbd>, find the event you're after, and right-drag a box
 around it to zoom in.
 
 ### Range and row height
 
-Two settings decide how large each waveform is drawn. **Range** is the amplitude each row spans,
-like the volts per division of an oscilloscope: a smaller range magnifies the waveforms, so that
-small spikes become visible, and a larger one fits large signals, such as field potentials or
-artifacts, without them spilling over their neighbors. **Chan. Height** is how tall each row is
-drawn, in pixels: taller rows spread the waveforms apart without magnifying them, and shorter ones
-fit more channels on screen.
+**Range** and **Chan. Height** decide how tall each waveform is drawn, as **Timebase** decides how
+wide. **Range** is the amplitude each row spans, like the volts per division of an oscilloscope: a
+smaller range magnifies the waveforms, so that small spikes become visible, and a larger one fits
+large signals, such as field potentials or artifacts, without them spilling over their neighbors.
+**Chan. Height** is how tall each row is drawn, in pixels. Since a row always spans the range,
+taller rows magnify the waveforms too, but take up more of the screen, and shorter ones fit more
+channels on screen. To magnify the waveforms while keeping as many channels on screen, lower the
+range instead.
 
 1. Set **Chan. Height** with **-** and **+**, or hold <kbd>Ctrl</kbd> and turn the wheel. Or check
    **Fit**, or press <kbd>F</kbd>, to fit every channel into the plot. **Fit** keeps them fitted as
@@ -575,8 +615,7 @@ poor reference or, on a Neuropixels 1.0 probe, a gain that is too high, before y
    second.
 1. When **CLIPPING** flashes in the plot's top right corner, click it to bring the first clipping
    channel into view, or, with a channel expanded, to expand it.
-1. To silence the warnings, uncheck **Clipping**. To silence one channel that is always clipping,
-   hide it.
+1. To silence the warnings, uncheck **Clipping**. To silence one channel that is always clipping, hide it.
 
 ^^^
 ![The clipping warning](../../images/tutorials/view-neuropixels-data/clipping.png)

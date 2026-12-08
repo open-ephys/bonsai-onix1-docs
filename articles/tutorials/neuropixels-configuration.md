@@ -18,10 +18,6 @@ This tutorial walks you through configuring Neuropixels probes with the GUIs of 
   electrodes it records from
 - save the configuration
 
-> [!TIP]
-> Each GUI element has a tooltip that describes its function, shown when you hover over it with
-> your mouse cursor.
-
 The screenshots show the NeuropixelsV2e GUI, with data from a recording of area CA1 of mouse
 hippocampus with a Neuropixels 2.0 quad-shank probe, from
 [DANDI:001470](https://dandiarchive.org/dandiset/001470/draft) (Mohapatra, Leaman, Janssen, Baker,
@@ -60,10 +56,9 @@ for your headstage into the Bonsai editor with the clipboard icon at its top rig
 Double-click the headstage configuration node to open its GUI. The GUI only opens while the workflow
 is stopped.
 
-<!-- TODO: replace with a screenshot with the four areas below outlined and numbered -->
 ^^^
-![The NeuropixelsV2e configuration GUI when opened for the first time](../../images/tutorials/neuropixels-configuration/np2-empty.png)
-^^^ The NeuropixelsV2e GUI when opened for the first time. The number labels correspond to the areas described in the list below.
+![The NeuropixelsV2e configuration GUI with a channel map loaded, with its four areas outlined](../../images/tutorials/neuropixels-configuration/np2-anatomy.png)
+^^^ The NeuropixelsV2e GUI with a channel map loaded. The number labels correspond to the areas described in the list below.
 
 The GUI has four areas:
 
@@ -75,15 +70,20 @@ The GUI has four areas:
    shows: one tab for each probe (`NeuropixelsV2A` and `NeuropixelsV2B` on a Neuropixels 2.0
    headstage, `NeuropixelsV1` on a Neuropixels 1.0 headstage), and a tab for the headstage's BNO055
    orientation sensor. A dot on a probe's tab marks a channel map with unsaved changes.
-1. The **probe configuration area** shows the selected probe's channel map in the probe view, and
-   beside it, the probe's **Probe Settings** and the controls for editing its channel map. The
-   [probe view](#the-probe-view) appears once the probe has a
-   [channel map](#configuring-the-channel-map).
+1. The **device configuration area** shows the configuration options of the device whose tab is
+   selected. In the screenshot, the `NeuropixelsV2A` tab is selected, so its options are being
+   shown: its channel map in the [probe view](#the-probe-view), and beside it, the probe's
+   **Probe Settings** and the controls for editing its channel map. The probe view appears once the
+   probe has a [channel map](#configuring-the-channel-map).
 1. The **Log**, at the bottom, lists what the GUI does, and any warnings and errors, such as the
    part and serial numbers a scan finds, or why it failed. To copy lines, click them (hold
    <kbd>Shift</kbd> or <kbd>Ctrl</kbd> to select several), then press
    <kbd>Ctrl</kbd>+<kbd>C</kbd>, or right-click and choose **Copy Selected**. To copy the whole log,
    right-click any text and choose **Copy All**. The arrow button beside **Log** collapses it.
+
+> [!TIP]
+> Each GUI element has a tooltip that describes its function, shown when you hover over it with
+> your mouse cursor.
 
 ### The probe view
 
@@ -95,12 +95,15 @@ you see the probe's electrodes, choose the ones to record from, and see the
    view. Drag in it to move the zoomed view.
 1. The **zoomed view** is drawn to scale, in micrometers.
 1. The mouse cursor's position is shown in the zoomed view's lower right corner.
-1. On the right are more options: **Preset**, **Electrode Selection**, **Electrode Survey**,
-   **Contact Info**, and **Rulers**.
+1. On the right are the probe's options: its ProbeInterface file, **Preset**,
+   **Electrode Selection**, **Probe Settings**, **Electrode Survey**, **Contact Info**, and
+   **Rulers**.
 
 The options on the right allow:
 
+- creating, opening, and saving the probe's ProbeInterface file
 - editing the channel map
+- setting the probe's settings, such as its gain calibration file and reference
 - changing the view of the probe
 - reading the details of the selected electrodes
 - taking distance measurements across the probe
@@ -131,13 +134,15 @@ The ProbeScope's probe pane is a zoomed view without the minimap, and works the 
 
 ### Rulers
 
-<!-- TODO: add an image of a ruler on the probe view -->
-
 To measure between two points on the probe, click **Add** next to **Rulers**, or press
 <kbd>R</kbd>, then drag from one point to the other. A ruler gives the distance across the probe
 (`x`), along it (`y`), and in a straight line (`r`), in µm, and its angle. Click a ruler to select
 it, and press <kbd>Delete</kbd> to remove it. **Clear**, or <kbd>Shift</kbd>+<kbd>Delete</kbd>,
 removes every ruler. Rulers aren't saved.
+
+^^^
+![A ruler in the zoomed view, from the bottom left enabled electrode to the top right one](../../images/tutorials/neuropixels-configuration/np2-ruler.png)
+^^^ A ruler from the center of the bottom left enabled electrode, on shank 0, to the center of the top right one, on shank 3.
 
 ### Where settings are saved
 
@@ -174,7 +179,7 @@ software configuration doesn't match the hardware.
      calibration file for another probe. It's unchecked each time the GUI opens, and doesn't change
      the workflow's `ValidationLevel`.
 1. Click **Scan**. The GUI reads the part and serial numbers of detected probes, without configuring
-   or streaming, and lists the result for each of the headstage's ports, and in the log.
+   or streaming, and lists the result for each of the headstage's ports.
    **Cancel** stops the scan.
    - A detected probe is listed in green, with its part number and serial number. If its tab
      already holds a [channel map](#configuring-the-channel-map) for a different probe, amber text

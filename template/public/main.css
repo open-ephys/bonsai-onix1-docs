@@ -146,8 +146,14 @@ article .side-by-side.wide-text {
   grid-template-columns: 3fr 2fr;
 }
 
+/* Text beside a narrow, tall image: the text column takes seven tenths of the width. */
+article .side-by-side.wide-text.narrow-image {
+  grid-template-columns: 7fr 3fr;
+}
+
 @media (max-width: 48rem) {
-  article .side-by-side.wide-text {
+  article .side-by-side.wide-text,
+  article .side-by-side.wide-text.narrow-image {
     grid-template-columns: 1fr;
   }
 }

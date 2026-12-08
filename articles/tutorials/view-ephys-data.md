@@ -3,6 +3,10 @@ uid: view-ephys-data
 title: Viewing Ephys and Analog Data
 ---
 
+^^^
+![Two WaveformScopes: ephys data above, and an analog input with a 5 kHz sine wave below](../../images/tutorials/view-ephys-data/waveform-hero.png)
+^^^ Two WaveformScopes. Above, ephys data at a 1 s timebase, on channels 16 to 44. Below, analog input 0 of the ONIX breakout board, expanded at a 2 ms timebase, with a 5 kHz sine wave sampled at 100 kHz: 20 samples per cycle.
+
 This tutorial shows how to view live, multichannel analog data with the `WaveformScope` visualizer
 node. A WaveformScope can be applied to any source of multichannel waveforms, such as the amplifier
 of a headstage or the analog inputs of the ONIX breakout board. The tutorial sets up a WaveformScope
@@ -25,7 +29,8 @@ describes every property, control, key, and mouse action in full.
 The screenshots show 64 channels of a recording of area CA1 of mouse hippocampus with a
 Neuropixels 2.0 quad-shank probe, from [DANDI:001470](https://dandiarchive.org/dandiset/001470/draft)
 (Mohapatra, Leaman, Janssen, Baker, and van der Meer, CC BY 4.0), converted to microvolts and
-high-pass filtered at 300 Hz.
+high-pass filtered at 300 Hz. The screenshots of analog data show a function generator's sine wave
+on the breakout board's first analog input.
 
 ## Prerequisites
 
@@ -53,7 +58,7 @@ or limits. You tell it these in its properties, in the Bonsai editor's property 
   empty, they are the limits of the data's integer type. Floating-point data is only checked for
   clipping if you set them.
 - **HistorySize** is the memory, in megabytes, set aside for the record of recent samples, which
-  [lets you look back](#the-live-view-and-the-record) at the signals after pausing.
+  [lets you look back](#the-pause-button-and-record-bar) at the signals after pausing.
 
 Unlike a ProbeScope, a WaveformScope has no filters of its own: apart from **Scale** and
 **Offset**, it draws the samples unchanged. To view filtered data, place a filter node, such as a
@@ -69,27 +74,33 @@ This workflow shows the amplifier data of a headstage-64's RHD2164:
 ![Workflow that acquires from the RHD2164 of a headstage-64 and shows it in a WaveformScope](../../workflows/tutorials/view-ephys-data/waveform-scope.bonsai)
 :::
 
+^^^
+![A WaveformScope showing the RHD2164's 64 channels](../../images/tutorials/view-ephys-data/waveform-scope-plain.png)
+^^^ The RHD2164's 64 channels at a 1 s timebase, with the rows fitted to the plot.
+
 <div class="side-by-side wide-text">
 <div>
 
-Its WaveformScope's properties are set for the RHD2164:
+The RHD2164 samples its 64 channels at 30 kHz, the default **SampleRate**, as unsigned 16-bit
+integers. The workflow changes these properties of its WaveformScope from their defaults, which are
+outlined in the property grid:
 
-1. **SampleRate** is 30000, the default. An **Offset** of 32768 and a **Scale** of 0.195 give
-   microvolts.
-1. **SaturationLow** and **SaturationHigh** are empty, as the RHD2164's samples fill their unsigned
-   16-bit type.
-1. **HistorySize** is 512 MB, the default. The record holds each sample as a 4-byte floating-point
-   number, so 64 channels at 30 kHz take 64 × 30,000 × 4 = 7,680,000 bytes per second, and
-   512 MB (512 × 1,048,576 bytes) holds about 70 s.
-1. **ColorGroupingEnabled** and **ColorGrouping** draw neighboring channels in a shared color. See
-   [Colors and color groups](#colors-and-color-groups).
+1. **Scale** is 0.195 and **Offset** is 32768, which convert the RHD2164's samples to microvolts.
+1. **HistorySize** is 220 MB, which holds about 30 s. The record holds each sample as a 4-byte
+   floating-point number, so 30 s of 64 channels at 30 kHz takes
+   64 × 30,000 × 4 × 30 = 230,400,000 bytes, or 230,400,000 ÷ 1,048,576 ≈ 219.7 MB, rounded up
+   to 220.
+
+**SaturationLow** and **SaturationHigh** are left empty, as the RHD2164's samples fill their
+16-bit type. If the headstage-64 records from tetrodes, check **ColorGroupingEnabled** to draw each
+tetrode's four channels in a shared color. See [Colors and color groups](#colors-and-color-groups).
 
 </div>
 <div>
 
 ^^^
 ![The properties of a WaveformScope set up for the RHD2164](../../images/tutorials/view-ephys-data/waveform-scope-properties.png)
-^^^ The properties of the WaveformScope in the workflow above. The number labels correspond to the list beside it.
+^^^ The properties of the WaveformScope in the workflow above, with those changed from their defaults outlined. The number labels correspond to the list beside it.
 
 </div>
 </div>
@@ -102,41 +113,65 @@ This workflow shows the analog inputs of the [ONIX breakout board](xref:breakout
 ![Workflow that acquires from the analog inputs of the breakout board and shows them in a WaveformScope](../../workflows/tutorials/view-ephys-data/waveform-scope-analog.bonsai)
 :::
 
-<!-- TODO: add a screenshot of the WaveformScope showing analog data, and one of its properties -->
+^^^
+![A WaveformScope showing analog input 0 expanded, with a 5 kHz sine wave](../../images/tutorials/view-ephys-data/waveform-analog.png)
+^^^ Analog input 0 expanded at a 5 ms timebase, at 2 V and 0.5 ms per division, showing a 5 kHz sine wave.
+
+<div class="side-by-side wide-text">
+<div>
 
 The breakout board samples its 12 analog channels at 100 kHz. The `AnalogInput` node's `DataType`
-is `Volts`, so it converts each sample to volts, using each channel's input range. Its
-WaveformScope's properties are set to match:
+is `Volts`, so it converts each sample to volts, using each channel's input range. The workflow
+changes these properties of its WaveformScope from their defaults, which are outlined in the
+property grid:
 
-1. **SampleRate** is 100000. **Scale** is 1 and **Offset** is 0, as the samples are already in
-   volts.
-1. **SaturationLow** and **SaturationHigh** are −5 and 5. Samples in volts are floating-point
-   numbers, which have no type limits, so the WaveformScope only warns of clipping at limits you
-   set. The input range here is ±10 V; the ±5 V limits are an example, such as for signals you
-   expect to stay within ±5 V.
+1. **SampleRate** is 100000.
+1. **SaturationLow** and **SaturationHigh** are −10 and 10, the limits of each input's ±10 V range.
+   Samples in volts are floating-point numbers, which have no type limits, so the WaveformScope only
+   warns of clipping at limits you set. Each input's range can also be set to ±5 V or ±2.5 V, with
+   the **InputRange0** to **InputRange11** properties in the `ConfigureBreakoutBoard` node's
+   `AnalogIO` settings. Depending on what you record from, you might narrow the range to resolve a
+   smaller signal; if you do, adjust these limits to match.
 1. **HistorySize** is 138 MB, which holds about 30 s. The record holds each sample as a 4-byte
    floating-point number, so 30 s of 12 channels at 100 kHz takes
    12 × 100,000 × 4 × 30 = 144,000,000 bytes, or 144,000,000 ÷ 1,048,576 ≈ 137.3 MB, rounded up
    to 138.
+1. **RangeAmplitude** is 20, so each row spans the full ±10 V input range. The default of 500 suits
+   ephys data in microvolts, but would draw the `AnalogInput` node's signals, in volts, as flat
+   lines.
+
+**Scale** and **Offset** are left at 1 and 0, as the samples are already in volts.
+
+</div>
+<div>
+
+^^^
+![The properties of a WaveformScope set up for the breakout board's analog inputs](../../images/tutorials/view-ephys-data/waveform-scope-analog-properties.png)
+^^^ The properties of the WaveformScope in the workflow above, with those changed from their defaults outlined. The number labels correspond to the list beside it.
+
+</div>
+</div>
 
 ---
+
+**SampleRate**, **Scale**, **Offset**, **SaturationLow**, **SaturationHigh**, and **HistorySize**
+can only be set in the Bonsai editor's property grid: the WaveformScope's window has no controls
+for them.
 
 [Start the workflow](xref:workflow-editor#starting-the-workflow), then double-click the
 WaveformScope node to open its window. The window only opens while the workflow is running, and
 you can close and reopen it at any time.
 
-<!-- TODO: replace with a screenshot with the three areas below outlined and numbered -->
-
 ^^^
-![The WaveformScope window showing 64 channels of high-pass filtered data](../../images/tutorials/view-ephys-data/waveform-scope-plain.png)
+![The WaveformScope window showing 64 channels of high-pass filtered data, with its three areas outlined](../../images/tutorials/view-ephys-data/waveform-scope-anatomy.png)
 ^^^ The WaveformScope window, showing 64 channels of ephys data at a 1 s timebase and a 250 µV range, with every channel fitted to the plot. The number labels correspond to the list below.
 
 The window has three areas:
 
 1. [The plot](#the-plot), where each channel's waveform is drawn in a row.
 1. [The control panel](#the-control-panel), which sets how the data is drawn.
-1. **Pause**, which pauses the display, and the record bar below it, which shows how much of the
-   [record](#the-live-view-and-the-record) is filled.
+1. [The Pause button and record bar](#the-pause-button-and-record-bar): **Pause** pauses the
+   display, and the bar below it shows how much of the record is filled.
 
 Almost everything in the window can also be done from the keyboard and mouse. See
 [Keys and mouse](#keys-and-mouse).
@@ -146,22 +181,28 @@ Almost everything in the window can also be done from the keyboard and mouse. Se
 The plot draws each channel's waveform in a row, against time. Around the waveforms, it shows where
 you are in the data:
 
-- **Channel labels** run down the left. The label of the channel under the mouse cursor is filled
-  in its trace color, and the label of the selected channel, which the
-  [cursors](#measuring-with-cursors) measure, is boxed. Hidden channels' labels are dimmed. When the
-  rows are shorter than the labels, only every 2nd, 5th, or 10th channel is labeled.
-- **Time labels** run along the top. While live, they show the time since the start of the sweep.
-  While paused, they show the time before the moment you paused.
-- **The sweep cursor**, a yellow line, marks where new samples are being drawn or, while paused,
-  where the display stopped. While paused, the plot right of it, which shows the previous sweep, is
-  darkened.
-- **Divisions**, dim dotted lines, divide the plot into ten divisions of time.
-- **The time scroll bar**, below the plot, shows where the view sits in the record. While paused,
-  drag it to move through time.
-- **The readout**, in the lower right, gives the channel, time, and amplitude under the mouse
-  cursor.
-- **The maximize button**, in the top right corner, or <kbd>M</kbd>, gives the plot the whole
-  window. **CLIPPING** flashes beside it when a channel [clips](#clipping-warnings).
+^^^
+![The plot, with its parts numbered](../../images/tutorials/view-ephys-data/waveform-plot.png)
+^^^ The plot, live, with channel 9 selected, channels 6 and 7 hidden, and the mouse cursor on channel 13. The number labels correspond to the list below.
+
+1. **Channel labels** run down the left. The label of the channel under the mouse cursor is filled
+   in its trace color, and the label of the selected channel, which the
+   [cursors](#measuring-with-cursors) measure, is boxed. Hidden channels' labels are dimmed. When
+   the rows are shorter than the labels, only every 2nd, 5th, or 10th channel is labeled.
+1. **Time labels** run along the top. While live, they show the time since the start of the sweep.
+   While paused, they show the time before the moment you paused.
+1. **The sweep cursor**, a yellow line, marks where new samples are being drawn or, while paused,
+   where the display stopped. While paused, the plot right of it, which shows the previous sweep, is
+   darkened.
+1. **Divisions**, dim grey dotted lines running down the plot, divide it into ten divisions of time.
+   They're faint, so that they don't compete with the traces, and easiest to see where no trace is
+   drawn, such as in the rows of hidden channels.
+1. **The time scroll bar**, below the plot, shows where the view sits in the record. While paused,
+   drag it to move through time.
+1. **The readout**, in the lower right, gives the channel, time, and amplitude under the mouse
+   cursor.
+1. **The maximize button**, in the top right corner, or <kbd>M</kbd>, gives the plot the whole
+   window. **CLIPPING** flashes beside it when a channel [clips](#clipping-warnings).
 
 ### The control panel
 
@@ -176,12 +217,40 @@ you are in the data:
 1. **Color Groups** draws neighboring channels in a shared color, in groups of the size beside it.
 1. **Heatmap**, **Cursors**, and **Clipping** turn on [the heatmap](#the-heatmap),
    [the cursors](#measuring-with-cursors), and [clipping warnings](#clipping-warnings).
-1. **Pause** pauses the display. The bar shows how full the [record](#the-live-view-and-the-record)
-   is.
+1. **Pause** pauses the display. The bar shows how full the
+   [record](#the-pause-button-and-record-bar) is.
 
 The arrow beside **Control Panel** collapses the panel. Number fields, such as **Timebase** and
 **Range**, take effect when you leave the field, by pressing <kbd>Enter</kbd> or clicking
 elsewhere.
+
+### The Pause button and record bar
+
+When the window opens, the waveforms start sweeping across the plot from left to right, as on an
+oscilloscope, with each sweep drawing over the last. You'll also notice the bar under **Pause**
+filling up, and **Record Length** counting the seconds beside it, out of the seconds the record can
+hold.
+
+^^^
+![Pause, with the record bar and Record Length below it](../../images/tutorials/view-ephys-data/waveform-record.png)
+^^^ The record filling: 14.5 s of the 30.0 s it holds.
+
+The bar shows how full the record is. The record holds the samples the WaveformScope has received,
+not just the picture on the screen, and it's what makes pausing useful. When you pause the display,
+you don't get a frozen picture: the WaveformScope redraws the plot from the record, so you can
+scroll back through the recent signals, and zoom in on them in full detail, even though they arrived
+before you paused.
+
+1. Press <kbd>Space</kbd>, or click **Pause**, to pause the display. Pausing only stops the
+   display: the workflow keeps acquiring, and nodes after the WaveformScope, such as one that
+   saves the data, keep receiving it.
+1. Press <kbd>Space</kbd> again to resume.
+
+While the display is paused, the record stops filling, so the signals you're inspecting don't
+change. When you resume, the record clears and starts filling again. Once it is full, the oldest
+samples are dropped as new ones arrive, so it always holds the most recent signals. How long that is
+depends on **HistorySize**, as described in [Getting
+started](#getting-started-with-the-waveformscope).
 
 ### Keys and mouse
 
@@ -236,38 +305,10 @@ or Cancel; changes apply as you make them.
 
 ## Using the WaveformScope
 
-### The live view and the record
-
-When the window opens, the waveforms start sweeping across the plot from left to right, as on an
-oscilloscope, with each sweep drawing over the last. You'll also notice the bar under **Pause**
-filling up, and **Record Length** counting the seconds beside it, out of the seconds the record can
-hold.
-
-<!-- TODO: add a close-up of Pause, the record bar, and Record Length while the record is filling -->
-
-That bar shows the record, which keeps the samples the WaveformScope receives, not just the picture
-on the screen. This is what makes pausing useful. When you pause the display, you don't get a
-frozen picture: the WaveformScope redraws the plot from the record, so you can scroll back through
-the recent signals, and zoom in on them in full detail, even though they arrived before you paused.
-
-Each pixel column of the plot is drawn from the minimum and maximum of the samples it covers, so a
-brief spike stays visible even when the plot spans seconds. Zooming in spreads the samples over more
-pixels, until each sample has a pixel of its own.
-
-1. Press <kbd>Space</kbd>, or click **Pause**, to pause the display. Pausing only stops the
-   display: the workflow keeps acquiring, and nodes after the WaveformScope, such as one that
-   saves the data, keep receiving it.
-1. Press <kbd>Space</kbd> again to resume.
-
-While the display is paused, the record stops filling, so the signals you're inspecting stay put.
-When you resume, the record clears and starts filling again. Once it is full, the oldest samples are
-dropped as new ones arrive, so it always holds the most recent signals. How long that is depends on
-**HistorySize**, as described in [Getting started](#getting-started-with-the-waveformscope).
-
 ### Navigating the plot
 
-With many channels, the plot is too crowded to read all at once: each channel gets too few pixels
-to show a spike's shape, and the sweep writes over a moment before you can study it. Instead,
+With many channels, the plot can be too crowded to read all at once: each channel gets too few
+pixels to show a spike's shape, and the sweep writes over a moment before you can study it. Instead,
 scroll to the channels of interest, enlarge them, and pause the display to hold a moment and look
 back through it.
 
@@ -282,23 +323,26 @@ all the way out again.
 1. Press <kbd>Space</kbd> to pause the display.
 1. Hold <kbd>Shift</kbd> and turn the wheel, or press <kbd>A</kbd> and <kbd>D</kbd>, to move back
    and forward in time.
+1. Middle-drag to grab the plot and move it through the channels and, while paused, through time,
+   both at once.
 1. Right-drag a box to zoom to it: the time it spans fills the plot's width, and the channels it
-   touches fill its height. Right double-click to zoom all the way out.
+   touches fill its height. While live, a zoom box only zooms the channels, since the sweep moves
+   under it. Right double-click to zoom all the way out.
 1. Press <kbd>Space</kbd> again to resume.
+1. Hide the channels you don't need, such as unconnected or noisy ones, which only take up room:
+   <kbd>Shift</kbd>+click their labels, or <kbd>Shift</kbd>+drag along several. Click or drag along
+   the labels again to show them. Hidden channels stay hidden when you save the workflow, and don't
+   raise [clipping warnings](#clipping-warnings).
 
 ^^^
 <video controls style="width:100%">
   <source src="../../images/tutorials/view-ephys-data/waveform-navigate.mp4" type="video/mp4">
 </video>
-^^^ Navigating a WaveformScope's plot, in the order of the steps above.
+^^^ Navigating a WaveformScope's plot, in the order of the steps above: inspecting the spiking channels, then hiding channels 0 to 11, which show no spikes, and showing channel 0 again.
 
-A middle-drag grabs the plot and moves it through the channels and, while paused, through time, both
-at once. While live, a zoom box only zooms the channels, since the sweep moves under it.
-
-Channels you don't need, such as unconnected or noisy ones, only take up room. Hide them by
-<kbd>Shift</kbd>+clicking their labels, or <kbd>Shift</kbd>+dragging along several. Click or drag
-along the labels again to show them. Hidden channels stay hidden when you save the workflow, and
-don't raise [clipping warnings](#clipping-warnings).
+Each pixel column of the plot is drawn from the minimum and maximum of the samples it covers, so a
+brief spike stays visible even when the plot spans seconds. Zooming in spreads the samples over more
+pixels, until each sample has a pixel of its own.
 
 ### The expanded channel
 
@@ -306,6 +350,10 @@ To study one channel closely, expand it: double-click its trace, or select it an
 <kbd>X</kbd>. It then fills the whole plot, like the screen of an oscilloscope. Labels down the left
 give the amplitude of each division, and its name in the top left gives the amplitude and time per
 division, so you can read a spike's size and duration straight off the plot.
+
+A WaveformScope doesn't know the units its data is in, so it labels amplitudes in arbitrary units
+(a.u.). One a.u. is one of whatever unit **Scale** converts the samples to: a microvolt in the ephys
+workflow, and a volt in the analog one.
 
 Within the range, you can magnify the expanded channel to look at small details, such as the shape
 of a spike's trough. The wheel moves the view up and down its amplitudes,
@@ -315,6 +363,10 @@ of a spike's trough. The wheel moves the view up and down its amplitudes,
 view. On closely spaced electrodes, this lets you follow one spike from channel to channel, and see
 which channels it reaches and how its shape changes. Double-click again, or press <kbd>X</kbd>, to
 collapse it and return to the view from before.
+
+^^^
+![An expanded channel at a 50 ms timebase](../../images/tutorials/view-ephys-data/waveform-expanded.png)
+^^^ Channel 32 expanded at a 50 ms timebase, at 40 a.u. (here 40 µV) and 5 ms per division.
 
 ### The heatmap
 
@@ -353,6 +405,10 @@ channel.
 ![64 channels as a heatmap](../../images/tutorials/view-ephys-data/waveform-heatmap.png)
 ^^^ 64 channels as a heatmap, fitted to the plot. Spikes on channels 26 to 34 show as bright marks. The number labels correspond to the steps described in the ordered list above.
 
+^^^
+![The heatmap with its threshold above the noise](../../images/tutorials/view-ephys-data/waveform-heatmap-raster.png)
+^^^ The same heatmap with its threshold raised to 65 a.u., just above the noise, so that only the spikes keep their color.
+
 The rows sit exactly where the traces do, so switching between the views keeps every channel in
 place, and each view keeps its own range. To read one row's values, double-click it to expand it
 as a trace, and double-click again to return to the heatmap.
@@ -370,27 +426,29 @@ as bursts. At several seconds, you see slow rhythms, and how activity changes ov
 <video controls style="width:100%">
   <source src="../../images/tutorials/view-ephys-data/waveform-timebase.mp4" type="video/mp4">
 </video>
-^^^ An expanded channel, with the timebase shortened from 1 s to 25 ms, lengthened once, then set to the longest, 10 s.
+^^^ An expanded channel, with the timebase shortened from 1 s to 25 ms, lengthened once, then set to the longest that fits in the record, 25 s.
 
 As the timebase gets shorter, the sweep gets faster, until it would be too fast to follow. So at
 short timebases, where a sweep lasts 10 refreshes of the display or fewer (on a 60 Hz display,
 0.1 s and shorter), the traces stop sweeping, and each frame shows the last whole sweep instead, as
 on a triggered oscilloscope.
 
-At the other end, the longest timebase is the length of the record. While paused, it shows
-everything the record holds, which makes <kbd>T</kbd> a quick way to get an overview of the last
-seconds before you paused: press <kbd>T</kbd>, find the event you're after, and right-drag a box
-around it to zoom in. The WaveformScope in the video has a `HistorySize` of 74 MB, which holds about
-10 s of its 64 channels.
+At the other end, the longest timebase is the longest **Timebase** value that fits in the record.
+While paused, it shows nearly everything the record holds, which makes <kbd>T</kbd> a quick way to
+get an overview of the last seconds before you paused: press <kbd>T</kbd>, find the event you're
+after, and right-drag a box around it to zoom in. The WaveformScope in the video is the one in the
+ephys workflow, whose **HistorySize** of 220 MB holds about 30 s of its 64 channels.
 
 ### Range and row height
 
-Two settings decide how large each waveform is drawn. **Range** is the amplitude each row spans,
-like the volts per division of an oscilloscope: a smaller range magnifies the waveforms, so that
-small spikes become visible, and a larger one fits large signals, such as slow field potentials or
-artifacts, without them spilling over their neighbors. **Chan. Height** is how tall each row is
-drawn, in pixels: taller rows spread the waveforms apart without magnifying them, and shorter ones
-fit more channels on screen.
+**Range** and **Chan. Height** decide how tall each waveform is drawn, as **Timebase** decides how
+wide. **Range** is the amplitude each row spans, like the volts per division of an oscilloscope: a
+smaller range magnifies the waveforms, so that small spikes become visible, and a larger one fits
+large signals, such as slow field potentials or artifacts, without them spilling over their
+neighbors. **Chan. Height** is how tall each row is drawn, in pixels. Since a row always spans the
+range, taller rows magnify the waveforms too, but take up more of the screen, and shorter ones fit
+more channels on screen. To magnify the waveforms while keeping as many channels on screen, lower
+the range instead.
 
 1. Set **Chan. Height** with **-** and **+**, or hold <kbd>Ctrl</kbd> and turn the wheel. Or check
    **Fit**, or press <kbd>F</kbd>, to fit every channel into the plot. **Fit** keeps them fitted as
@@ -431,8 +489,8 @@ selected channel exactly, for questions such as:
 ![Two cursors on neighboring spikes of an expanded channel](../../images/tutorials/view-ephys-data/waveform-cursors.png)
 ^^^ Two cursors on the troughs of neighboring spikes, 3.37 ms apart. The number labels correspond to the steps described in the ordered list above.
 
-A WaveformScope doesn't know the units of its data, so it labels amplitudes in arbitrary units
-(a.u.).
+The table's amplitudes are in the same [arbitrary units](#the-expanded-channel) as the plot's
+labels.
 
 When the plot spans more samples than it has pixel columns, each column is drawn from several
 samples, and a cursor reads their minimum and maximum. **dy** is then given as a range, which the
