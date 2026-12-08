@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<WorkflowBuilder Version="2.9.0"
+<WorkflowBuilder Version="2.9.3"
                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                 xmlns:onix1="clr-namespace:OpenEphys.Onix1;assembly=OpenEphys.Onix1"
                  xmlns:rx="clr-namespace:Bonsai.Reactive;assembly=Bonsai.Core"
+                 xmlns:onix1="clr-namespace:OpenEphys.Onix1;assembly=OpenEphys.Onix1"
                  xmlns:io="clr-namespace:Bonsai.IO;assembly=Bonsai.System"
-                 xmlns:scr="clr-namespace:Bonsai.Scripting.Expressions;assembly=Bonsai.Scripting.Expressions"
                  xmlns:p1="clr-namespace:OpenEphys.Onix1.DataFrameWriter;assembly=OpenEphys.Onix1"
+                 xmlns:scr="clr-namespace:Bonsai.Scripting.Expressions;assembly=Bonsai.Scripting.Expressions"
                  xmlns:p2="clr-namespace:OpenEphys.Onix1.Design;assembly=OpenEphys.Onix1.Design"
                  xmlns="https://bonsai-rx.org/2018/workflow">
   <Workflow>
@@ -62,7 +62,7 @@
                 <onix1:DigitalIO>
                   <onix1:DeviceName>BreakoutBoard/DigitalIO</onix1:DeviceName>
                   <onix1:DeviceAddress>7</onix1:DeviceAddress>
-                  <onix1:Enable>false</onix1:Enable>
+                  <onix1:Enable>true</onix1:Enable>
                   <onix1:DeadTime>0</onix1:DeadTime>
                   <onix1:SampleRate xsi:nil="true" />
                 </onix1:DigitalIO>
@@ -102,7 +102,7 @@
                 </onix1:NeuropixelsV2A>
                 <onix1:NeuropixelsV2B>
                   <onix1:DeviceAddress>257</onix1:DeviceAddress>
-                  <onix1:Enable>true</onix1:Enable>
+                  <onix1:Enable>false</onix1:Enable>
                   <onix1:ProbeConfiguration>
                     <onix1:InvertPolarity>true</onix1:InvertPolarity>
                     <onix1:Reference>External</onix1:Reference>
@@ -165,6 +165,38 @@
               <p1:EnableCompression>false</p1:EnableCompression>
             </Expression>
             <Expression xsi:type="p2:NeuropixelsV2ProbeScope" />
+            <Expression xsi:type="GroupWorkflow">
+              <Name>TimeoutAfterFirstFrame</Name>
+              <Description>Raises a TimeoutException if no frame arrives for DueTime, counted from the first frame.</Description>
+              <Workflow>
+                <Nodes>
+                  <Expression xsi:type="WorkflowInput">
+                    <Name>Source1</Name>
+                  </Expression>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="rx:Take">
+                      <rx:Count>1</rx:Count>
+                    </Combinator>
+                  </Expression>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="rx:Timeout">
+                      <rx:DueTime>PT1S</rx:DueTime>
+                    </Combinator>
+                  </Expression>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="rx:Concat" />
+                  </Expression>
+                  <Expression xsi:type="WorkflowOutput" />
+                </Nodes>
+                <Edges>
+                  <Edge From="0" To="1" Label="Source1" />
+                  <Edge From="0" To="2" Label="Source1" />
+                  <Edge From="1" To="3" Label="Source1" />
+                  <Edge From="2" To="3" Label="Source2" />
+                  <Edge From="3" To="4" Label="Source1" />
+                </Edges>
+              </Workflow>
+            </Expression>
             <Expression xsi:type="Disable">
               <Builder xsi:type="Combinator">
                 <Combinator xsi:type="onix1:NeuropixelsV2eData">
@@ -185,18 +217,54 @@
             <Expression xsi:type="Disable">
               <Builder xsi:type="p2:NeuropixelsV2ProbeScope" />
             </Expression>
+            <Expression xsi:type="Disable">
+              <Builder xsi:type="GroupWorkflow">
+                <Name>TimeoutAfterFirstFrame</Name>
+                <Description>Raises a TimeoutException if no frame arrives for DueTime, counted from the first frame.</Description>
+                <Workflow>
+                  <Nodes>
+                    <Expression xsi:type="WorkflowInput">
+                      <Name>Source1</Name>
+                    </Expression>
+                    <Expression xsi:type="Combinator">
+                      <Combinator xsi:type="rx:Take">
+                        <rx:Count>1</rx:Count>
+                      </Combinator>
+                    </Expression>
+                    <Expression xsi:type="Combinator">
+                      <Combinator xsi:type="rx:Timeout">
+                        <rx:DueTime>PT1S</rx:DueTime>
+                      </Combinator>
+                    </Expression>
+                    <Expression xsi:type="Combinator">
+                      <Combinator xsi:type="rx:Concat" />
+                    </Expression>
+                    <Expression xsi:type="WorkflowOutput" />
+                  </Nodes>
+                  <Edges>
+                    <Edge From="0" To="1" Label="Source1" />
+                    <Edge From="0" To="2" Label="Source1" />
+                    <Edge From="1" To="3" Label="Source1" />
+                    <Edge From="2" To="3" Label="Source2" />
+                    <Edge From="3" To="4" Label="Source1" />
+                  </Edges>
+                </Workflow>
+              </Builder>
+            </Expression>
             <Expression xsi:type="Combinator">
               <Combinator xsi:type="onix1:PolledBno055Data">
                 <onix1:DeviceName>HeadstageNeuropixelsV2e/PolledBno055</onix1:DeviceName>
                 <onix1:PolledRegisters>All</onix1:PolledRegisters>
               </Combinator>
             </Expression>
-            <Expression xsi:type="p1:DataFrameWriter">
-              <p1:FileName>bno055_.arrow</p1:FileName>
-              <p1:Suffix>FileCount</p1:Suffix>
-              <p1:Buffered>true</p1:Buffered>
-              <p1:Overwrite>false</p1:Overwrite>
-              <p1:EnableCompression>false</p1:EnableCompression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="p1:DataFrameWriter">
+                <p1:FileName>bno055_.arrow</p1:FileName>
+                <p1:Suffix>FileCount</p1:Suffix>
+                <p1:Buffered>true</p1:Buffered>
+                <p1:Overwrite>false</p1:Overwrite>
+                <p1:EnableCompression>false</p1:EnableCompression>
+              </Combinator>
             </Expression>
             <Expression xsi:type="MemberSelector">
               <Selector>Quaternion</Selector>
@@ -234,14 +302,16 @@
             <Edge From="4" To="5" Label="Source1" />
             <Edge From="6" To="7" Label="Source1" />
             <Edge From="8" To="9" Label="Source1" />
-            <Edge From="8" To="10" Label="Source1" />
-            <Edge From="11" To="12" Label="Source1" />
-            <Edge From="11" To="13" Label="Source1" />
+            <Edge From="9" To="10" Label="Source1" />
+            <Edge From="10" To="11" Label="Source1" />
+            <Edge From="12" To="13" Label="Source1" />
+            <Edge From="13" To="14" Label="Source1" />
             <Edge From="14" To="15" Label="Source1" />
-            <Edge From="15" To="16" Label="Source1" />
             <Edge From="16" To="17" Label="Source1" />
+            <Edge From="17" To="18" Label="Source1" />
             <Edge From="18" To="19" Label="Source1" />
-            <Edge From="19" To="20" Label="Source1" />
+            <Edge From="20" To="21" Label="Source1" />
+            <Edge From="21" To="22" Label="Source1" />
           </Edges>
         </Workflow>
       </Expression>
@@ -268,13 +338,14 @@
               <scr:Expression>Exception != null</scr:Expression>
             </Expression>
             <Expression xsi:type="scr:ExpressionTransform">
-              <scr:Expression>Exception.Message.Replace(char(13), char(32)).Replace(char(10), char(32))</scr:Expression>
+              <scr:Expression>Exception.Message.Replace(char(9), char(32)).Replace(char(13), char(32)).Replace(char(10), char(32))</scr:Expression>
             </Expression>
             <Expression xsi:type="Combinator">
               <Combinator xsi:type="rx:Timestamp" />
             </Expression>
             <Expression xsi:type="io:CsvWriter">
               <io:FileName>restart-errors.csv</io:FileName>
+              <io:Delimiter>\t</io:Delimiter>
               <io:Append>true</io:Append>
               <io:Overwrite>false</io:Overwrite>
               <io:Suffix>None</io:Suffix>

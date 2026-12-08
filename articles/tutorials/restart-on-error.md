@@ -45,21 +45,49 @@ ends a run, and starts the acquisition workflow again. It contains these nodes:
    ![SVG of acquisition workflow inside AcquisitionWorkflow](../../workflows/tutorials/restart-on-error/acquisition.bonsai)
    :::
 
-   Most nodes output data. A `CreateObservable` node instead outputs its nested
-   workflow, in the form of a sequence that has not started yet. The nested
-   workflow starts only when another node subscribes to this sequence, that is,
-   asks to receive its data. Each subscription starts a new, independent run of
-   the nested workflow, with its own connection to the hardware and its own data
-   files. The acquisition workflow is therefore no longer the whole recording:
-   each run of it is one session in a series.
+   Most nodes output a sequence of data values. A `CreateObservable` node's
+   output sequence instead contains a single value: its nested workflow, not
+   yet started. The nested workflow starts only when another node subscribes to
+   `CreateObservable`, that is, asks to receive its data.
+   Each subscription starts a new, independent run of the nested workflow, with
+   its own connection to the hardware and its own data files. The acquisition
+   workflow is therefore no longer the whole recording: each run of it is one
+   session in a series.
 
    The same approach works with any hardware: replace the nested workflow with
    the one you want to run.
+
+   If a headstage loses power, for example because its port disconnects, it
+   might stop sending data without indicating an error. To restart the
+   `AcquisitionWorkflow` in such cases, the `TimeoutAfterFirstFrame` group node
+   has been added. It reports an error when it receives no element from its
+   input sequence for the time set by the `DueTime` property of its
+   <xref:Bonsai.Reactive.Timeout> node, one second in this example. The
+   <xref:Bonsai.Reactive.Take> and <xref:Bonsai.Reactive.Concat> nodes start the
+   timeout when the first frame arrives, so that the time taken to configure the 
+   hardware does not trigger the timeout error. In this example, each probe's data 
+   ends in a `TimeoutAfterFirstFrame`, so if either probe's data stops for one
+   second, the run ends and `Retry` starts a new one.
 2. <xref:Bonsai.Reactive.DelaySubscription> waits for the time set by its
    `DueTime` property, one second in this example, before it subscribes to the
-   sequence that `AcquisitionWorkflow` outputs. Each run of the acquisition
-   workflow therefore starts one second after it is requested. The reason for
-   this pause is explained [below](#errors-while-a-run-starts).
+   sequence that `AcquisitionWorkflow` outputs. Each run therefore starts one
+   second after it is requested.
+
+   A run can fail while it is starting, for example because a configured
+   headstage is not connected. The hardware is configured during the
+   subscription that starts the run, so the error reaches `Retry` before that
+   subscription has finished. Without `DelaySubscription`, `Retry` would
+   subscribe again straight away, inside the subscription that has not
+   finished, and the next run would fail in the same way. The runs would follow
+   each other in an endless loop: the subscription that Bonsai made when you
+   started the workflow never finishes, so Bonsai has no way to cancel it, and
+   the workflow keeps running after you press **Stop**. You would have to close
+   Bonsai.
+
+   With `DelaySubscription`, `Retry` only asks for a new run, which then starts
+   from a timer one second later. The subscription that Bonsai made finishes,
+   so **Stop** works between runs. The pause also gives the hardware time to
+   settle before it is configured again.
 3. <xref:Bonsai.Reactive.Switch> subscribes to the sequence that
    `DelaySubscription` passes on, which starts a run of the acquisition
    workflow, and passes on the data that the run produces.
@@ -76,44 +104,28 @@ ends a run, and starts the acquisition workflow again. It contains these nodes:
      Double-click it to open the nested workflow. There, an
      `ExpressionCondition` node keeps only the values whose `Exception` property
      is set, an `ExpressionTransform` node takes the error message and replaces
-     its line breaks with spaces, and a `CsvWriter` adds a row with the time and
-     the message to `restart-errors.csv`. To see errors as they happen, open the
-     visualizer of the `ExpressionTransform` node.
+     its tabs and line breaks with spaces, and a `CsvWriter` adds a row with the
+     time and the message to `restart-errors.csv`. The `Delimiter` property of
+     the `CsvWriter` is set to `\t`, so the time and the message are separated
+     by a tab. A comma would not work as the delimiter, because error messages
+     often contain commas. To see errors as they happen, open the visualizer of
+     the nested `ExpressionTransform` node.
    - `Dematerialize` turns the values back into notifications, so that an error
      reaches `Retry` as an error again.
 5. <xref:Bonsai.Reactive.Retry> passes on the data it receives unchanged. When
    it receives an error instead, it does not pass the error on. Instead, it
-   subscribes again to the node before it.
+   subscribes again to the node before it, starting the process of each
+   upstream node subscribing to its input node.
 
-When a node in the acquisition workflow reports an error, the run it belongs to
-ends: every node in the run stops, the connection to the hardware is closed, and
-every file writer closes its file. The error is then passed on to `Switch`,
-recorded by `LogErrors`, and passed on to `Retry`, in place of data. Without
-`Retry`, the error would reach the end of the top-level workflow and stop it.
-Instead, `Retry` subscribes again. The new subscription passes back through the
-nodes before `Retry` to `Switch`, and one second later, through
-`DelaySubscription`, `Switch` receives a new sequence from
-`AcquisitionWorkflow`. A new run then starts from the beginning: the hardware is
+Putting this together, when a node in the acquisition workflow reports an
+error, the run it belongs to ends: every node in the run stops, the connection
+to the hardware is closed, and every file writer closes its file. The error is
+then passed on to `Switch`, recorded by `LogErrors`, and passed on to `Retry`.
+Without `Retry`, the error would reach the end of the top-level workflow and
+stop it. Instead, `Retry` subscribes again. The new subscription passes back
+through the upstream nodes, resubscribing to `AcquisitionWorkflow` about a
+second later. A new run then starts from the beginning: the hardware is
 reopened and reconfigured, acquisition starts, and new files are opened.
-
-## Errors while a run starts
-
-A run can also fail while it is starting, for example because a configured
-headstage is not connected. The hardware is configured during the subscription
-that starts the run, so the error reaches `Retry` before that subscription has
-finished. Without `DelaySubscription`, `Retry` would subscribe again straight
-away, inside the subscription that has not finished, and the next run would
-fail in the same way. The runs would follow each other in an endless loop that
-cannot be stopped: the subscription that Bonsai made when you started the
-workflow never finishes, so Bonsai has no way to cancel it, and the workflow
-keeps running after you press **Stop**. You would have to close Bonsai.
-
-With `DelaySubscription`, `Retry` only asks for a new run, which then starts
-from a timer one second later. The subscription that Bonsai made finishes, so
-**Stop** works between runs. If you press **Stop** while a run is starting, the
-workflow stops once that run has started or failed. The pause also gives the
-hardware time to settle before it is configured again. Keep `DelaySubscription`
-in the workflow even if you change its `DueTime`.
 
 > [!TIP]
 > - `Retry` subscribes again after every error, with no limit. If an error
