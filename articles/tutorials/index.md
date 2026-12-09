@@ -19,6 +19,10 @@ Tutorials include:
   `DataFrameWriter` operator to an acquisition workflow to save data in the Apache Arrow file
   format which supports efficient random access and partial loading of large datasets. This tutorial
   also includes guidance on compression and how to load the resulting files in Python.
+- [Segmenting Recordings](xref:segment-toggle-recordings): explains how to control when new
+  recording files are created. Each stream can be split after a set number of samples, or all
+  streams can be split at the same moments on a timer. The tutorial also
+  shows how to start and stop recording with a button on the breakout board.
 - [Using Long Tethers](xref:long-tethers): explains what limits tether length and how to set the
   port voltage manually to deliver enough power to the headstages over long tethers.
 - [Restarting Recordings on Error](xref:restart-on-error): shows how to wrap an acquisition workflow

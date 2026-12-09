@@ -158,6 +158,23 @@ match a column name in the file, a `KeyError` is raised.
 > automatically when necessary. This decompression process can incur CPU overhead
 > that extends the amount of time it takes to load a file.
 
+### Loading multiple Arrow files
+
+A recording of a single data stream can be spread over several Arrow files, as
+shown in the [Segmenting Recordings](xref:segment-toggle-recordings) tutorial.
+The following script loads every file of a stream and joins them into a single
+table, in order:
+
+[!code-python[](../../scripts/tutorials/data-frame-writer/load-multiple-files.py)]
+
+The files are sorted by the number at the end of their name rather than
+alphabetically, so that `memory-monitor_10.arrow` comes after
+`memory-monitor_9.arrow`. The joined table stays memory mapped.
+
+> [!NOTE]
+> The script joins every matching file in the folder. Only join files from the
+> same continuous recording, and use the `Clock` column to check for gaps.
+
 ### Converting to other formats
 
 PyArrow can convert Arrow tables into several other formats for use with

@@ -204,16 +204,15 @@ pairs that state with the `Clock` value of the same frame, and
 `Clock` values.
 
 > [!TIP]
-> To avoid accidentally overwriting data, leave `Overwrite` set to `false` and
-> set each writer's `Suffix` property to `FileCount` or `Timestamp`. `FileCount`
-> appends the number of existing files with the same name (`0`, `1`, `2`, …),
-> and `Timestamp` appends the time the file was created. Ending the file name
-> with an underscore, such as `analog-data_.raw`, separates the suffix from the
-> name.
-
-<!-- - Visit the tutorial on segmenting data -->
-<!-- the above comment is pending the existence of a tutorial on segmenting data -->
-<!-- once that tutorial is available, we can bullet point this tip admonition or make it its own section "Recording tips" -->
+> - To avoid accidentally overwriting data, leave `Overwrite` set to `false`
+>   and set each writer's `Suffix` property to `FileCount` or `Timestamp`.
+>   `FileCount` appends the number of existing files with the same name (`0`,
+>   `1`, `2`, …), and `Timestamp` appends the time the file was created. Ending
+>   the file name with an underscore, such as `analog-data_.raw`, separates the
+>   suffix from the name.
+> - To split a long recording into a series of smaller files, or to start and
+>   stop recording with a button while the workflow runs, see [Segmenting
+>   Recordings](xref:segment-toggle-recordings).
 
 ## Other writers
 
