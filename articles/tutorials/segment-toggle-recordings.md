@@ -91,22 +91,27 @@ The files are named `analog-input_N.arrow` and `digital-input_N.arrow`. The wind
 stay aligned in time and don't drift apart. However, software timers are not precise, so each file
 will likely hold a different number of samples and have a different size.
 
-> [!NOTE]
-> The digital input files will probably not be numbered in step with the analog input files. `N`
-> counts the files a stream has already written, and `DataFrameWriter` does not write a file for a
-> window without data. `DigitalInput` emits only when an input changes, so a second without changes
-> produces no digital input file. For example, if the digital inputs change only during seconds 0
-> and 5:
->
-> | Second | Analog input file           | Digital input file      |
-> |--------|-----------------------------|-------------------------|
-> | 0      | `analog-input_0.arrow`      | `digital-input_0.arrow` |
-> | 1–4    | `analog-input_1.arrow`–`_4` | none                    |
-> | 5      | `analog-input_5.arrow`      | `digital-input_1.arrow` |
->
-> No timing information is lost: every sample in an Arrow file holds its `Clock` value, so the files
-> of different streams can always be matched in time. To name the files by the time they were
-> created instead, set the `Suffix` of each `DataFrameWriter` to `Timestamp`.
+<!-- HTML rather than "> [!NOTE]": DocLinkChecker rejects tables in blockquotes -->
+<div class="NOTE">
+<h5>Note</h5>
+
+The digital input files will probably not be numbered in step with the analog input files. `N`
+counts the files a stream has already written, and `DataFrameWriter` does not write a file for a
+window without data. `DigitalInput` emits only when an input changes, so a second without changes
+produces no digital input file. For example, if the digital inputs change only during seconds 0 and
+5:
+
+| Second | Analog input file                                | Digital input file      |
+|--------|--------------------------------------------------|-------------------------|
+| 0      | `analog-input_0.arrow`                           | `digital-input_0.arrow` |
+| 1–4    | `analog-input_1.arrow` to `analog-input_4.arrow` | none                    |
+| 5      | `analog-input_5.arrow`                           | `digital-input_1.arrow` |
+
+No timing information is lost: every sample in an Arrow file holds its `Clock` value, so the files
+of different streams can always be matched in time. To name the files by the time they were created
+instead, set the `Suffix` of each `DataFrameWriter` to `Timestamp`.
+
+</div>
 
 ## Starting and stopping recording with a button
 
