@@ -14,7 +14,12 @@ $externalTypes = 'Bonsai.IO.FileSink', 'Bonsai.IO.PathSuffix'
 dotnet docfx metadata
 .\include-external-api.ps1 -Types $externalTypes
 
-dotnet docfx build @args
+# Name the library version the docs are built from in the announcement banner. The
+# version suffix is set per build (dev0 locally), so only the prefix is used.
+$props = [xml](Get-Content .\src\bonsai-onix1\Directory.Build.props)
+$onix1Version = @($props.Project.PropertyGroup.VersionPrefix | Where-Object { $_ })[0]
+
+dotnet docfx build @args --metadata "_onix1Version=v$onix1Version"
 
 # External-type YAMLs exist only as data sources for the template extension;
 # their generated HTML pages should not appear on our site.
