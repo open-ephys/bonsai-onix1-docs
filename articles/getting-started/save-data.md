@@ -118,8 +118,10 @@ written. Setting `IncludeHeader` to `true` writes the member names as the first
 line.
 
 In the following workflow, a <xref:Bonsai.Reactive.Timestamp> operator connected
-to `ConfigureBreakoutBoard` saves the time the workflow started, along with the
-acquisition parameters of the <xref:OpenEphys.Onix1.ContextTask>. A second
+to `ConfigureBreakoutBoard` saves the time the workflow started. Its `Selector`
+picks the `AcquisitionClockHz`, `BlockReadSize`, and `BlockWriteSize` members of
+the <xref:OpenEphys.Onix1.ContextTask>, so only those acquisition parameters are
+written alongside the timestamp. A second
 `CsvWriter` saves the `Clock`, `BytesUsed`, and `PercentUsed` members of each
 <xref:OpenEphys.Onix1.MemoryMonitorDataFrame>.
 
@@ -134,12 +136,12 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
-      'formats': ('U40', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, usecols=(0, 2, 8, 9))
+      'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
+meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1)
 
 dt = {'names': ('clock', 'bytes', 'percent'),
       'formats': ('u8', 'u4', 'f8')}
-memory_use = np.genfromtxt("memory-use_0.csv", delimiter=',', dtype=dt, skip_header=1)
+memory_use = np.genfromtxt("memory-use_0.csv", delimiter=',', dtype=dt)
 
 plt.figure()
 plt.plot(memory_use['clock'] / meta['acq_clk_hz'], memory_use['percent'])
@@ -148,10 +150,11 @@ plt.ylabel("percentage of memory used")
 plt.show()
 ```
 
-`usecols` selects the timestamp, acquisition clock rate, and block size columns
-from `start-time_0.csv`. `skip_header=1` skips the first line of
-`memory-use_0.csv`, which holds the column names because `IncludeHeader` is set
-to `true` in the workflow.
+Each column in a CSV file corresponds to one member listed in the writer's
+`Selector`, in the same order, so the `dtype` fields line up with the selected
+members. `skip_header=1` skips the first line of `start-time_0.csv`, which holds
+the column names because `IncludeHeader` is set to `true` on that writer.
+`memory-use_0.csv` has no header line, so it is loaded without `skip_header`.
 
 Memory use should stay near zero
 during typical operation. See the [Memory Monitor](xref:breakout_memory-monitor)

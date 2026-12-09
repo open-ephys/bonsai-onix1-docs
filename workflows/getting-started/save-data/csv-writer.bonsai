@@ -93,8 +93,8 @@
         <io:Append>false</io:Append>
         <io:Overwrite>false</io:Overwrite>
         <io:Suffix>FileCount</io:Suffix>
-        <io:IncludeHeader>false</io:IncludeHeader>
-        <io:Selector>Timestamp,Value</io:Selector>
+        <io:IncludeHeader>true</io:IncludeHeader>
+        <io:Selector>Timestamp,Value.AcquisitionClockHz,Value.BlockReadSize,Value.BlockWriteSize</io:Selector>
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:MemoryMonitorData">
@@ -106,7 +106,7 @@
         <io:Append>false</io:Append>
         <io:Overwrite>false</io:Overwrite>
         <io:Suffix>FileCount</io:Suffix>
-        <io:IncludeHeader>true</io:IncludeHeader>
+        <io:IncludeHeader>false</io:IncludeHeader>
         <io:Selector>Clock,BytesUsed,PercentUsed</io:Selector>
       </Expression>
     </Nodes>
