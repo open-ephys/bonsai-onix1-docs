@@ -84,6 +84,7 @@
         <Combinator xsi:type="onix1:ConfigureHeadstageNeuropixelsV2e">
           <onix1:Name>HeadstageNeuropixelsV2e</onix1:Name>
           <onix1:NeuropixelsV2A>
+            <onix1:DeviceName>HeadstageNeuropixelsV2e/NeuropixelsV2A</onix1:DeviceName>
             <onix1:DeviceAddress>256</onix1:DeviceAddress>
             <onix1:Enable>true</onix1:Enable>
             <onix1:ProbeConfiguration>
@@ -93,6 +94,7 @@
             </onix1:ProbeConfiguration>
           </onix1:NeuropixelsV2A>
           <onix1:NeuropixelsV2B>
+            <onix1:DeviceName>HeadstageNeuropixelsV2e/NeuropixelsV2B</onix1:DeviceName>
             <onix1:DeviceAddress>257</onix1:DeviceAddress>
             <onix1:Enable>true</onix1:Enable>
             <onix1:ProbeConfiguration>

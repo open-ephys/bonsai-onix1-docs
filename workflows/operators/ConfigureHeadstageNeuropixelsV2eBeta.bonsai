@@ -16,6 +16,7 @@
         <Combinator xsi:type="onix1:ConfigureHeadstageNeuropixelsV2eBeta">
           <onix1:Name>HeadstageNeuropixelsV2eBeta</onix1:Name>
           <onix1:NeuropixelsV2A>
+            <onix1:DeviceName>HeadstageNeuropixelsV2eBeta/NeuropixelsV2A</onix1:DeviceName>
             <onix1:DeviceAddress>256</onix1:DeviceAddress>
             <onix1:Enable>true</onix1:Enable>
             <onix1:EnableLed>true</onix1:EnableLed>
@@ -26,6 +27,7 @@
             </onix1:ProbeConfiguration>
           </onix1:NeuropixelsV2A>
           <onix1:NeuropixelsV2B>
+            <onix1:DeviceName>HeadstageNeuropixelsV2eBeta/NeuropixelsV2B</onix1:DeviceName>
             <onix1:DeviceAddress>257</onix1:DeviceAddress>
             <onix1:Enable>true</onix1:Enable>
             <onix1:EnableLed>true</onix1:EnableLed>
