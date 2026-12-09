@@ -16,10 +16,26 @@ PCIe Acquisition System](https://open-ephys.org/onix/oeps-9006). It supports:
     - 2.0 quad-shank: four 10 mm shanks
     - 2.0 beta
   - [UCLA Miniscope V4](https://open-ephys.org/miniscope-v4)
-  - Tetrodes and other passive electrodes through [Intan-based
-    headstages](https://open-ephys.org/onix/oeps-7741)
-  - And more
-- Automatic hardware synchronization across all data streams.
+  - Tetrodes, silicon arrays, and EEG/ECoG arrays through the 64-channel
+    [Intan RHD2164-based headstage](https://open-ephys.org/onix/oeps-7741) or
+    the 32-channel [Intan RHS2116 headstage](https://open-ephys.org/onix/oeps-7746)
+  - EMG and breathing (thermistor), recorded alongside a Neuropixels 2.0 probe on
+    the hybrid Neuropixels 2.0/Intan RHD2000 headstage
+- Electrical stimulation:
+  - 32 bidirectional channels through the Intan RHS2116 headstage: every channel
+    records continuously and can also deliver stimuli, with ~1 ms artifact recovery
+  - Current-controlled stimulator on headstage-64
+- Optogenetic stimulation through headstage-64's dual-channel optical stimulator
+- Head tracking:
+  - 3D orientation from a BNO055 9-axis IMU (on most headstages)
+  - 3D position from TS4231 receivers with SteamVR/HTC Vive base stations
+- Lab integration through the breakout board:
+  - 12 ±10 V analog channels, each configurable as input or output, at 100 kHz
+  - 8 digital inputs and 8 digital outputs
+  - Hardware-timestamped buttons for manual event logging
+- Automatic hardware synchronization across all data streams, and with external
+  equipment through a [Harp](https://harp-tech.org/) clock synchronization input
+  and a programmable clock output.
 - Torque-free commutation of ultra-thin (down to ~0.2 mm diameter) tethers.
 - High-performance closed-loop feedback (~100 µs loop times).
 
