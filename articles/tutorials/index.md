@@ -23,4 +23,4 @@ Tutorials include:
   port voltage manually to deliver enough power to the headstages over long tethers.
 - [Restarting Recordings on Error](xref:restart-on-error): shows how to wrap an acquisition workflow
   so that it automatically closes the hardware, reopens it, and starts a new set of data files when
-  an error occurs.
+  an error occurs or when a headstage stops sending data.

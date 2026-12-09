@@ -12,7 +12,9 @@ from another package, such as the National Instruments nodes in Bonsai.DAQmx,
 might report a transient error from its hardware. This tutorial shows how to
 make an acquisition workflow, such as the examples in the
 [User Guide](xref:getting-started), restart on its own after an error and save
-to a new set of data files each time.
+to a new set of data files each time. It then shows how to also restart the
+acquisition workflow when a headstage stops sending data without reporting an
+error.
 
 Before starting this tutorial, follow these steps from the [Getting
 Started](xref:getting-started) guide:
@@ -20,6 +22,8 @@ Started](xref:getting-started) guide:
 - [Install or update the required Bonsai packages](xref:install-configure-bonsai#installing-packages).
 - Review the [data acquisition quick start guide](xref:data-acq-quick-start)
   for your hardware.
+
+## Restarting after an error
 
 Copy the following workflow into the Bonsai workflow editor by hovering over the
 workflow image and clicking on the clipboard icon that appears. Open Bonsai and
@@ -56,18 +60,6 @@ ends a run, and starts the acquisition workflow again. It contains these nodes:
 
    The same approach works with any hardware: replace the nested workflow with
    the one you want to run.
-
-   If a headstage loses power, for example because its port disconnects, it
-   might stop sending data without indicating an error. To restart the
-   `AcquisitionWorkflow` in such cases, the `TimeoutAfterFirstFrame` group node
-   has been added. It reports an error when it receives no element from its
-   input sequence for the time set by the `DueTime` property of its
-   <xref:Bonsai.Reactive.Timeout> node, one second in this example. The
-   <xref:Bonsai.Reactive.Take> and <xref:Bonsai.Reactive.Concat> nodes start the
-   timeout when the first frame arrives, so that the time taken to configure the 
-   hardware does not trigger the timeout error. In this example, each probe's data 
-   ends in a `TimeoutAfterFirstFrame`, so if either probe's data stops for one
-   second, the run ends and `Retry` starts a new one.
 2. <xref:Bonsai.Reactive.DelaySubscription> waits for the time set by its
    `DueTime` property, one second in this example, before it subscribes to the
    sequence that `AcquisitionWorkflow` outputs. Each run therefore starts one
@@ -86,8 +78,9 @@ ends a run, and starts the acquisition workflow again. It contains these nodes:
 
    With `DelaySubscription`, `Retry` only asks for a new run, which then starts
    from a timer one second later. The subscription that Bonsai made finishes,
-   so **Stop** works between runs. The pause also gives the hardware time to
-   settle before it is configured again.
+   so **Stop** works between runs. If you press **Stop** while a run is
+   starting, the workflow stops once that run has started or failed. The pause
+   also gives the hardware time to settle before it is configured again.
 3. <xref:Bonsai.Reactive.Switch> subscribes to the sequence that
    `DelaySubscription` passes on, which starts a run of the acquisition
    workflow, and passes on the data that the run produces.
@@ -114,8 +107,8 @@ ends a run, and starts the acquisition workflow again. It contains these nodes:
      reaches `Retry` as an error again.
 5. <xref:Bonsai.Reactive.Retry> passes on the data it receives unchanged. When
    it receives an error instead, it does not pass the error on. Instead, it
-   subscribes again to the node before it, starting the process of each
-   upstream node subscribing to its input node.
+   subscribes again to the node before it, which in turn subscribes again to
+   the nodes before it.
 
 Putting this together, when a node in the acquisition workflow reports an
 error, the run it belongs to ends: every node in the run stops, the connection
@@ -145,3 +138,51 @@ reopened and reconfigured, acquisition starts, and new files are opened.
 >   `False` and its `Suffix` property to `FileCount` or `Timestamp`, as in this
 >   example. Each run then saves to files with an incremented number or a
 >   timestamp in their names.
+
+## Restarting when data stops
+
+The workflow above restarts the acquisition workflow only when a node reports an
+error. There might be times when you want to restart a workflow due to other
+conditions. For example, if a headstage loses power because its tether is
+momentarily disconnected during acquisition, it might stop sending data while
+every node keeps running. The recording then continues without data from that
+headstage until someone notices. To restart the acquisition workflow in this
+case, turn a pause in the data stream into an error.
+
+Copy the following workflow into Bonsai in the same way as the previous one:
+
+::: workflow
+![SVG of workflow that restarts acquisition on error or when data stops](../../workflows/tutorials/restart-on-error/restart-on-timeout.bonsai)
+:::
+
+The top-level workflow is the same as in the previous section. Only the
+acquisition workflow inside `AcquisitionWorkflow` has changed:
+
+::: workflow
+![SVG of acquisition workflow with TimeoutAfterFirstFrame inside AcquisitionWorkflow](../../workflows/tutorials/restart-on-error/acquisition-timeout.bonsai)
+:::
+
+The data of each probe now ends in a `TimeoutAfterFirstFrame` group node. If no
+frame arrives for one second, the `Timeout` node in its nested workflow reports
+an error. The run then ends and is restarted like after any other error, and
+`LogErrors` adds a row for the timeout error to `restart-errors.csv`.
+Double-click `TimeoutAfterFirstFrame` to open its nested
+workflow:
+
+::: workflow
+![SVG of workflow inside TimeoutAfterFirstFrame](../../workflows/tutorials/restart-on-error/timeout-after-first-frame.bonsai)
+:::
+
+<xref:Bonsai.Reactive.Timeout> passes on the frames it receives and reports an
+error if no frame arrives for the time set by its `DueTime` property, one second
+in this example. <xref:Bonsai.Reactive.Take> passes on the first frame and then
+completes. <xref:Bonsai.Reactive.Concat> passes on the frames from `Take`, and
+then, once `Take` has completed, subscribes to `Timeout` and passes on its
+frames. `Timeout` therefore starts timing only after the first frame has
+arrived, so that the time taken to configure the hardware at the start of each
+run does not cause an error.
+
+To check other data in the same way, add a `TimeoutAfterFirstFrame` after any
+node that produces data at a regular rate. Set `DueTime` longer than the longest
+expected interval between frames, so that the timeout does not end runs that are
+working normally.
