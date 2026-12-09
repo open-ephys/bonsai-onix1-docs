@@ -7,16 +7,16 @@
 	.st1{display:inline;fill-rule:evenodd;clip-rule:evenodd;fill:#B5B5B6;stroke:#000000;stroke-miterlimit:10;}
 	.st2{display:inline;fill:none;stroke:#FFFFFF;stroke-miterlimit:10;}
 	.st3{display:inline;}
-	.st4{fill-rule:evenodd;clip-rule:evenodd;fill:none;stroke:#AF61B5;stroke-miterlimit:10;}
+	.st4{fill-rule:evenodd;clip-rule:evenodd;fill:none;stroke:#6B728E;stroke-miterlimit:10;}
 	
-		.st5{fill-rule:evenodd;clip-rule:evenodd;fill:#CEACCA;stroke:#000000;stroke-width:0.957;stroke-linejoin:round;stroke-miterlimit:10;}
+		.st5{fill-rule:evenodd;clip-rule:evenodd;fill:#C3C8D9;stroke:#000000;stroke-width:0.957;stroke-linejoin:round;stroke-miterlimit:10;}
 	.st6{fill-rule:evenodd;clip-rule:evenodd;fill:#FFFFFF;stroke:#000000;stroke-width:0.957;stroke-miterlimit:10;}
 	
-		.st7{fill-rule:evenodd;clip-rule:evenodd;fill:#DA714A;stroke:#000000;stroke-width:0.957;stroke-linejoin:round;stroke-miterlimit:10;}
+		.st7{fill-rule:evenodd;clip-rule:evenodd;fill:#D68A62;stroke:#000000;stroke-width:0.957;stroke-linejoin:round;stroke-miterlimit:10;}
 	
-		.st8{fill-rule:evenodd;clip-rule:evenodd;fill:#0E99C9;stroke:#000000;stroke-width:0.957;stroke-linejoin:round;stroke-miterlimit:10;}
+		.st8{fill-rule:evenodd;clip-rule:evenodd;fill:#4A6FA5;stroke:#000000;stroke-width:0.957;stroke-linejoin:round;stroke-miterlimit:10;}
 	
-		.st9{fill-rule:evenodd;clip-rule:evenodd;fill:#F4D050;stroke:#000000;stroke-width:0.957;stroke-linejoin:round;stroke-miterlimit:10;}
+		.st9{fill-rule:evenodd;clip-rule:evenodd;fill:#E8C872;stroke:#000000;stroke-width:0.957;stroke-linejoin:round;stroke-miterlimit:10;}
 </style>
 <g id="Layer_2" class="st0">
 	<polygon class="st1" points="48.2,6.8 37.3,18.2 53.9,37.3 73.8,21.2 63.9,11.9 	"/>
