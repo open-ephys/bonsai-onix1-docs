@@ -12,9 +12,7 @@ from another package, such as the National Instruments nodes in Bonsai.DAQmx,
 might report a transient error from its hardware. This tutorial shows how to
 make an acquisition workflow, such as the examples in the
 [User Guide](xref:getting-started), restart on its own after an error and save
-to a new set of data files each time. It then shows how to also restart the
-acquisition workflow when a headstage stops sending data without reporting an
-error.
+to a new set of data files each time.
 
 Before starting this tutorial, follow these steps from the [Getting
 Started](xref:getting-started) guide:
@@ -22,6 +20,18 @@ Started](xref:getting-started) guide:
 - [Install or update the required Bonsai packages](xref:install-configure-bonsai#installing-packages).
 - Review the [data acquisition quick start guide](xref:data-acq-quick-start)
   for your hardware.
+
+> [!IMPORTANT]
+> The example workflow in this tutorial contains a `PythonTransform` node,
+> which is in the `Bonsai.Scripting.IronPython` package. Bonsai cannot open the
+> workflow until this package is installed. To install it, open the package
+> manager, search for `Bonsai.Scripting.IronPython` in the `Browse` tab, and
+> click `Install`, as described in
+> [Installing Packages](xref:install-configure-bonsai#installing-packages).
+>
+> ^^^
+> ![Screenshot of the Bonsai package manager with Bonsai.Scripting.IronPython installed](../../images/tutorials/restart-on-error/package-manager_ironpython.png){width=650px}
+> ^^^ Installing `Bonsai.Scripting.IronPython` from the `Browse` tab of the package manager.
 
 ## Restarting after an error
 
@@ -48,6 +58,21 @@ ends a run, and starts the acquisition workflow again. It contains these nodes:
    ::: workflow
    ![SVG of acquisition workflow inside AcquisitionWorkflow](../../workflows/tutorials/restart-on-error/acquisition.bonsai)
    :::
+
+   The acquisition workflow also turns problems with the headstage's
+   connection into errors, so that they restart the run too. Without this
+   check, such a problem might not end the run: a headstage whose connection is
+   interrupted can stop sending data while every node keeps running.
+   <xref:OpenEphys.Onix1.PortStatus> produces a value each time the status of
+   the headstage's port changes, and the `DataFrameWriter` after it saves these
+   values. The `PythonTransform` node then runs a short Python script on each
+   value. The script reports an error if the port has lost
+   [SERDES lock](https://open-ephys.github.io/onix-docs/Hardware%20Guide/Headstages/serialization.html#serdes-lock),
+   which means that the connection to the headstage is interrupted, or if the
+   port reports a CRC error, which means that data was corrupted on its way
+   from the headstage. Otherwise, it passes the value on unchanged. To check
+   for other problems, edit the script. The conditions that it can test are
+   listed in <xref:OpenEphys.Onix1.PortStatusCode>.
 
    Most nodes output a sequence of data values. A `CreateObservable` node's
    output sequence instead contains a single value: its nested workflow, not
@@ -138,51 +163,3 @@ reopened and reconfigured, acquisition starts, and new files are opened.
 >   `False` and its `Suffix` property to `FileCount` or `Timestamp`, as in this
 >   example. Each run then saves to files with an incremented number or a
 >   timestamp in their names.
-
-## Restarting when data stops
-
-The workflow above restarts the acquisition workflow only when a node reports an
-error. There might be times when you want to restart a workflow due to other
-conditions. For example, if a headstage loses power because its tether is
-momentarily disconnected during acquisition, it might stop sending data while
-every node keeps running. The recording then continues without data from that
-headstage until someone notices. To restart the acquisition workflow in this
-case, turn a pause in the data stream into an error.
-
-Copy the following workflow into Bonsai in the same way as the previous one:
-
-::: workflow
-![SVG of workflow that restarts acquisition on error or when data stops](../../workflows/tutorials/restart-on-error/restart-on-timeout.bonsai)
-:::
-
-The top-level workflow is the same as in the previous section. Only the
-acquisition workflow inside `AcquisitionWorkflow` has changed:
-
-::: workflow
-![SVG of acquisition workflow with TimeoutAfterFirstFrame inside AcquisitionWorkflow](../../workflows/tutorials/restart-on-error/acquisition-timeout.bonsai)
-:::
-
-The data of each probe now ends in a `TimeoutAfterFirstFrame` group node. If no
-frame arrives for one second, the `Timeout` node in its nested workflow reports
-an error. The run then ends and is restarted like after any other error, and
-`LogErrors` adds a row for the timeout error to `restart-errors.csv`.
-Double-click `TimeoutAfterFirstFrame` to open its nested
-workflow:
-
-::: workflow
-![SVG of workflow inside TimeoutAfterFirstFrame](../../workflows/tutorials/restart-on-error/timeout-after-first-frame.bonsai)
-:::
-
-<xref:Bonsai.Reactive.Timeout> passes on the frames it receives and reports an
-error if no frame arrives for the time set by its `DueTime` property, one second
-in this example. <xref:Bonsai.Reactive.Take> passes on the first frame and then
-completes. <xref:Bonsai.Reactive.Concat> passes on the frames from `Take`, and
-then, once `Take` has completed, subscribes to `Timeout` and passes on its
-frames. `Timeout` therefore starts timing only after the first frame has
-arrived, so that the time taken to configure the hardware at the start of each
-run does not cause an error.
-
-To check other data in the same way, add a `TimeoutAfterFirstFrame` after any
-node that produces data at a regular rate. Set `DueTime` longer than the longest
-expected interval between frames, so that the timeout does not end runs that are
-working normally.
