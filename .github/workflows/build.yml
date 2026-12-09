@@ -24,7 +24,7 @@ jobs:
         run: .\docfx-utils.ps1 -d
 
       - name: Setup Bonsai
-        working-directory: src\bonsai-onix1\.bonsai
+        working-directory: .bonsai
         run: .\Setup.ps1
 
       - name: Build Documentation
