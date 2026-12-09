@@ -63,6 +63,13 @@ member](xref:visualize-data#select-data-members) to save and connect a
 ![MatrixWriter saving analog input data and clock values](../../workflows/getting-started/save-data/matrix-writer.bonsai)
 :::
 
+The second line of the workflow, which sends a sawtooth wave to
+<xref:OpenEphys.Onix1.AnalogOutput>, isn't needed to save data. It loops a
+sawtooth pattern from analog output 0 to analog input 0 so the resulting plot
+isn't just showing all channels floating. To plot an external signal instead,
+set `Direction0` to "Input" in the BreakoutBoard configuration node, remove the
+second branch, and connect your signal to any of the analog inputs.
+
 To load the files, you need to know each one's data type and channel count
 (both are listed on each data frame's [API page](xref:data-elements)), and how
 the [Layout](xref:Bonsai.Dsp.MatrixWriter.Layout) property was set. In the
@@ -73,9 +80,17 @@ sample by sample:
 
 ```python
 import numpy as np
+import matplotlib.pyplot as plt
 
 analog_data = np.fromfile("analog-data_0.raw", dtype=np.float32).reshape(-1, 12)
 analog_clock = np.fromfile("analog-clock_0.raw", dtype=np.uint64)
+
+plt.figure()
+plt.plot(analog_clock / 250_000_000, analog_data) # divide by acquisition clock rate (Hz)
+plt.xlabel("time (seconds)")
+plt.ylabel("volts")
+plt.legend([f"Ch. {i}" for i in range(12)])
+plt.show()
 ```
 
 Compared with `DataFrameWriter`, saving ONIX data with `MatrixWriter` has
@@ -112,10 +127,11 @@ acquisition parameters of the <xref:OpenEphys.Onix1.ContextTask>. A second
 ![CsvWriter saving acquisition metadata and memory monitor data](../../workflows/getting-started/save-data/csv-writer.bonsai)
 :::
 
-Loading in Python might look something like:
+Loading in Python and plotting memory use might look like:
 
 ```python
 import numpy as np
+import matplotlib.pyplot as plt
 
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
       'formats': ('U40', 'u4', 'u4', 'u4')}
@@ -124,12 +140,22 @@ meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, usecols=(0, 2,
 dt = {'names': ('clock', 'bytes', 'percent'),
       'formats': ('u8', 'u4', 'f8')}
 memory_use = np.genfromtxt("memory-use_0.csv", delimiter=',', dtype=dt, skip_header=1)
+
+plt.figure()
+plt.plot(memory_use['clock'] / meta['acq_clk_hz'], memory_use['percent'])
+plt.xlabel("time (seconds)")
+plt.ylabel("percentage of memory used")
+plt.show()
 ```
 
 `usecols` selects the timestamp, acquisition clock rate, and block size columns
 from `start-time_0.csv`. `skip_header=1` skips the first line of
 `memory-use_0.csv`, which holds the column names because `IncludeHeader` is set
 to `true` in the workflow.
+
+Memory use should stay near zero
+during typical operation. See the [Memory Monitor](xref:breakout_memory-monitor)
+page for what this value means.
 
 CSV files are human-readable and can be opened in a text editor or spreadsheet
 software. However, converting values to text incurs CPU overhead and produces
