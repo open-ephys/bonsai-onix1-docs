@@ -67,49 +67,38 @@ bno055_time = bno055_table['Clock'].to_numpy() / meta['acq_clk_hz']
 
 #%% Plot time series
 
-fig = plt.figure(figsize=(12, 8))
+fig, axes = plt.subplots(6, 1, sharex=True, figsize=(12, 8))
 
 # Plot scaled Neuropixels 2.0 probe A data
-plt.subplot(611)
-plt.plot(time_a, uV_a)
-plt.xlabel('Time (seconds)')
-plt.ylabel('µV')
-plt.title('Neuropixels 2.0 Probe A')
+axes[0].plot(time_a, uV_a)
+axes[0].set_ylabel('µV')
+axes[0].set_title('Neuropixels 2.0 Probe A')
 
 # Plot scaled Neuropixels 2.0 probe B data
-plt.subplot(612)
-# plt.plot(time_b, uV_b)
-plt.xlabel('Time (seconds)')
-plt.ylabel('µV')
-plt.title('Neuropixels 2.0 Probe B')
+# axes[1].plot(time_b, uV_b)
+axes[1].set_ylabel('µV')
+axes[1].set_title('Neuropixels 2.0 Probe B')
 
 # Plot BNO055 data
-plt.subplot(613)
-plt.plot(bno055_time, bno055['euler'])
-plt.xlabel('Time (seconds)')
-plt.ylabel('degrees')
-plt.title('Euler Angles')
-plt.legend(['Yaw', 'Pitch', 'Roll'])
+axes[2].plot(bno055_time, bno055['euler'])
+axes[2].set_ylabel('degrees')
+axes[2].set_title('Euler Angles')
+axes[2].legend(['Yaw', 'Pitch', 'Roll'])
 
-plt.subplot(614)
-plt.plot(bno055_time, bno055['quat'])
-plt.xlabel('Time (seconds)')
-plt.title('Quaternion')
-plt.legend(['X', 'Y', 'Z', 'W'])
+axes[3].plot(bno055_time, bno055['quat'])
+axes[3].set_title('Quaternion')
+axes[3].legend(['X', 'Y', 'Z', 'W'])
 
-plt.subplot(615)
-plt.plot(bno055_time, bno055['accel'])
-plt.xlabel('Time (seconds)')
-plt.ylabel('m/s\u00b2')
-plt.title('Linear Acceleration')
-plt.legend(['X', 'Y', 'Z'])
+axes[4].plot(bno055_time, bno055['accel'])
+axes[4].set_ylabel('m/s\u00b2')
+axes[4].set_title('Linear Acceleration')
+axes[4].legend(['X', 'Y', 'Z'])
 
-plt.subplot(616)
-plt.plot(bno055_time, bno055['grav'])
-plt.xlabel('Time (seconds)')
-plt.ylabel('m/s\u00b2')
-plt.title('Gravity Vector')
-plt.legend(['X', 'Y', 'Z'])
+axes[5].plot(bno055_time, bno055['grav'])
+axes[5].set_xlabel('Time (s)')
+axes[5].set_ylabel('m/s\u00b2')
+axes[5].set_title('Gravity Vector')
+axes[5].legend(['X', 'Y', 'Z'])
 
 fig.tight_layout()
 
@@ -118,16 +107,14 @@ fig.tight_layout()
 np2_config_a = probeinterface.io.read_probeinterface(os.path.join(data_directory, 'np2-config-a.json'))
 # np2_config_b = probeinterface.io.read_probeinterface(os.path.join(data_directory, 'np2-config-b.json'))
 
-fig = plt.figure()
+fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(6, 8))
 
-plt.subplot(121)
-ax_a = plt.gca()
 probeinterface.plotting.plot_probegroup(np2_config_a, show_channel_on_click=True, ax=ax_a)
-plt.title('Neuropixels 2.0 Probe A')
+ax_a.set_title('Neuropixels 2.0 Probe A')
 
-plt.subplot(122)
-ax_b = plt.gca()
 # probeinterface.plotting.plot_probegroup(np2_config_b, show_channel_on_click=True, ax=ax_b)
-plt.title('Neuropixels 2.0 Probe B')
+ax_b.set_title('Neuropixels 2.0 Probe B')
+
+fig.tight_layout()
 
 plt.show()

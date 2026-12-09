@@ -104,37 +104,32 @@ fig, axes = plt.subplots(6, 1, sharex=True)
 
 # Plot RHD2164 aux data
 axes[0].plot(rhd2164_time, aux_V)
-axes[0].set_xlabel('Time (seconds)')
 axes[0].set_ylabel('Voltage (V)')
 axes[0].set_title('RHD2164 Aux Data')
 
 # Plot BNO055 data
 axes[1].plot(bno055_time, bno055['euler'])
-axes[1].set_xlabel('Time (seconds)')
 axes[1].set_ylabel('degrees')
 axes[1].set_title('Euler Angles')
 axes[1].legend(['Yaw', 'Pitch', 'Roll'],loc='lower right')
 
 axes[2].plot(bno055_time, bno055['quat'])
-axes[2].set_xlabel('Time (seconds)')
 axes[2].set_title('Quaternion')
 axes[2].legend(['X', 'Y', 'Z', 'W'],loc='lower right')
 
 axes[3].plot(bno055_time, bno055['accel'])
-axes[3].set_xlabel('Time (seconds)')
 axes[3].set_ylabel('m/s²')
 axes[3].set_title('Linear Acceleration')
 axes[3].legend(['X', 'Y', 'Z'],loc='lower right')
 
 axes[4].plot(bno055_time, bno055['grav'])
-axes[4].set_xlabel('Time (seconds)')
 axes[4].set_ylabel('m/s²')
 axes[4].set_title('Gravity Vector')
 axes[4].legend(['X', 'Y', 'Z'],loc='lower right')
 
 # Plot TS4231 data
 axes[5].plot(ts4231_time, ts4231_position)
-axes[5].set_xlabel('Time (seconds)')
+axes[5].set_xlabel('Time (s)')
 axes[5].set_ylabel('Position (units)')
 axes[5].set_title('Position Data')
 axes[5].legend(['X', 'Y', 'Z'],loc='lower right')

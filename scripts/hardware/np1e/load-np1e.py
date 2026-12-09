@@ -72,55 +72,46 @@ bno055_time = bno055_table['Clock'].to_numpy() / meta['acq_clk_hz']
 
 #%% Plot time series
 
-fig = plt.figure(figsize=(12, 8))
+fig, axes = plt.subplots(6, 1, sharex=True, figsize=(12, 8))
 
 # Plot scaled Neuropixels 1.0 AP data
-plt.subplot(611)
-plt.plot(ap_time, ap_uV)
-plt.xlabel('Time (seconds)')
-plt.ylabel('µV')
-plt.title('AP Band Voltage')
+axes[0].plot(ap_time, ap_uV)
+axes[0].set_ylabel('µV')
+axes[0].set_title('AP Band Voltage')
 
 # Plot scaled Neuropixels 1.0 LFP data
-plt.subplot(612)
-plt.plot(lfp_time, lfp_uV)
-plt.xlabel('Time (seconds)')
-plt.ylabel('µV')
-plt.title('LFP Band Voltage')
+axes[1].plot(lfp_time, lfp_uV)
+axes[1].set_ylabel('µV')
+axes[1].set_title('LFP Band Voltage')
 
 # Plot BNO055 data
-plt.subplot(613)
-plt.plot(bno055_time, bno055['euler'])
-plt.xlabel('Time (seconds)')
-plt.ylabel('degrees')
-plt.title('Euler Angles')
-plt.legend(['Yaw', 'Pitch', 'Roll'])
+axes[2].plot(bno055_time, bno055['euler'])
+axes[2].set_ylabel('degrees')
+axes[2].set_title('Euler Angles')
+axes[2].legend(['Yaw', 'Pitch', 'Roll'])
 
-plt.subplot(614)
-plt.plot(bno055_time, bno055['quat'])
-plt.xlabel('Time (seconds)')
-plt.title('Quaternion')
-plt.legend(['X', 'Y', 'Z', 'W'])
+axes[3].plot(bno055_time, bno055['quat'])
+axes[3].set_title('Quaternion')
+axes[3].legend(['X', 'Y', 'Z', 'W'])
 
-plt.subplot(615)
-plt.plot(bno055_time, bno055['accel'])
-plt.xlabel('Time (seconds)')
-plt.ylabel('m/s\u00b2')
-plt.title('Linear Acceleration')
-plt.legend(['X', 'Y', 'Z'])
+axes[4].plot(bno055_time, bno055['accel'])
+axes[4].set_ylabel('m/s\u00b2')
+axes[4].set_title('Linear Acceleration')
+axes[4].legend(['X', 'Y', 'Z'])
 
-plt.subplot(616)
-plt.plot(bno055_time, bno055['grav'])
-plt.xlabel('Time (seconds)')
-plt.ylabel('m/s\u00b2')
-plt.title('Gravity Vector')
-plt.legend(['X', 'Y', 'Z'])
+axes[5].plot(bno055_time, bno055['grav'])
+axes[5].set_xlabel('Time (s)')
+axes[5].set_ylabel('m/s\u00b2')
+axes[5].set_title('Gravity Vector')
+axes[5].legend(['X', 'Y', 'Z'])
 
 fig.tight_layout()
 
 #%% Load and plot Neuropixels 1.0 probeinterface probe group
 
 np1_config = probeinterface.io.read_probeinterface(os.path.join(data_directory, f'np1-config.json'))
-probeinterface.plotting.plot_probegroup(np1_config, show_channel_on_click=True)
+fig, ax = plt.subplots(figsize=(3, 8))
+probeinterface.plotting.plot_probegroup(np1_config, show_channel_on_click=True, ax=ax)
+fig.tight_layout()
 
 plt.show()

@@ -326,6 +326,7 @@ df.plot(
   ax=axes[0],
   x="time_s",
   y="PercentUsed",
+  xlabel="",
   ylabel="FIFO used (%)",
   legend=False)
 

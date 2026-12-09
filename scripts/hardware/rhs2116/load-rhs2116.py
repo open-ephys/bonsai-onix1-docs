@@ -54,22 +54,19 @@ rhs2116['dc_mV'] = (dc.astype(np.float32) - dc_offset) * dc_mV_multiplier
 
 #%% Plot time series
 
-fig = plt.figure(figsize=(12, 6))
+fig, axes = plt.subplots(2, 1, sharex=True, figsize=(12, 6))
 
 # Plot RHS2116 AC data
-plt.subplot(211)
-plt.plot(rhs2116['time'], rhs2116['ac_uV'])
-plt.xlabel('Time (seconds)')
-plt.ylabel('Voltage (µV)')
-plt.title('RHS2116 AC Data')
+axes[0].plot(rhs2116['time'], rhs2116['ac_uV'])
+axes[0].set_ylabel('Voltage (µV)')
+axes[0].set_title('RHS2116 AC Data')
 
 # Plot RHS2116 DC data
-plt.subplot(212)
-plt.plot(rhs2116['time'], rhs2116['dc_mV'])
-plt.xlabel('Time (seconds)')
-plt.ylabel('Voltage (mV)')
-plt.title('RHS2116 DC Data')
+axes[1].plot(rhs2116['time'], rhs2116['dc_mV'])
+axes[1].set_xlabel('Time (s)')
+axes[1].set_ylabel('Voltage (mV)')
+axes[1].set_title('RHS2116 DC Data')
 
-plt.tight_layout()
+fig.tight_layout()
 
 plt.show()
