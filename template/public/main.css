@@ -45,16 +45,51 @@
   padding-left: 1rem;
 }
 
-/* Landing page image, centered above the introduction */
+/* Landing page: introduction on the left, system image on the right; stacked on narrow screens. */
 .landing {
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
   margin-bottom: 1.5rem;
 }
 
-.landing img {
+.landing-text {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.landing-text > :last-child {
+  margin-bottom: 0;
+}
+
+.landing-image {
+  flex: 0 1 460px;
+  text-align: center;
+}
+
+/* NB: Markdig wraps the image in a paragraph, whose margin would push the image off center. */
+.landing-image > p {
+  margin: 0;
+}
+
+.landing-image img {
+  display: block;
   width: 100%;
-  max-width: 660px;
+  max-width: 460px;
   height: auto;
+  margin: 0 auto;
+}
+
+@media (max-width: 991.98px) {
+  .landing {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .landing-image img {
+    max-width: 660px;
+  }
 }
 
 .quick-links > .table-responsive > table.table.table-bordered.table-condensed {

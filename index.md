@@ -3,6 +3,9 @@ uid: index
 title: OpenEphys.Onix1
 ---
 
+<div class="landing">
+<div class="landing-text">
+
 `OpenEphys.Onix1` is a [Bonsai](https://bonsai-rx.org/) library for the [ONIX
 PCIe Acquisition System](https://open-ephys.org/onix/oeps-9006). It supports:
 
@@ -39,10 +42,12 @@ PCIe Acquisition System](https://open-ephys.org/onix/oeps-9006). It supports:
 - Torque-free commutation of ultra-thin (down to ~0.2 mm diameter) tethers.
 - High-performance closed-loop feedback (~100 µs loop times).
 
-<div class="landing">
+</div>
+<div class="landing-image">
 
 ![An ONIX system running the NeuropixelsV2e example workflow in Bonsai, with a NeuropixelsV2ProbeScope showing live probe data](images/onix-np2e-bonsai.png)
 
+</div>
 </div>
 
 <br>
