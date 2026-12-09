@@ -211,9 +211,8 @@ pairs that state with the `Clock` value of the same frame, and
 >   the file name with an underscore, such as `analog-data_.raw`, separates the
 >   suffix from the name.
 > - To split a long recording into a series of smaller files, or to start and
->   stop recording with a button while the workflow runs, see [Segmenting Data
->   and Manually Starting/Stopping
->   Recording](xref:segment-toggle-recordings).
+>   stop recording with a button while the workflow runs, see [Segmenting
+>   Recordings](xref:segment-toggle-recordings).
 
 ## Other writers
 

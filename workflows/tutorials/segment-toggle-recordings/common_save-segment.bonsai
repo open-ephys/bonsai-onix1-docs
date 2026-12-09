@@ -12,7 +12,7 @@
         <Name>Source1</Name>
       </Expression>
       <Expression xsi:type="p1:DataFrameWriter">
-        <p1:FileName>np2-a_.arrow</p1:FileName>
+        <p1:FileName>analog-input_.arrow</p1:FileName>
         <p1:Suffix>FileCount</p1:Suffix>
         <p1:Buffered>true</p1:Buffered>
         <p1:Overwrite>false</p1:Overwrite>

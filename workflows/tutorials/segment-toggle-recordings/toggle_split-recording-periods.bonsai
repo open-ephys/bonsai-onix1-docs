@@ -16,7 +16,7 @@
         <Workflow>
           <Nodes>
             <Expression xsi:type="SubscribeSubject">
-              <Name>Recording</Name>
+              <Name>ToggleRecording</Name>
             </Expression>
             <Expression xsi:type="WorkflowOutput" />
           </Nodes>

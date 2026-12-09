@@ -161,9 +161,9 @@ match a column name in the file, a `KeyError` is raised.
 ### Loading multiple Arrow files
 
 A recording of a single data stream can be spread over several Arrow files, as
-shown in the [Segmenting Data and Manually Starting/Stopping
-Recording](xref:segment-toggle-recordings) tutorial. The following script loads
-every file of a stream and joins them into a single table, in order:
+shown in the [Segmenting Recordings](xref:segment-toggle-recordings) tutorial.
+The following script loads every file of a stream and joins them into a single
+table, in order:
 
 [!code-python[](../../scripts/tutorials/data-frame-writer/load-multiple-files.py)]
 

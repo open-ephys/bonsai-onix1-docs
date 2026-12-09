@@ -26,7 +26,7 @@
           <onix1:AnalogIO>
             <onix1:DeviceName>BreakoutBoard/AnalogIO</onix1:DeviceName>
             <onix1:DeviceAddress>6</onix1:DeviceAddress>
-            <onix1:Enable>false</onix1:Enable>
+            <onix1:Enable>true</onix1:Enable>
             <onix1:InputRange0>TenVolts</onix1:InputRange0>
             <onix1:InputRange1>TenVolts</onix1:InputRange1>
             <onix1:InputRange2>TenVolts</onix1:InputRange2>
@@ -82,40 +82,6 @@
         </Combinator>
       </Expression>
       <Expression xsi:type="Combinator">
-        <Combinator xsi:type="onix1:ConfigureHeadstageNeuropixelsV2e">
-          <onix1:Name>HeadstageNeuropixelsV2e</onix1:Name>
-          <onix1:NeuropixelsV2A>
-            <onix1:DeviceAddress>256</onix1:DeviceAddress>
-            <onix1:Enable>true</onix1:Enable>
-            <onix1:ProbeConfiguration>
-              <onix1:InvertPolarity>true</onix1:InvertPolarity>
-              <onix1:Reference>External</onix1:Reference>
-              <onix1:TipReferenceShanks />
-            </onix1:ProbeConfiguration>
-          </onix1:NeuropixelsV2A>
-          <onix1:NeuropixelsV2B>
-            <onix1:DeviceAddress>257</onix1:DeviceAddress>
-            <onix1:Enable>true</onix1:Enable>
-            <onix1:ProbeConfiguration>
-              <onix1:InvertPolarity>true</onix1:InvertPolarity>
-              <onix1:Reference>External</onix1:Reference>
-              <onix1:TipReferenceShanks />
-            </onix1:ProbeConfiguration>
-          </onix1:NeuropixelsV2B>
-          <onix1:Bno055>
-            <onix1:DeviceName>HeadstageNeuropixelsV2e/PolledBno055</onix1:DeviceName>
-            <onix1:DeviceAddress>258</onix1:DeviceAddress>
-            <onix1:Enable>true</onix1:Enable>
-            <onix1:AxisMap>YZX</onix1:AxisMap>
-            <onix1:AxisSign>MirrorY MirrorX</onix1:AxisSign>
-          </onix1:Bno055>
-          <onix1:Port>PortA</onix1:Port>
-          <onix1:PortVoltage>
-            <onix1:Requested xsi:nil="true" />
-          </onix1:PortVoltage>
-        </Combinator>
-      </Expression>
-      <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:StartAcquisition">
           <onix1:ReadSize>8192</onix1:ReadSize>
           <onix1:WriteSize>2048</onix1:WriteSize>
@@ -135,16 +101,17 @@
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="rx:Timer">
           <rx:DueTime>PT0S</rx:DueTime>
-          <rx:Period>PT1M</rx:Period>
+          <rx:Period>PT1S</rx:Period>
         </Combinator>
       </Expression>
       <Expression xsi:type="rx:PublishSubject">
         <Name>NewSegment</Name>
       </Expression>
       <Expression xsi:type="Combinator">
-        <Combinator xsi:type="onix1:NeuropixelsV2eData">
-          <onix1:DeviceName>HeadstageNeuropixelsV2e/NeuropixelsV2A</onix1:DeviceName>
-          <onix1:BufferSize>30</onix1:BufferSize>
+        <Combinator xsi:type="onix1:AnalogInput">
+          <onix1:DeviceName>BreakoutBoard/AnalogIO</onix1:DeviceName>
+          <onix1:BufferSize>100</onix1:BufferSize>
+          <onix1:DataType>S16</onix1:DataType>
         </Combinator>
       </Expression>
       <Expression xsi:type="rx:Window">
@@ -162,14 +129,14 @@
         </Workflow>
       </Expression>
       <Expression xsi:type="rx:SelectMany">
-        <Name>SaveNeuropixelsV2Segment</Name>
+        <Name>SaveAnalogInputSegment</Name>
         <Workflow>
           <Nodes>
             <Expression xsi:type="WorkflowInput">
               <Name>Source1</Name>
             </Expression>
             <Expression xsi:type="p1:DataFrameWriter">
-              <p1:FileName>np2-a_.arrow</p1:FileName>
+              <p1:FileName>analog-input_.arrow</p1:FileName>
               <p1:Suffix>FileCount</p1:Suffix>
               <p1:Buffered>true</p1:Buffered>
               <p1:Overwrite>false</p1:Overwrite>
@@ -184,9 +151,8 @@
         </Workflow>
       </Expression>
       <Expression xsi:type="Combinator">
-        <Combinator xsi:type="onix1:PolledBno055Data">
-          <onix1:DeviceName>HeadstageNeuropixelsV2e/PolledBno055</onix1:DeviceName>
-          <onix1:PolledRegisters>All</onix1:PolledRegisters>
+        <Combinator xsi:type="onix1:DigitalInput">
+          <onix1:DeviceName>BreakoutBoard/DigitalIO</onix1:DeviceName>
         </Combinator>
       </Expression>
       <Expression xsi:type="rx:Window">
@@ -204,14 +170,14 @@
         </Workflow>
       </Expression>
       <Expression xsi:type="rx:SelectMany">
-        <Name>SaveBno055Segment</Name>
+        <Name>SaveDigitalInputSegment</Name>
         <Workflow>
           <Nodes>
             <Expression xsi:type="WorkflowInput">
               <Name>Source1</Name>
             </Expression>
             <Expression xsi:type="p1:DataFrameWriter">
-              <p1:FileName>bno055_.arrow</p1:FileName>
+              <p1:FileName>digital-input_.arrow</p1:FileName>
               <p1:Suffix>FileCount</p1:Suffix>
               <p1:Buffered>true</p1:Buffered>
               <p1:Overwrite>false</p1:Overwrite>
@@ -229,14 +195,13 @@
     <Edges>
       <Edge From="0" To="1" Label="Source1" />
       <Edge From="1" To="2" Label="Source1" />
-      <Edge From="2" To="3" Label="Source1" />
-      <Edge From="2" To="4" Label="Source1" />
-      <Edge From="4" To="5" Label="Source1" />
-      <Edge From="6" To="7" Label="Source1" />
+      <Edge From="1" To="3" Label="Source1" />
+      <Edge From="3" To="4" Label="Source1" />
+      <Edge From="5" To="6" Label="Source1" />
+      <Edge From="7" To="8" Label="Source1" />
       <Edge From="8" To="9" Label="Source1" />
-      <Edge From="9" To="10" Label="Source1" />
+      <Edge From="10" To="11" Label="Source1" />
       <Edge From="11" To="12" Label="Source1" />
-      <Edge From="12" To="13" Label="Source1" />
     </Edges>
   </Workflow>
 </WorkflowBuilder>
