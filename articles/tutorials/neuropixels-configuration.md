@@ -146,7 +146,7 @@ removes every ruler. Rulers aren't saved.
 
 ### Where settings are saved
 
-The GUI's settings are stored in two places, which are saved at different times:
+The channel map, electrode metadata, and hardware settings are stored in two places, which are saved at different times:
 
 | Settings | Stored in | Saved when |
 | :--- | :--- | :--- |
@@ -331,6 +331,10 @@ that shares its channel. Your choice is written to the hardware each time the wo
 ^^^
 ![The probe view and tab with the most active electrodes of shank 0 enabled](../../images/tutorials/neuropixels-configuration/np2-electrodes.png)
 ^^^ The most active stretch of shank 0 selected and enabled. The number labels correspond to the steps described in the ordered list above.
+
+To check what your choice records, hold **Show Enabled Only (H)**, or hold <kbd>H</kbd>. While
+held, only the enabled electrodes keep their survey colors, and the others are drawn as if they had
+no survey result, so you can see how much of the activity your channel map records.
 
 **Contact Info**, at the bottom of the tab, describes the selected electrodes, or the one under
 the mouse cursor: their indices, channels, shanks, banks, positions, and survey measurements, as

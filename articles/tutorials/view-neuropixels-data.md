@@ -17,6 +17,12 @@ The ProbeScopes are built on the viewer of the `WaveformScope`, which shows ephy
 from any device, so the two share most of their controls. See
 [Viewing Ephys and Analog Data](xref:view-ephys-data).
 
+> [!IMPORTANT]
+> A ProbeScope shows and filters 384 channels at
+> 30 kHz. This is demanding, especially with [**CMR**](#bands-and-filters) enabled on or several ProbeScopes
+> open. If the display stutters or falls behind, turn off **CMR** or close the ProbeScope windows
+> you aren't watching.
+
 > [!TIP]
 > Each GUI element has a tooltip that describes its function, shown when you hover over it with
 > your mouse cursor.
@@ -158,9 +164,9 @@ data:
 ^^^ The ProbeScope's control panel. The number labels correspond to the list below.
 
 1. **Band**, **CMR**, and **AC** set what is drawn. See [Bands and filters](#bands-and-filters).
-   **Heatmap**, **Cursors**, **Clipping**, and **Groups** turn on [the heatmap](#the-heatmap),
-   [the cursors](#measuring-with-cursors), [clipping warnings](#clipping-warnings), and
-   [group colors](#channel-groups).
+   The **Heatmap**, **Cursors**, **Clipping**, and **Groups** checkboxes toggle
+   [the heatmap](#the-heatmap), [the cursors](#measuring-with-cursors),
+   [clipping warnings](#clipping-warnings), and [group colors](#channel-groups).
 1. **Order** and **Shanks** set the order of the rows. See [Channel order](#channel-order) and
    [Shank lanes](#shank-lanes).
 1. **Timebase (s)** sets the time the plot spans. See [The timebase](#the-timebase).
@@ -279,7 +285,7 @@ which belongs to the headstage configuration node.
 
 ## Using the ProbeScope
 
-### Navigating the plot
+### Navigating traces
 
 With 384 channels, the plot is too crowded to read all at once: each channel gets too few pixels to
 show a spike's shape, and the sweep writes over a moment before you can study it. Instead, scroll
@@ -304,16 +310,15 @@ all the way out again.
    touches fill its height. While live, a zoom box only zooms the channels, since the sweep moves
    under it. Right double-click to zoom all the way out.
 1. Press <kbd>Space</kbd> again to resume.
-1. Hide the channels you don't need, such as those on electrodes outside the brain, which only take
-   up room: <kbd>Shift</kbd>+click their labels, or <kbd>Shift</kbd>+drag along several. Click or
-   drag along the labels again to show them. Hidden channels stay hidden when you save the workflow,
-   and don't raise [clipping warnings](#clipping-warnings).
 
 ^^^
 <video controls style="width:100%">
   <source src="../../images/tutorials/view-neuropixels-data/navigate.mp4" type="video/mp4">
 </video>
-^^^ Navigating a ProbeScope's plot, in the order of the steps above, ending by hiding the top 12 channels of the first lane and showing channel 318 again.
+^^^ Navigating a ProbeScope's plot, in the order of the steps above.
+
+Some of what the video does, such as changing the timebase, is explained later in this tutorial, in
+[The timebase](#the-timebase).
 
 Each pixel column of the plot is drawn from the minimum and maximum of the samples it covers, so a
 brief spike stays visible even when the plot spans seconds. Zooming in spreads the samples over more
@@ -442,22 +447,17 @@ workflow, and they can't be changed while the display is paused.
 
 ### The heatmap
 
-A stack of traces shows each channel's waveform, but makes it hard to see patterns that span many
-channels at once. The heatmap draws each channel as a row of color instead of a trace. Values near
-zero are black. Negative values are drawn in blues and positive ones in reds, brighter the larger
-they are, until at the ends of the range they fade to light blue and light yellow, which look nearly
-white. Spikes are negative, so large spikes show as light blue to white marks. All 384 channels
-fit on screen at once, where traces would be unreadable, and with the rows ordered by depth, the
-heatmap becomes a picture of activity along the probe:
+The heatmap draws each channel as a row of color instead of a trace, black near zero and brighter
+the larger the signal. Compared to traces, the heatmap:
 
-- A spike seen on several neighboring electrodes shows as one bright mark spanning their rows, so
-  you can see how far along the probe a unit reaches.
-- Stretches of the probe with many active units show as bands of frequent marks, and quiet
-  stretches as dark ones.
-- In the `LFP` band, field potentials that travel across the probe's depth show as bands that slant
-  across the rows.
-- A channel unlike its neighbors, such as a noisy one, stands out as a row of a different texture.
-  A channel with an offset shows as a row of solid color, so leave **AC** checked.
+- Fits all 384 channels on screen at once, a row or two of pixels each, without the rows
+  overlapping.
+- Shows the size of the signal as brightness, so large activity stands out at a glance.
+- Turns activity that spans many neighboring channels into a single shape, which reads as a
+  picture of activity along the probe when the rows are ordered by depth.
+
+These can help you inspect your signal: where and when there is activity, and which channels look
+unlike the rest. Leave **AC** checked, so that channel offsets do not show as solid color.
 
 The heatmap has its own range, separate from the traces' range, because it usually reads best at a
 much smaller one. A smaller range raises the contrast, so that spikes reach the light end of the
