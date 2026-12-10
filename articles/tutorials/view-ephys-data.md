@@ -12,7 +12,8 @@ shows any stream of multichannel matrices. This tutorial uses it to look at two 
 headstage's amplifier channels and the [breakout board's analog inputs](xref:breakout_analog-io).
 
 > [!TIP]
-> Neuropixels probes have their own visualizers. See [Viewing Neuropixels Data](xref:view-neuropixels-data).
+> Neuropixels probes have their own visualizers. See
+> [Viewing Neuropixels Data](xref:view-neuropixels-data).
 
 ## Prerequisites
 
@@ -49,8 +50,8 @@ This workflow shows the amplifier data of a headstage-64's RHD2164:
 The RHD2164 samples its 64 channels at 30 kHz, the default **SampleRate**, as unsigned 16-bit
 integers. The workflow changes these properties of its WaveformScope from their defaults:
 
-1. **Scale** is 0.195 and **Offset** is 32768, which convert the RHD2164's samples to microvolts.
-1. **HistorySize** is 220 MB, which holds about 30 s of 64 channels at 30 kHz.
+- **Scale** is 0.195 and **Offset** is 32768, which convert the RHD2164's samples to microvolts.
+- **HistorySize** is 220 MB, which holds about 30 s of 64 channels at 30 kHz.
 
 **SaturationLow** and **SaturationHigh** are left empty, as the RHD2164's samples fill their
 16-bit type.
@@ -60,7 +61,7 @@ integers. The workflow changes these properties of its WaveformScope from their 
 
 ^^^
 ![The properties of a WaveformScope set up for the RHD2164](../../images/tutorials/view-ephys-data/waveform-scope-properties.png)
-^^^ The properties of the WaveformScope in the workflow above, with those changed from their defaults outlined. The number labels correspond to the list beside it.
+^^^ The properties of the WaveformScope in the workflow above, with those changed from their defaults outlined.
 
 </div>
 </div>
@@ -85,16 +86,16 @@ The breakout board samples its 12 analog channels at 100 kHz. The `AnalogInput` 
 is set to `Volts`, so it converts each sample to volts using each channel's input range. The
 workflow changes these properties of its WaveformScope from their defaults:
 
-1. **SampleRate** is 100000.
-1. **SaturationLow** and **SaturationHigh** are −9.9 and 9.9, just inside each input's ±10 V range.
-   Samples in volts are floating-point numbers, so the WaveformScope only warns of clipping at
-   limits you set. The largest positive sample falls just short of 10 V, so a limit of 10 would
-   never be reached. If you narrow an input's range to ±5 V or ±2.5 V, with **InputRange0** to
-   **InputRange11** in the `ConfigureBreakoutBoard` node's `AnalogIO` settings, set these limits
-   just inside the new range.
-1. **HistorySize** is 138 MB, which holds about 30 s of 12 channels at 100 kHz.
-1. **RangeAmplitude** is 20, so each row spans the full ±10 V input range. The default of 500 suits
-   ephys data in microvolts, but would draw signals in volts as flat lines.
+- **SampleRate** is 100000.
+- **SaturationLow** and **SaturationHigh** are −9.9 and 9.9, just inside each input's ±10 V range.
+  Samples in volts are floating-point numbers, so the WaveformScope only warns of clipping at
+  limits you set. The largest positive sample falls just short of 10 V, so a limit of 10 would
+  never be reached. If you narrow an input's range to ±5 V or ±2.5 V, with **InputRange0** to
+  **InputRange11** in the `ConfigureBreakoutBoard` node's `AnalogIO` settings, set these limits
+  just inside the new range.
+- **HistorySize** is 138 MB, which holds about 30 s of 12 channels at 100 kHz.
+- **RangeAmplitude** is 20, so each row spans the full ±10 V input range. The default of 500 suits
+  ephys data in microvolts, but would draw signals in volts as flat lines.
 
 **Scale** and **Offset** are left at 1 and 0, as the samples are already in volts.
 
@@ -103,7 +104,7 @@ workflow changes these properties of its WaveformScope from their defaults:
 
 ^^^
 ![The properties of a WaveformScope set up for the breakout board's analog inputs](../../images/tutorials/view-ephys-data/waveform-scope-analog-properties.png)
-^^^ The properties of the WaveformScope in the workflow above, with those changed from their defaults outlined. The number labels correspond to the list beside it.
+^^^ The properties of the WaveformScope in the workflow above, with those changed from their defaults outlined.
 
 </div>
 </div>
@@ -111,8 +112,8 @@ workflow changes these properties of its WaveformScope from their defaults:
 ---
 
 > [!NOTE]
-> Unlike ProbeScope, WaveformScope has no filters of its own. To view filtered data, place a filter
-> node, such as a <xref:Bonsai.Dsp.Butterworth>, before the WaveformScope.
+> Unlike the ProbeScope, the WaveformScope has no filters of its own. To view filtered data, place
+> a filter node, such as a <xref:Bonsai.Dsp.Butterworth>, before the WaveformScope.
 
 [Start the workflow](xref:workflow-editor#starting-the-workflow), then double-click the
 WaveformScope node to open its window.

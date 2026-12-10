@@ -57,29 +57,29 @@ Double-click the headstage configuration node to open its GUI. The GUI only open
 is stopped.
 
 ^^^
-![The NeuropixelsV2e configuration GUI with a channel map loaded, with its four areas outlined](../../images/tutorials/neuropixels-configuration/np2-anatomy.png)
-^^^ The NeuropixelsV2e GUI with a channel map loaded. The number labels correspond to the areas described in the list below.
+![The NeuropixelsV2e configuration GUI with a channel map loaded, with its four areas outlined and named](../../images/tutorials/neuropixels-configuration/np2-anatomy.png)
+^^^ The NeuropixelsV2e GUI with a channel map loaded.
 
 The GUI has four areas:
 
-1. The **Headstage Control** panel, on the left, holds what applies to the whole headstage: the
-   connection to the hardware, the [scan](#scanning-for-probes) for connected probes, which
-   probes are enabled, and the [electrode survey](#electrode-survey). The arrow button at its
-   top collapses it, to give the other areas more room.
-1. The **device tabs**, along the top, select which of the headstage's devices the area below
-   shows: one tab for each probe (`NeuropixelsV2A` and `NeuropixelsV2B` on a Neuropixels 2.0
-   headstage, `NeuropixelsV1` on a Neuropixels 1.0 headstage), and a tab for the headstage's BNO055
-   orientation sensor. A dot on a probe's tab marks a channel map with unsaved changes.
-1. The **device configuration area** shows the configuration options of the device whose tab is
-   selected. In the screenshot, the `NeuropixelsV2A` tab is selected, so its options are being
-   shown: its channel map in the [probe view](#the-probe-view), and beside it, the probe's
-   **Probe Settings** and the controls for editing its channel map. The probe view appears once the
-   probe has a [channel map](#probeinterface-file).
-1. The **Log**, at the bottom, lists what the GUI does, such as the part and serial numbers a scan
-   finds, and any warnings and errors, such as why a scan failed. To copy lines, click them (hold
-   <kbd>Shift</kbd> or <kbd>Ctrl</kbd> to select several), then press
-   <kbd>Ctrl</kbd>+<kbd>C</kbd>, or right-click and choose **Copy Selected**. To copy the whole log,
-   right-click any text and choose **Copy All**. The arrow button beside **Log** collapses it.
+- The **Headstage Control** panel, on the left, holds what applies to the whole headstage: the
+  connection to the hardware, the [scan](#scanning-for-probes) for connected probes, which
+  probes are enabled, and the [electrode survey](#electrode-survey). The arrow button at its
+  top collapses it, to give the other areas more room.
+- The device tabs, along the top, select which of the headstage's devices the area below
+  shows: one tab for each probe (`NeuropixelsV2A` and `NeuropixelsV2B` on a Neuropixels 2.0
+  headstage, `NeuropixelsV1` on a Neuropixels 1.0 headstage), and a tab for the headstage's BNO055
+  orientation sensor. A dot on a probe's tab marks a channel map with unsaved changes.
+- The device configuration area shows the configuration options of the device whose tab is
+  selected. In the screenshot, the `NeuropixelsV2A` tab is selected, so its options are being
+  shown: its channel map in the [probe view](#the-probe-view), and beside it, the probe's
+  **Probe Settings** and the controls for editing its channel map. The probe view appears once the
+  probe has a [channel map](#probeinterface-file).
+- The **Log**, at the bottom, lists what the GUI does, such as the part and serial numbers a scan
+  finds, and any warnings and errors, such as why a scan failed. To copy lines, click them (hold
+  <kbd>Shift</kbd> or <kbd>Ctrl</kbd> to select several), then press
+  <kbd>Ctrl</kbd>+<kbd>C</kbd>, or right-click and choose **Copy Selected**. To copy the whole log,
+  right-click any text and choose **Copy All**. The arrow button beside **Log** collapses it.
 
 > [!TIP]
 > Each GUI element has a tooltip that describes its function, shown when you hover over it with
@@ -92,21 +92,21 @@ you see the probe's electrodes, choose the ones to record from, and see the
 [electrode survey](#electrode-survey)'s results:
 
 ^^^
-![The tab of a probe once a file is loaded, with the minimap, the zoomed view, the mouse cursor's position, and the options on the right outlined](../../images/tutorials/neuropixels-configuration/np2-view.png)
-^^^ The tab of `NeuropixelsV2A` once a file is loaded. The number labels correspond to the parts listed above.
+![The tab of a probe once a file is loaded, with the minimap, the zoomed view, and the options outlined and named](../../images/tutorials/neuropixels-configuration/np2-view.png)
+^^^ The tab of `NeuropixelsV2A` once a file is loaded.
 
-1. The **minimap** shows the whole probe, with a yellow box around the part shown in the zoomed
-   view. Drag in it to move the zoomed view.
-1. The **zoomed view** is drawn to scale, in micrometers.
-1. The mouse cursor's position is shown in the zoomed view's lower right corner.
-1. On the right are the probe's options:
-   - the ProbeInterface file controls, to create, open, and save the file
-   - **Preset**, to load a ready-made channel map
-   - **Channel Mapping**, to enable and pin the selected electrodes
-   - **Probe Settings**, such as the gain calibration file and reference
-   - **Electrode Survey**, to color the probe by the survey's results
-   - **Rulers**, to measure distances across the probe
-   - **Contact Info**, the details of the selected electrodes
+- The minimap shows the whole probe, with a yellow box around the part shown in the zoomed
+  view. Drag in it to move the zoomed view.
+- The zoomed view is drawn to scale, in micrometers. The mouse cursor's position is shown in its
+  lower right corner. This is where electrodes can be selected for data acquisition.
+- The probe configuration options, on the right:
+  - the path of the ProbeInterface file, and the controls to create, open, and save it
+  - **Preset**, to load a ready-made channel map
+  - **Electrode Selection**, to enable and pin the selected electrodes
+  - **Probe Settings**, such as the gain calibration file and reference
+  - **Electrode Survey**, to color the probe by the survey's results
+  - **Contact Info**, the details of the selected electrodes
+  - **Rulers**, to measure distances across the probe
 
 ### Mouse and keyboard actions
 
@@ -174,8 +174,8 @@ warn when a software configuration doesn't match the hardware.
      calibration file for another probe. It's unchecked each time the GUI opens, and doesn't change
      the workflow's `ValidationLevel`.
 1. Click **Scan**. The GUI reads the part and serial numbers of detected probes, without configuring
-   or streaming, and lists the result for each of the headstage's probes.
-   **Cancel** stops the scan.
+   or streaming, and lists the result for each of the headstage's probes. **Cancel** stops the
+   scan.
    - A detected probe is listed in green, with its part number and serial number. If its tab
      already holds a [channel map](#probeinterface-file) for a different probe, amber text
      beside it says so, because the workflow won't run until they match.
@@ -190,7 +190,7 @@ warn when a software configuration doesn't match the hardware.
 
 ^^^
 ![The upper left of the GUI after a scan, with the Headstage Control panel and the probe tabs](../../images/tutorials/neuropixels-configuration/np2-scanned.png)
-^^^ The Headstage Control panel after a scan that found an NP2014 for `NeuropixelsV2A` and nothing for `NeuropixelsV2B`, which is then disabled. The number labels correspond to the steps described in the ordered list above.
+^^^ The Headstage Control panel after a scan that found an NP2014 for `NeuropixelsV2A` and nothing for `NeuropixelsV2B`, which is then disabled.
 
 ### Probe settings
 
@@ -212,7 +212,7 @@ corrected, referenced, and scaled.
 
 ^^^
 ![The Probe Settings of a Neuropixels 1.0 probe, on the right of its tab](../../images/tutorials/neuropixels-configuration/np1-settings.png)
-^^^ The settings of `NeuropixelsV1` are on the right of its tab. The number labels correspond to the steps described in the ordered list above.
+^^^ The settings of `NeuropixelsV1` are on the right of its tab.
 
 # [Neuropixels 2.0](#tab/np2)
 
@@ -226,7 +226,7 @@ corrected, referenced, and scaled.
 
 ^^^
 ![The Probe Settings of a Neuropixels 2.0 probe, on the right of its tab](../../images/tutorials/neuropixels-configuration/np2-settings.png)
-^^^ The settings of `NeuropixelsV2A` are on the right of its tab. The number labels correspond to the steps described in the ordered list above.
+^^^ The settings of `NeuropixelsV2A` are on the right of its tab.
 
 ---
 
@@ -295,7 +295,7 @@ electrode's SNR and rate of threshold crossings, and shows them as colors on the
 
 ^^^
 ![The survey controls in the Headstage Control panel and in the probe's tab](../../images/tutorials/neuropixels-configuration/np2-survey.png)
-^^^ The survey controls in the Headstage Control panel and in the tab of `NeuropixelsV2A`, after a survey. For clarity, the outlined areas are shown enlarged below the screenshot. The number labels correspond to the steps described in the ordered list above.
+^^^ The survey controls in the Headstage Control panel and in the tab of `NeuropixelsV2A`, after a survey. For clarity, the outlined areas are shown enlarged below the screenshot.
 
 The survey counts threshold crossings, not sorted units, so treat its numbers as a guide to where
 activity is. Its results are kept with the ProbeInterface file: when you open the file again, the
@@ -323,7 +323,7 @@ one that shares its channel. Your choice is written to the hardware each time th
 
 ^^^
 ![The probe view and tab with the most active electrodes of shank 0 enabled](../../images/tutorials/neuropixels-configuration/np2-electrodes.png)
-^^^ The most active stretch of shank 0 selected and enabled. The number labels correspond to the steps described in the ordered list above.
+^^^ The most active stretch of shank 0 selected and enabled, with the electrodes colored by SNR × Rate.
 
 To check what your choice records, hold **Show Enabled Only (H)**, or hold <kbd>H</kbd>. While
 held, only the enabled electrodes keep their survey colors, and the others are drawn as if they had
