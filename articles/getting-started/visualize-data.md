@@ -127,4 +127,3 @@ breakout board's analog inputs, see the
 [Viewing Ephys and Analog Data](xref:view-ephys-data) tutorial.
 
 Now that you can visualize data, the next step is to [save it](xref:save-data).
-

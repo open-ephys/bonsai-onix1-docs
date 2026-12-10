@@ -7,21 +7,21 @@ title: Viewing Neuropixels Data
 ![A NeuropixelsV2ProbeScope showing every channel as a heatmap, with the probe colored by spike rate](../../images/tutorials/view-neuropixels-data/hero.png)
 ^^^ A NeuropixelsV2ProbeScope showing the spike band of a recording from mouse hippocampus as a heatmap, with threshold crossings detected and each electrode on the probe colored by its channel's spike rate.
 
-This tutorial shows how to watch Neuropixels data live with the `NeuropixelsV1ProbeScope` and
-`NeuropixelsV2ProbeScope` visualizer nodes. A ProbeScope draws the probe beside its channels'
-waveforms, so you can see where on the probe each signal comes from, and adds features to find,
-filter, and group channels. The tutorial describes the ProbeScope's GUI, then explains how to use
-its features to inspect the data.
+This tutorial shows how to visualize Neuropixels data in real time with the
+`NeuropixelsV1ProbeScope` and `NeuropixelsV2ProbeScope` visualizer nodes. A ProbeScope draws the
+probe beside its channels' waveforms, so you can see where on the probe each signal comes from, and
+adds features to find, filter, and group channels. The tutorial describes the ProbeScope's GUI, then
+explains how to use its features to inspect the data.
 
 The ProbeScopes are built on the viewer of the `WaveformScope`, which shows ephys and analog data
 from any device, so the two share most of their controls. See
 [Viewing Ephys and Analog Data](xref:view-ephys-data).
 
 > [!IMPORTANT]
-> A ProbeScope shows and filters 384 channels at
-> 30 kHz. This is demanding, especially with [**CMR**](#bands-and-filters) enabled on or several ProbeScopes
-> open. If the display stutters or falls behind, turn off **CMR** or close the ProbeScope windows
-> you aren't watching.
+> A Neuropixels probe produces 384 channels at 30 kHz, and a ProbeScope filters and draws all of
+> them. This is demanding, especially with [**CMR**](#bands-and-filters) enabled or several
+> ProbeScopes open. If the display stutters or falls behind, turn off **CMR** or close the
+> ProbeScope windows you aren't watching.
 
 > [!TIP]
 > Each GUI element has a tooltip that describes its function, shown when you hover over it with
@@ -38,39 +38,30 @@ quad-shank probe, from [DANDI:001470](https://dandiarchive.org/dandiset/001470/d
 - Connect a Neuropixels headstage to a port of the ONIX breakout board, and switch the port on.
 - [Configure your probes](xref:neuropixels-configuration).
 
-## Getting started with the ProbeScope
+## Getting started
 
-A ProbeScope shows the data of the node it follows, so it goes after the
-<xref:OpenEphys.Onix1.NeuropixelsV1eData> or <xref:OpenEphys.Onix1.NeuropixelsV2eData> node. Unlike
-a WaveformScope, it takes the whole data frame, and finds the probe's sample rate, gain, and channel
-map from its headstage configuration node, so there's nothing to set up. Copy the workflow for your
-hardware into the Bonsai editor with the clipboard icon at its top right.
+The ProbeScopes are visualizers made for the <xref:OpenEphys.Onix1.NeuropixelsV1eData> and
+<xref:OpenEphys.Onix1.NeuropixelsV2eData> nodes. Copy the workflow for your hardware into the
+Bonsai editor with the clipboard icon at its top right.
 
-<div class="side-by-side">
-<div>
-
-Neuropixels 1.0:
+# [Neuropixels 1.0](#tab/np1)
 
 ::: workflow
 ![Workflow that acquires from the probe of a NeuropixelsV1e headstage and shows it in a ProbeScope](../../workflows/tutorials/view-neuropixels-data/probe-scope-np1.bonsai)
 :::
 
-</div>
-<div>
-
-Neuropixels 2.0:
+# [Neuropixels 2.0](#tab/np2)
 
 ::: workflow
 ![Workflow that acquires from the first probe of a NeuropixelsV2e headstage and shows it in a ProbeScope](../../workflows/tutorials/view-neuropixels-data/probe-scope.bonsai)
 :::
 
-</div>
-</div>
+---
 
 **DeviceName** and **HistorySeconds** can only be set in the Bonsai editor's property grid: the
 ProbeScope's window has no controls for them. **DeviceName** names the device whose data is shown;
 left empty, as in the workflows above, it's the device of the data node before the ProbeScope.
-**HistorySeconds** sets how long the [record](#the-pause-button-and-record-bar) is.
+**HistorySeconds** sets how long the [record](#the-pause-button-and-record-bar) is, up to 10 s.
 
 [Start the workflow](xref:workflow-editor#starting-the-workflow), then double-click the ProbeScope
 node to open its window. The window only opens while the workflow is running, and you can close
@@ -141,13 +132,13 @@ data:
 1. **Channel labels** run down the left of each lane. The label of the channel under the mouse
    cursor is filled in its trace color, and the label of the selected channel, which the
    [cursors](#measuring-with-cursors) measure, is boxed. Hidden channels' labels are dimmed. When
-   the rows are shorter than the labels, only every 2nd, 5th, or 10th channel is labeled.
+   the rows are shorter than the labels, only every 2nd, 5th, 10th, or further channel is labeled.
 1. **Time labels** run along the top. While live, they show the time since the start of the sweep.
    While paused, they show the time before the moment you paused.
 1. **The sweep cursor**, a yellow line in each lane, marks where new samples are being drawn or,
    while paused, where the display stopped. While paused, the plot right of it, which shows the
    previous sweep, is darkened.
-1. **Divisions**, dim grey dotted lines running down each lane, divide it into ten divisions of
+1. **Divisions**, dim gray dotted lines running down each lane, divide it into ten divisions of
    time. They're faint, so that they don't compete with the traces, and easiest to see where no
    trace is drawn, such as in the rows of hidden channels.
 1. **The time scroll bar**, below the plot, shows where the view sits in the record. While paused,
@@ -188,7 +179,7 @@ The arrow beside **Control Panel** collapses the panel. Number fields, such as *
 
 When the window opens, the waveforms start sweeping across the plot from left to right, as on an
 oscilloscope, with each sweep drawing over the last. You'll also notice the bar under **Pause**
-filling up, and **Record Length** counting the seconds beside it, out of the seconds the record can
+filling up, and **Record Length** below it counting the seconds, out of the seconds the record can
 hold.
 
 ^^^
@@ -210,7 +201,8 @@ While the display is paused, the record stops filling, so the signals you're ins
 change. When you resume, the record clears and starts filling again. Once it is full, the oldest
 samples are dropped as new ones arrive, so it always holds the most recent signals. The ProbeScope's
 **HistorySeconds** property sets how long that is: 10 s by default, which for a Neuropixels probe
-takes about 460 MB of memory.
+takes about 460 MB of memory. The record's memory is sized for the 30 kHz bands, so the `LFP` band,
+at 2.5 kHz, fills it with about 120 s.
 
 ### Keys and mouse
 
@@ -226,9 +218,11 @@ The keys and mouse follow one scheme:
 
 - <kbd>W</kbd> and <kbd>S</kbd>, and the wheel, move through the channels. <kbd>A</kbd> and
   <kbd>D</kbd>, and <kbd>Shift</kbd>+wheel, move through time while paused.
-- <kbd>Shift</kbd> makes a move larger: most of a screen.
-- <kbd>Ctrl</kbd> zooms: with <kbd>W</kbd> and <kbd>S</kbd>, or the wheel, the row height, and with
-  <kbd>A</kbd> and <kbd>D</kbd>, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+wheel, the timebase.
+- With <kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd>, and <kbd>D</kbd>, <kbd>Shift</kbd> makes a move
+  larger: most of a screen.
+- <kbd>Ctrl</kbd> zooms: <kbd>Ctrl</kbd>+<kbd>W</kbd>/<kbd>S</kbd> or <kbd>Ctrl</kbd>+wheel sets
+  the row height; <kbd>Ctrl</kbd>+<kbd>A</kbd>/<kbd>D</kbd> or
+  <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+wheel sets the timebase.
 - <kbd>Alt</kbd> sets the range, with <kbd>W</kbd> and <kbd>S</kbd>, the wheel, or a vertical drag.
 
 | Key | Action |
@@ -240,7 +234,7 @@ The keys and mouse follow one scheme:
 | <kbd>X</kbd>, <kbd>Q</kbd>, <kbd>E</kbd> | Expand or collapse the selected channel; select, or expand, the previous or next channel |
 | <kbd>C</kbd> | Show or hide the cursors |
 | <kbd>←</kbd>, <kbd>→</kbd> | Step the active cursor by a pixel column, or ten with <kbd>Shift</kbd> |
-| <kbd>+</kbd>, <kbd>−</kbd> or <kbd>Delete</kbd> | Add a cursor, or remove the active one |
+| <kbd>+</kbd>, <kbd>−</kbd> or <kbd>Delete</kbd> | Add a cursor, or remove the active one unless it's the reference |
 | <kbd>U</kbd> | Detect threshold crossings, or stop detecting them |
 | <kbd>K</kbd> | Draw each shank in a lane of its own, or every shank in one lane |
 | <kbd>L</kbd> | Widen the lane under the mouse cursor, or give the lanes equal widths |
@@ -248,7 +242,7 @@ The keys and mouse follow one scheme:
 | <kbd>1</kbd> to <kbd>9</kbd> | Select a group's electrodes; pressed twice, fit its channels to the plot |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>9</kbd>, <kbd>Shift</kbd>+<kbd>1</kbd> to <kbd>9</kbd> | Make the selected electrodes a group, or add them to it |
 | <kbd>Delete</kbd> over the probe | Take the selected electrodes out of their groups |
-| <kbd>P</kbd> | Hide or show the probe pane |
+| <kbd>P</kbd> | Hide or show the probe pane, except while the plot is maximized |
 | <kbd>M</kbd> | Give the plot the whole window, or restore the layout |
 | <kbd>Esc</kbd> | Clear the selection, or cancel a zoom box |
 
@@ -280,8 +274,8 @@ which belongs to the headstage configuration node.
 
 | What | Saved |
 | :--- | :--- |
-| The settings: the controls in the control panel, the probe pane's coloring, groups, hidden channels, and the properties in the property grid | With the workflow, as the ProbeScope node's properties, when you save the workflow in the Bonsai editor |
-| The view: whether the display is paused, where it's scrolled and zoomed to, the expanded and selected channels, the widened lane, the cursors, the collected spike waveforms, and the record | Not saved |
+| The settings: the controls in the control panel except **Cursors**, the probe pane's coloring, groups, hidden channels, whether the probe pane is shown and the plot maximized, and the properties in the property grid | With the workflow, as the ProbeScope node's properties, when you save the workflow in the Bonsai editor |
+| The view: whether the display is paused, where it's scrolled and zoomed to, the expanded and selected channels, the widened lane, the cursors and whether they're shown, the darkest rate of the **Rate** color scale, the collected spike waveforms, and the record | Not saved |
 
 ## Using the ProbeScope
 
@@ -402,17 +396,18 @@ spikes of nearby neurons, and noise, some of which every channel picks up. The b
 pick out the part you want to look at:
 
 - `Wideband` shows everything the probe records. Use it to check the overall health of the
-  recording, as large artifacts and noise show here first.
-- `Spike` is high-pass filtered from 300 Hz, which removes the field potentials, so that spikes sit
-  on a flat baseline. Use it to see spikes and to [detect them](#spikes-and-spike-rates). On a
-  Neuropixels 1.0 probe with its spike filter on, the `AP` band takes its place.
+  recording, as large artifacts and noise are most visible here.
+- `Spike` is band-pass filtered from 300 Hz to 6 kHz, which removes the field potentials, so that
+  spikes sit on a flat baseline. Use it to see spikes and to [detect them](#spikes-and-spike-rates).
+  On a Neuropixels 1.0 probe with its spike filter on, the `AP` band takes its place.
 - `LFP` is low-pass filtered to 500 Hz, for field potentials and oscillations, such as the theta
-  rhythm of the hippocampus. It's best viewed at a long [timebase](#the-timebase), and in
-  [the heatmap](#the-heatmap), which shows how it changes with depth.
-- **AC** removes each channel's offset with a 1 Hz high-pass filter. Each channel of the wideband
-  and LFP signals has an offset of its own, which pushes its trace away from the middle of its row,
-  and shows as solid color in the heatmap. The `Spike` and `AP` bands have no offsets, so **AC** is
-  disabled for them.
+  rhythm of the hippocampus. It's best viewed at a long [timebase](#the-timebase), and in [the
+  heatmap](#the-heatmap), which shows how it changes with depth.
+- **AC** removes each channel's offset with a 1 Hz high-pass filter. The probe's electronics add a
+  DC offset to every channel after its analog filters. The offsets aren't physiological, but each
+  channel's is different, which pushes its trace away from the middle of its row and shows as solid
+  color in the heatmap. The `Spike` band's band-pass filter, applied in software, already removes
+  the offsets, so **AC** is disabled for it, as it is for the `AP` band.
 - **CMR** (common median reference) removes noise that reaches many channels at once, such as
   electrical interference. It subtracts from each channel, at each sample, the median of the
   channels that share its ADC, which leaves the activity that is local to each electrode.
@@ -427,15 +422,14 @@ pick out the part you want to look at:
 </video>
 ^^^ The wideband signals with **AC** turned on, then **CMR**, then the `Spike` and `LFP` bands.
 
-The bands differ between the `NeuropixelsV1ProbeScope` and the `NeuropixelsV2ProbeScope`, as
-Neuropixels 1.0 probes record their own AP and LFP bands:
+The bands differ between the `NeuropixelsV1ProbeScope` and the `NeuropixelsV2ProbeScope`:
 
-| Band | Neuropixels 2.0 | Neuropixels 1.0 |
-| :--- | :--- | :--- |
-| `Wideband` | 0.5 Hz to 10 kHz, 30 kHz | 0.2 Hz to 10 kHz, 30 kHz, only with the probe's 300 Hz spike filter off |
-| `AP` | Not offered | 300 Hz to 10 kHz, 30 kHz, as the probe records it, only with the probe's 300 Hz spike filter on |
-| `Spike` | 300 Hz to 6 kHz, 30 kHz | 300 Hz to 6 kHz, 30 kHz, filtered from `Wideband`, only with the probe's 300 Hz spike filter off |
-| `LFP` | 0.5 Hz to 500 Hz, 2.5 kHz | 0.2 Hz to 500 Hz, 2.5 kHz |
+| Band | Sample rate | Neuropixels 2.0 | Neuropixels 1.0 |
+| :--- | :--- | :--- | :--- |
+| `Wideband` | 30 kHz | 0.5 Hz to 10 kHz | 0.3 Hz to 10 kHz, only with the probe's 300 Hz spike filter off |
+| `AP` | 30 kHz | Not offered | 300 Hz to 10 kHz, as the probe records it, only with the probe's 300 Hz spike filter on |
+| `Spike` | 30 kHz | 300 Hz to 6 kHz | 300 Hz to 6 kHz, filtered from `Wideband`, only with the probe's 300 Hz spike filter off |
+| `LFP` | 2.5 kHz | 0.5 Hz to 500 Hz | 0.5 Hz to 500 Hz |
 
 Neuropixels 2.0 probes record wideband signals, and the ProbeScope filters the other bands from
 them. Neuropixels 1.0 probes record their own AP and LFP bands. With the probe's spike filter off,
@@ -443,7 +437,8 @@ its AP band is wideband instead, and the ProbeScope filters the `Spike` band fro
 in microvolts.
 
 The band and filters only change what is drawn, not the data passed on to the rest of the
-workflow, and they can't be changed while the display is paused.
+workflow. They can't be changed while the display is paused, and neither can **Order** and
+**Shanks**.
 
 ### The heatmap
 
@@ -541,7 +536,7 @@ On one channel, the waveforms of its spikes build up on top of each other in the
 can see whether they have a consistent shape, as a unit's do, and set a threshold that catches them
 but not the noise. Across the whole probe, the probe pane can color each electrode by its channel's
 spike rate, which shows where the activity is, much as the
-[electrode survey](xref:neuropixels-configuration#surveying-the-electrodes) does, but live and for
+[electrode survey](xref:neuropixels-configuration#electrode-survey) does, but live and for
 the electrodes you're recording from. Like the survey, the ProbeScope counts threshold crossings,
 not sorted units.
 
@@ -569,12 +564,12 @@ drag the handle on the scale to set the darkest.
 ### Measuring with cursors
 
 Reading values off the plot by eye is imprecise. Cursors measure times and amplitudes on the
-selected channel exactly, for questions such as:
+selected channel, for questions such as:
 
 - How far apart are two spikes? Place a cursor on each and read **dt**.
 - What's the frequency of an oscillation? Place two cursors one cycle apart and read **1/dt**.
 - How large is a spike against the noise? Place one cursor on its trough and one on the baseline,
-  and read **dy**.
+  and read **dy min** and **dy max**.
 - Does a spike reach a neighboring channel at the same time? Expand the channel, then step through
   its neighbors with <kbd>Q</kbd> and <kbd>E</kbd>: the cursors stay at their times.
 
@@ -587,35 +582,37 @@ selected channel exactly, for questions such as:
 1. Read each cursor's time and amplitude in the table, and its distance from the reference cursor,
    **C0**:
    - **dt**, the time difference, and **1/dt**, its frequency
-   - **dy**, the amplitude difference
+   - **dy min** and **dy max**, the amplitude difference
 
 ^^^
 ![Two cursors on neighboring spikes of an expanded channel](../../images/tutorials/view-neuropixels-data/cursors.png)
 ^^^ Two cursors on the troughs of neighboring spikes, 4.77 ms apart. The number labels correspond to the steps described in the ordered list above.
 
 When the plot spans more samples than it has pixel columns, each column is drawn from several
-samples, and a cursor reads their minimum and maximum. **dy** is then given as a range, which the
-true difference lies within. To measure exactly, such as a spike's peak, zoom in until each sample
-has its own pixel column, and step the cursor onto the peak sample with <kbd>←</kbd> and
+samples, and a cursor reads their minimum and maximum. **dy min** and **dy max** then give a range,
+which the true difference lies within. To measure exactly, such as a spike's peak, zoom in until
+each sample has its own pixel column, and step the cursor onto the peak sample with <kbd>←</kbd> and
 <kbd>→</kbd>.
 
-Click a cursor's time label to make it the reference. <kbd>Delete</kbd> removes the active cursor.
-The **Home** button, beside **+ Add cursor**, brings the cursors back into view, keeping their
-spacing. While paused, a cursor's button in the table centers the view on it.
+Click a cursor's time label to make it the reference. <kbd>Delete</kbd> removes the active cursor,
+unless it's the reference. The **Home** button, beside **+ Add cursor**, brings the cursors back
+into view, keeping their spacing if they fit, or spreading them across the view if they don't. While
+paused, a cursor's button in the table centers the view on it.
 
 ### Clipping warnings
 
-When a signal is larger than the probe's input amplifier or ADC can handle, the amplifier
-saturates, and the channel clips: its waveform runs flat along the limit of the range, and the
-signal beyond it is lost for good. Spikes on a clipping channel are cut off, and among 384 channels,
-a clipping one is easy to miss. So the ProbeScope warns you, and you can fix the cause, such as a
-poor reference or, on a Neuropixels 1.0 probe, a gain that is too high, before you record.
+When a signal exceeds the range of the probe's amplifier or ADC, the channel clips: its waveform
+runs flat along the limit of the range, and the signal beyond it is lost for good. Spikes on a
+clipping channel are cut off, and among 384 channels, a clipping one is easy to miss. So the
+ProbeScope warns you, and you can fix the cause, such as a poor reference or, on a Neuropixels 1.0
+probe, a gain that is too high, before you record.
 
 1. Watch the channel labels. A label flashes red if its channel reached the limit in the last
    second.
 1. When **CLIPPING** flashes in the plot's top right corner, click it to bring the first clipping
-   channel into view, or, with a channel expanded, to expand it.
-1. To silence the warnings, uncheck **Clipping**. To silence one channel that is always clipping, hide it.
+   channel, in row order, into view, or, with a channel expanded, to expand it.
+1. To silence the warnings, uncheck **Clipping**. To silence one channel that is always clipping,
+   hide it.
 
 ^^^
 ![The clipping warning](../../images/tutorials/view-neuropixels-data/clipping.png)

@@ -31,7 +31,7 @@ Tutorials include:
   so that it automatically closes the hardware, reopens it, and starts a new set of data files when
   an error occurs or when a headstage stops sending data.
 - [Configuring Neuropixels Probes](xref:neuropixels-configuration): describes the Neuropixels
-  configuration GUI in full: giving each probe a channel configuration, choosing and pinning
+  configuration GUI in full: giving each probe a channel map, choosing and pinning
   electrodes, setting gain and reference, finding active electrodes with the electrode survey, and
   saving the configuration to the workflow and the ProbeInterface file.
 - [Viewing Ephys and Analog Data](xref:view-ephys-data): shows how to set up a WaveformScope for
