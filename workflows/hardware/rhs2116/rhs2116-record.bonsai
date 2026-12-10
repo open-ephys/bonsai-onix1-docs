@@ -24,9 +24,22 @@
         <Selector>AmplifierData</Selector>
       </Expression>
       <Expression xsi:type="ephysviz:WaveformScope">
+        <ephysviz:Timebase>0.1</ephysviz:Timebase>
         <ephysviz:SampleRate>30193</ephysviz:SampleRate>
         <ephysviz:Scale>0.195</ephysviz:Scale>
         <ephysviz:Offset>32768</ephysviz:Offset>
+        <ephysviz:SaturationLow xsi:nil="true" />
+        <ephysviz:SaturationHigh xsi:nil="true" />
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>DCData</Selector>
+      </Expression>
+      <Expression xsi:type="ephysviz:WaveformScope">
+        <ephysviz:Timebase>10</ephysviz:Timebase>
+        <ephysviz:RangeAmplitude>2500</ephysviz:RangeAmplitude>
+        <ephysviz:SampleRate>30193</ephysviz:SampleRate>
+        <ephysviz:Scale>-19.23</ephysviz:Scale>
+        <ephysviz:Offset>512</ephysviz:Offset>
         <ephysviz:SaturationLow xsi:nil="true" />
         <ephysviz:SaturationHigh xsi:nil="true" />
       </Expression>
@@ -35,6 +48,8 @@
       <Edge From="0" To="1" Label="Source1" />
       <Edge From="1" To="2" Label="Source1" />
       <Edge From="2" To="3" Label="Source1" />
+      <Edge From="1" To="4" Label="Source1" />
+      <Edge From="4" To="5" Label="Source1" />
     </Edges>
   </Workflow>
 </WorkflowBuilder>

@@ -27,13 +27,16 @@ RecoveryMask members, to a file with the following format: `rhs2116pair_<filecou
 
 [!INCLUDE [data-writing](../../../includes/data-writing.md)]
 
-The AmplifierData member is selected by a
+The AmplifierData and DCData members are each selected by a
 [MemberSelector](xref:Bonsai.Expressions.MemberSelectorBuilder) operator and passed to a
-`WaveformScope` node, which displays all 32 channels while the workflow is running. Its properties
-are set to convert the raw amplifier samples to microvolts:
-- `SampleRate` is set to 30193, the rate at which each channel is sampled.
-- `Offset` is set to 32768 and `Scale` is set to 0.195, so that each displayed value is
-  (sample - 32768) × 0.195 µV.
+`WaveformScope` node, which displays all 32 channels while the workflow is running. Both have
+`SampleRate` set to 30193, the rate at which each channel is sampled. The other properties are set
+for each signal:
+- AmplifierData: `Offset` is set to 32768 and `Scale` to 0.195, so that each displayed value is
+  (sample - 32768) × 0.195 µV. `Timebase` is set to 0.1 s.
+- DCData: `Offset` is set to 512 and `Scale` to -19.23, so that each displayed value is
+  (sample - 512) × -19.23 mV. `RangeAmplitude` is set to 2500 mV and `Timebase` to 10 s, to follow
+  the slow electrode voltages.
 
 [Data Visualization](xref:visualize-data#use-dedicated-visualizer-nodes) introduces this node, and
 [Viewing Ephys and Analog Data](xref:view-ephys-data) explains how to use it.
