@@ -262,7 +262,7 @@ import numpy as np
 
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
       'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt)
+meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1)
 acq_clk_hz = meta['acq_clk_hz']
 ```
 
@@ -283,7 +283,7 @@ from load_arrow import load_arrow_file
 
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
       'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt)
+meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1)
 acq_clk_hz = meta['acq_clk_hz']
 
 table = load_arrow_file("memory-monitor_0.arrow")
@@ -312,7 +312,7 @@ from load_arrow import load_arrow_file
 
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
       'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt)
+meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1)
 acq_clk_hz = meta['acq_clk_hz']
 
 table = load_arrow_file("memory-monitor_0.arrow")
@@ -326,6 +326,7 @@ df.plot(
   ax=axes[0],
   x="time_s",
   y="PercentUsed",
+  xlabel="",
   ylabel="FIFO used (%)",
   legend=False)
 

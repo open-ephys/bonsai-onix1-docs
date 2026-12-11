@@ -67,7 +67,7 @@ coordinates measured by the TS4231 device to the user-defined coordinate system.
     - Start the workflow.
     - Open the <xref:OpenEphys.Onix1.TS4231V1LinearTransform> Position visualizer.
     - Click TS4231V1LinearTransform node to show its properties in the properties panel.
-    - Click the <kbd>...</kbd> next to the "SpatialTransform" property.
+    - Click the <kbd>...</kbd> next to the "LinearTransform" property.
 
     ^^^
     ![Screenshot of blank TS4231V1 Calibration GUI](../../images/tutorials/calibrate-ts4231/calibration-gui.png)

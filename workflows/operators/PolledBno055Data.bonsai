@@ -7,6 +7,7 @@
     <Nodes>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:PolledBno055Data">
+          <onix1:DeviceName>HeadstageNeuropixelsV2e/PolledBno055</onix1:DeviceName>
           <onix1:PolledRegisters>All</onix1:PolledRegisters>
         </Combinator>
       </Expression>

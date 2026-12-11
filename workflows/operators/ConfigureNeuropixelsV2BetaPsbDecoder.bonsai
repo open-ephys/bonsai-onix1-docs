@@ -9,6 +9,7 @@
         <Combinator xsi:type="onix1:CreateContext">
           <onix1:Driver>riffa</onix1:Driver>
           <onix1:Index>0</onix1:Index>
+          <onix1:ValidationLevel>Normal</onix1:ValidationLevel>
         </Combinator>
       </Expression>
       <Expression xsi:type="Combinator">
@@ -19,6 +20,7 @@
           <onix1:ProbeConfiguration>
             <onix1:InvertPolarity>true</onix1:InvertPolarity>
             <onix1:Reference>External</onix1:Reference>
+            <onix1:TipReferenceShanks />
           </onix1:ProbeConfiguration>
         </Combinator>
       </Expression>

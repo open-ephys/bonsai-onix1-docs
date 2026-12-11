@@ -17,3 +17,5 @@ using the clipboard icon in the top right. This workflow:
 ::: workflow
 ![/workflows/hardware/breakout/breakout.bonsai workflow](../../../workflows/hardware/breakout/breakout.bonsai)
 :::
+
+[!INCLUDE [data-writing](../../../includes/data-writing.md)]

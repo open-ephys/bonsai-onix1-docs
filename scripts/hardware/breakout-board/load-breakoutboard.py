@@ -1,4 +1,5 @@
 import numpy as np
+import pyarrow as pa
 import matplotlib.pyplot as plt
 
 # Load data from breakout board tutorial workflow
@@ -6,16 +7,21 @@ path = '.' # Set to the directory of your data from the example workflow
 suffix = '0' # Change to match file names' suffix
 plt.close('all')
 
+def load_arrow(file_name):
+    """Memory-map an Arrow file written by DataFrameWriter and return it as a PyArrow Table."""
+    return pa.ipc.open_file(pa.memory_map(file_name, 'r')).read_all()
+
 #%% Metadata
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
       'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt(path + '/start-time_' + suffix + '.csv', delimiter=',', dtype=dt)
+meta = np.genfromtxt(path + '/start-time_' + suffix + '.csv', delimiter=',', dtype=dt, skip_header=1)
 print(f"Recording was started at {meta['time']} GMT")
 
 #%% Analog Inputs
+analog = load_arrow(path + '/analog-input_' + suffix + '.arrow')
 analog_input = {}
-analog_input['time'] = np.fromfile(path + '/analog-clock_' + suffix + '.raw', dtype=np.uint64) / meta['acq_clk_hz']
-analog_input['data'] = np.reshape(np.fromfile(path + '/analog-data_' + suffix + '.raw', dtype=np.float32), (-1, 12))
+analog_input['time'] = analog['Clock'].to_numpy() / meta['acq_clk_hz']
+analog_input['data'] = np.asarray(analog.select([f'AnalogData{i}' for i in range(12)]))
 
 plt.figure()
 plt.plot(analog_input['time'], analog_input['data'])
@@ -25,10 +31,11 @@ plt.legend(['Ch. 0', 'Ch. 1', 'Ch. 2', 'Ch. 3', 'Ch. 4', 'Ch. 5',
             'Ch. 6', 'Ch. 7', 'Ch. 8', 'Ch. 9', 'Ch. 10', 'Ch. 11'])
 
 #%% Digital Inputs
+digital = load_arrow(path + '/digital-input_' + suffix + '.arrow')
 digital_input = {}
-digital_input['time'] = np.fromfile(path + '/digital-clock_' + suffix + '.raw', dtype=np.uint64) / meta['acq_clk_hz']
-digital_input['pins'] = np.fromfile(path + '/digital-pins_' + suffix + '.raw', dtype=np.uint8)
-digital_input['buttons'] = np.fromfile(path + '/digital-buttons_' + suffix + '.raw', dtype=np.uint16)
+digital_input['time'] = digital['Clock'].to_numpy() / meta['acq_clk_hz']
+digital_input['pins'] = digital['DigitalInputs'].to_numpy().astype(np.uint8)
+digital_input['buttons'] = digital['Buttons'].to_numpy().astype(np.uint16)
 
 digital_input['pins_b'] = np.unpackbits(digital_input['pins'], bitorder='little').reshape(-1, 8).astype(bool)
 digital_input['buttons_b'] = np.unpackbits(digital_input['buttons'].astype(np.uint8), bitorder='little').reshape(-1, 8).astype(bool)
@@ -58,12 +65,10 @@ plt.title('Button Data')
 plt.tight_layout()
 
 #%% Hardware FIFO buffer use
-dt = {'names': ('clock', 'bytes', 'percent'),
-      'formats': ('u8', 'u4', 'f8')}
-memory_use = np.genfromtxt(path + '/memory-use_' + suffix + '.csv', delimiter=',', dtype=dt)
+memory_use = load_arrow(path + '/memory-monitor_' + suffix + '.arrow')
 
 plt.figure()
-plt.plot(memory_use['clock'] / meta['acq_clk_hz'], memory_use['percent'])
+plt.plot(memory_use['Clock'].to_numpy() / meta['acq_clk_hz'], memory_use['PercentUsed'].to_numpy())
 plt.xlabel("time (sec)")
 plt.ylabel("FIFO used (%)")
 plt.title("Percent Hardware Buffer Used")

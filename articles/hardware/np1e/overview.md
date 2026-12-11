@@ -24,7 +24,7 @@ These are the devices available on the NeuropixelsV1e Headstage:
 The example workflow below can be copy/pasted into the Bonsai editor using the
 clipboard icon in the top right. This workflow:
 
-- Captures electrophysiology data from the Neuropixels 1.0 probe and saves it to disk.
+- Captures electrophysiology data from the Neuropixels 1.0 probe, saves it to disk, and displays it live alongside a schematic of the probe.
 - Captures orientation data from the Bno055 IMU and saves it to disk.
 - Monitors the NeuropixelsV1e Headstage port status.
 - Automatically commutates the tether if there is a proper commutator connection.
@@ -32,6 +32,8 @@ clipboard icon in the top right. This workflow:
 ::: workflow
 ![/workflows/hardware/np1e/np1e.bonsai workflow](../../../workflows/hardware/np1e/np1e.bonsai)
 :::
+
+[!INCLUDE [data-writing](../../../includes/data-writing.md)]
 
 The following pages in the Neuropixels V1e Headstage Guide provide a breakdown
 of the above example workflow.

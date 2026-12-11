@@ -16,7 +16,7 @@ These are the devices available on the NeuropixelsV2e Headstage:
 > Visit the [NeuropixelsV2e Headstage Hardware Guide](https://open-ephys.github.io/onix-docs/Hardware%20Guide/Headstages/headstage-neuropix-2e.html) to learn more about the hardware such as weight, dimensions, and proper power voltages.
 
 The example workflow below can be copy/pasted into the Bonsai editor using the clipboard icon in the top right. This workflow:
-- Captures electrophysiology data from the Neuropixels 2.0 probe(s) and saves it to disk.
+- Captures electrophysiology data from the Neuropixels 2.0 probe(s), saves it to disk, and displays it live alongside a schematic of each probe.
 - Captures orientation data from the Bno055 IMU and saves it to disk.
 - Monitors the NeuropixelsV2e Headstage port status
 - Automatically commutates the tether if there is a proper commutator connection. 
@@ -24,6 +24,8 @@ The example workflow below can be copy/pasted into the Bonsai editor using the c
 ::: workflow
 ![/workflows/hardware/np2e/np2e.bonsai workflow](../../../workflows/hardware/np2e/np2e.bonsai)
 :::
+
+[!INCLUDE [data-writing](../../../includes/data-writing.md)]
 
 > [!TIP] 
 > It is possible to test the headstage connection without any probes connected by disabling

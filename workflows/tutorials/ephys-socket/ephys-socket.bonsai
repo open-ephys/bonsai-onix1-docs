@@ -24,6 +24,7 @@
         <Combinator xsi:type="onix1:CreateContext">
           <onix1:Driver>riffa</onix1:Driver>
           <onix1:Index>0</onix1:Index>
+          <onix1:ValidationLevel>Normal</onix1:ValidationLevel>
         </Combinator>
       </Expression>
       <Expression xsi:type="Combinator">
@@ -95,22 +96,21 @@
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:ConfigureHeadstageNeuropixelsV1e">
           <onix1:Name>HeadstageNeuropixelsV1e</onix1:Name>
-          <onix1:NeuropixelsV1e>
-            <onix1:DeviceName>HeadstageNeuropixelsV1e/NeuropixelsV1e</onix1:DeviceName>
+          <onix1:NeuropixelsV1>
+            <onix1:DeviceName>HeadstageNeuropixelsV1e/NeuropixelsV1</onix1:DeviceName>
             <onix1:DeviceAddress>256</onix1:DeviceAddress>
             <onix1:Enable>true</onix1:Enable>
-            <onix1:EnableLed>true</onix1:EnableLed>
             <onix1:ProbeConfiguration>
               <onix1:SpikeAmplifierGain>Gain1000</onix1:SpikeAmplifierGain>
               <onix1:LfpAmplifierGain>Gain50</onix1:LfpAmplifierGain>
               <onix1:Reference>External</onix1:Reference>
               <onix1:SpikeFilter>true</onix1:SpikeFilter>
-              <onix1:GainCalibrationFileName>C:\Brandon-temp\19051023592\19051023592_gainCalValues.csv</onix1:GainCalibrationFileName>
-              <onix1:AdcCalibrationFileName>C:\Brandon-temp\19051023592\19051023592_ADCCalibration.csv</onix1:AdcCalibrationFileName>
-              <onix1:ProbeInterfaceFileName>C:\Users\brandon\Desktop\cris\probeinterface-files\pi_configuration-v1e.json</onix1:ProbeInterfaceFileName>
+              <onix1:GainCalibrationFileName />
+              <onix1:AdcCalibrationFileName />
+              <onix1:ProbeInterfaceFileName />
               <onix1:InvertPolarity>false</onix1:InvertPolarity>
             </onix1:ProbeConfiguration>
-          </onix1:NeuropixelsV1e>
+          </onix1:NeuropixelsV1>
           <onix1:Bno055>
             <onix1:DeviceName>HeadstageNeuropixelsV1e/PolledBno055</onix1:DeviceName>
             <onix1:DeviceAddress>257</onix1:DeviceAddress>
@@ -122,6 +122,7 @@
           <onix1:PortVoltage>
             <onix1:Requested xsi:nil="true" />
           </onix1:PortVoltage>
+          <onix1:TrackingLed>true</onix1:TrackingLed>
         </Combinator>
       </Expression>
       <Expression xsi:type="Combinator">
@@ -132,9 +133,8 @@
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:NeuropixelsV1eData">
-          <onix1:DeviceName>HeadstageNeuropixelsV1e/NeuropixelsV1e</onix1:DeviceName>
+          <onix1:DeviceName>HeadstageNeuropixelsV1e/NeuropixelsV1</onix1:DeviceName>
           <onix1:BufferSize>36</onix1:BufferSize>
-          <onix1:OrderByDepth>false</onix1:OrderByDepth>
         </Combinator>
       </Expression>
       <Expression xsi:type="MemberSelector">
