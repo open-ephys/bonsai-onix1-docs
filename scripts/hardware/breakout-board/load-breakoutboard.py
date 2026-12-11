@@ -42,26 +42,19 @@ digital_input['buttons_b'] = np.unpackbits(digital_input['buttons'].astype(np.ui
 
 line_spacing = 1.25
 
-# Input pins
+# Digital inputs
 pins = ['Pin 0', 'Pin 1', 'Pin 2', 'Pin 3', 'Pin 4', 'Pin 5', 'Pin 6', 'Pin 7']
+buttons = ['☽', '△', 'X', '✓', 'O', '☐']
+labels = pins + buttons
 
 plt.figure()
 for i in range(len(pins)):
-    plt.step(digital_input['time'], digital_input['pins_b'][:,i] + line_spacing * i, color='k')
-plt.ylim(-0.5, len(pins) * line_spacing + 0.5)
-plt.yticks(np.arange(0.5, len(pins) * line_spacing, line_spacing), pins)
-plt.title('Digital I/O Data')
-plt.tight_layout()
-
-# User buttons
-buttons = ['☽', '△', 'X', '✓', 'O', '☐']
-
-plt.figure()
+    plt.step(digital_input['time'], digital_input['pins_b'][:,i] + line_spacing * i, color='k', where='post')
 for i in range(len(buttons)):
-    plt.step(digital_input['time'], digital_input['buttons_b'][:,i] + line_spacing * i, color="k")
-plt.ylim(-0.5, len(buttons) * line_spacing + 0.5)
-plt.yticks(np.arange(0.5, len(buttons) * line_spacing, line_spacing), buttons)
-plt.title('Button Data')
+    plt.step(digital_input['time'], digital_input['buttons_b'][:,i] + line_spacing * (i + len(pins)), color='k', where='post')
+plt.ylim(-0.5, len(labels) * line_spacing + 0.5)
+plt.yticks(np.arange(0.5, len(labels) * line_spacing, line_spacing), labels)
+plt.title('Digital Data')
 plt.tight_layout()
 
 #%% Hardware FIFO buffer use
