@@ -89,7 +89,7 @@
             <onix1:DeviceName>HeadstageRhs2116/Rhs2116Pair</onix1:DeviceName>
             <onix1:DeviceAddress>256</onix1:DeviceAddress>
             <onix1:Enable>true</onix1:Enable>
-            <onix1:DspCutoff>Off</onix1:DspCutoff>
+            <onix1:DspCutoff>Dsp146mHz</onix1:DspCutoff>
             <onix1:AnalogLowCutoff>Low100mHz</onix1:AnalogLowCutoff>
             <onix1:AnalogLowCutoffRecovery>Low250Hz</onix1:AnalogLowCutoffRecovery>
             <onix1:AnalogHighCutoff>High10000Hz</onix1:AnalogHighCutoff>

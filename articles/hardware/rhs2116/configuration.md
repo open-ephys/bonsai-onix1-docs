@@ -18,9 +18,12 @@ and to enable monitoring of the percentage of hardware memory being used. All of
 the `ConfigureBreakoutBoard` properties set to their default values except its
 Memory Monitor Enable property is set to "True".
 
-The `ConfigureHeadstageRhs2116` operator is used to configure the headstage. In
-the Headstage Rhs2116 example tutorial, it is configured to enable streaming of
-electrophysiology data from the headstage's dual Rhs2116 chips.
+The `ConfigureHeadstageRhs2116` operator is used to configure the Headstage RHS2116. In
+this example workflow, it is configured to enable streaming of
+electrophysiology data from the headstage's dual Rhs2116 chips. All of its properties are left to their default values except the `DspCutoff` property is set to `Dsp146mHz`. This enables the
+Rhs2116's digital high-pass filter at its lowest cutoff frequency, 0.146 Hz,
+which removes each channel's DC offset so that all signals are centered at
+zero.
 
 [!INCLUDE [timestamp-info](../../../includes/configuration-timestamp.md)]
 

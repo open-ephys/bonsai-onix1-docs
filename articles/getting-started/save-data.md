@@ -118,18 +118,17 @@ Loading in Python might look something like:
 import numpy as np
 
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
-      'formats': ('U40', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, usecols=(0, 2, 8, 9))
+      'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
+meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1)
 
 dt = {'names': ('clock', 'bytes', 'percent'),
       'formats': ('u8', 'u4', 'f8')}
 memory_use = np.genfromtxt("memory-use_0.csv", delimiter=',', dtype=dt, skip_header=1)
 ```
 
-`usecols` selects the timestamp, acquisition clock rate, and block size columns
-from `start-time_0.csv`. `skip_header=1` skips the first line of
-`memory-use_0.csv`, which holds the column names because `IncludeHeader` is set
-to `true` in the workflow.
+The `skip_header=1` parameter skips the first line of each csv file, which holds the column names
+because `IncludeHeader` is set to `true` on both `CsvWriter` operators in the
+workflow.
 
 CSV files are human-readable and can be opened in a text editor or spreadsheet
 software. However, converting values to text incurs CPU overhead and produces
