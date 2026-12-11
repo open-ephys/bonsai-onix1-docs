@@ -6,6 +6,7 @@
   - href: getting-started/onix-configuration.md
   - href: getting-started/onix-acquisition.md
   - href: getting-started/visualize-data.md
+  - href: getting-started/save-data.md
 
 - href: hardware/index.md
   expanded: true
@@ -33,9 +34,12 @@
     - href: hardware/breakout/load-data.md
   - href: hardware/np1e/overview.md
     items:
+    - name: Example Workflow
+      href: hardware/np1e/workflow.md
     - name: Configuration
       href: hardware/np1e/configuration.md
-    - href: hardware/np1e/gui.md
+    - name: Probe Configuration
+      href: hardware/np1e/gui.md
     - name: Port Status
       href: hardware/np1e/port-status.md
     - name: Neuropixels 1.0 Data
@@ -46,9 +50,12 @@
     - href: hardware/np1e/load-data.md
   - href: hardware/np2e/overview.md
     items:
+    - name: Example Workflow
+      href: hardware/np2e/workflow.md
     - name: Configuration
       href: hardware/np2e/configuration.md
-    - href: hardware/np2e/gui.md
+    - name: Probe Configuration
+      href: hardware/np2e/gui.md
     - name: Port Status
       href: hardware/np2e/port-status.md
     - name: Neuropixels 2.0 Data
@@ -84,6 +91,8 @@
     - href: hardware/hs64/load-data.md
   - href: hardware/rhs2116/overview.md
     items:
+    - name: Example Workflow
+      href: hardware/rhs2116/workflow.md
     - name: Configuration
       href: hardware/rhs2116/configuration.md
     - name: Rhs2116 GUI
@@ -100,6 +109,8 @@
     - href: hardware/rhs2116/load-data.md
   - href: hardware/ucla-miniscope-v4/overview.md
     items:
+    - name: Example Workflow
+      href: hardware/ucla-miniscope-v4/workflow.md
     - name: Configuration
       href: hardware/ucla-miniscope-v4/configuration.md
     - name: Port Status

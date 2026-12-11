@@ -20,7 +20,9 @@ The behavior of Bonsai operators is governed by their "Properties".
 Properties can be viewed and changed using Property Editor on the right side of
 the workflow:
 
+^^^
 ![Bonsai property editor](../images/properties-pane.webp){width=650px}
+^^^ The Property Editor on the right side of the workflow editor.
 
 Properties in this library fall into several categories which are useful for
 distinguishing when a property change will be applied to hardware and the scope

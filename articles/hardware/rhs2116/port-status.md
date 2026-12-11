@@ -5,6 +5,5 @@ hardware: Headstage Rhs2116
 portStatus: true
 configureHardwareOperator: ConfigureHeadstageRhs2116
 hardwareOperator: HeadstageRhs2116
-workflowLocation: overview
 ---
 

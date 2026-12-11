@@ -67,9 +67,11 @@ coordinates measured by the TS4231 device to the user-defined coordinate system.
     - Start the workflow.
     - Open the <xref:OpenEphys.Onix1.TS4231V1LinearTransform> Position visualizer.
     - Click TS4231V1LinearTransform node to show its properties in the properties panel.
-    - Click the <kbd>...</kbd> next to the "SpatialTransform" property.
+    - Click the <kbd>...</kbd> next to the "LinearTransform" property.
 
+    ^^^
     ![Screenshot of blank TS4231V1 Calibration GUI](../../images/tutorials/calibrate-ts4231/calibration-gui.png)
+    ^^^ The TS4231V1 Calibration GUI before any points are measured.
 
 1. Mark four points in your behavioral arena. The position coordinates of these
    four points will be measured both in the TS4231 reference frame by the
@@ -88,10 +90,9 @@ coordinates measured by the TS4231 device to the user-defined coordinate system.
     Here is a real-world example of four sets of coordinates on our workbench
     that we use to demonstrate the calibration process:
 
+    ^^^
     ![Photo of four calibration points](../../images/tutorials/calibrate-ts4231/calibration-points.webp){width=75%}
-
-    The light red space is an arbitrarily-defined working area for this demo.
-    Units are in cm.
+    ^^^ The four calibration points on a workbench, in cm. The light red space is an arbitrarily-defined working area for this demo.
 
 1. For each of the four points defined in the previous step:
 
@@ -122,7 +123,9 @@ coordinates measured by the TS4231 device to the user-defined coordinate system.
     status strip and the spatial transform matrix text box such as in the
     following screenshot:
 
+    ^^^
     ![Screenshot of TS4231V1 Calibration GUI with calculated matrix](../../images/tutorials/calibrate-ts4231/calibration-gui_matrix-calculated.png)
+    ^^^ The Calibration GUI with all four points entered and the spatial transform matrix calculated.
 
 1. After the spatial transform is calculated, click OK to proceed. This updates
    the spatial transform matrix used by the TS4231V1LinearTransform operator.
@@ -133,7 +136,9 @@ coordinates measured by the TS4231 device to the user-defined coordinate system.
    Calibration GUI main form to fix the entries that were indicated invalid in
    the confirmation dialog.
 
+   ^^^
    ![Screenshot of TS4231V1 Calibration GUI confirmation dialog](../../images/tutorials/calibrate-ts4231/calibration-gui_confirmation-dialog.png)
+   ^^^ The confirmation dialog that lists invalid entries.
 
 > [!IMPORTANT]
 > After calibrating the TS4231V1 spatial transform matrix, it is important to
@@ -153,6 +158,8 @@ their calibrated coordinates are what you expect.
 Below is an animation of the 3D trajectory reconstructed in Python synced with video data for
 demonstration purposes.
 
+^^^
 <video controls style="width:100%">
   <source src="../../images/tutorials/calibrate-ts4231/ts4231-calibration-demo.mp4" type="video/mp4">
 </video>
+^^^ The 3D trajectory of a calibrated TS4231 device, reconstructed in Python and synced with video of the device.

@@ -9,7 +9,7 @@ detection as well as how to listen to ephys data using ONIX hardware and the Ope
 package.
 
 > [!NOTE]
-> This tutorial serves primarily as an introduction to basic operations for processing electrophysiology data in Bonsai. These operations can also be performed in the Open Ephys GUI which provides advanced visualizations and built-in processing modules.
+> This tutorial serves primarily as an introduction to basic operations for processing electrophysiology data in Bonsai. The Open Ephys GUI also provides these operations as built-in processing modules.
 
 <!--To learn how to pipe data to the Open Ephys GUI from Bonsai to leverage
 > these features of the Open Ephys GUI, refer to the [Open Ephys Socket

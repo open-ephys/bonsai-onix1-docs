@@ -1,6 +1,6 @@
 <p>
   The following excerpt from the {{{hardware}}} <a class="xref"
-  href="~/articles/hardware/{{{oe.hardwareDirectory}}}/{{{workflowLocation}}}.html">example
+  href="{{{oe.workflowHref}}}">example
   workflow</a> visualizes Bno055 data, saves Bno055 data, and commutates the {{{hardware}}} if there
   is a proper commutator connection.
 </p> 
@@ -18,14 +18,16 @@
 </p>
 
 <p>
-  The <a class="xref" href="https://bonsai-rx.org/docs/api/Bonsai.IO.CsvWriter.html">CsvWriter</a>
+  The <a class="xref" href="~/api/OpenEphys.Onix1.DataFrameWriter.DataFrameWriter.html">DataFrameWriter</a>
   operator writes the entire <code>Bno055DataFrame</code> to a file with the following format:
-  <code>bno055_&lt;filecount&gt;.csv</code>. Because <code>CsvWriter</code> is a <em>sink</em>
-  operator, its output sequence is equivalent to its input sequence. This means that the Quaternion
-  member from <code>Bno055DataFrame</code> can be selected downstream of <code>CsvWriter</code>.
-  This is most easily performed by right-clicking the operator, hovering over "Output", and clicking
-  the corresponding member. 
+  <code>bno055_&lt;filecount&gt;.arrow</code>. Because <code>DataFrameWriter</code> is a
+  <em>sink</em> operator, its output sequence is equivalent to its input sequence. This means that
+  the Quaternion member from <code>Bno055DataFrame</code> can be selected downstream of
+  <code>DataFrameWriter</code>. This is most easily performed by right-clicking the operator,
+  hovering over "Output", and clicking the corresponding member.
 </p>
+
+{{>partials/hardware/dataWriting}}
 
 <p>
   Quaternion values are passed to <code>AutoCommutator</code> which automatically commutates the

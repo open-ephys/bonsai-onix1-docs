@@ -3,7 +3,7 @@ uid: hs64
 title: Headstage 64
 ---
 
-These are the devices available on the Headstage 64:
+These are the devices available on Headstage 64:
 
 - [Rhd2164](xref:hs64_rhd2164):
     - 64 electrophysiology channels for recording from passive probes (e.g. tetrode, silicon probe, etc.) sampled at 30
@@ -22,10 +22,14 @@ These are the devices available on the Headstage 64:
 - [Gpo Trigger](xref:hs64_gpo-trigger): Trigger an optical or an electrical
   stimulus based on which devices are enabled.
 
-> [!TIP]
-> Visit the 
-> [Headstage 64 Hardware Guide](https://open-ephys.github.io/onix-docs/Hardware%20Guide/Headstages/headstage-64/index.html) 
-> to learn more about the hardware such as weight, dimensions, and proper power voltages.
+^^^
+![Image of the top and bottom of Headstage 64 with call outs naming its components](../../../images/hardware/hs64/headstage-64.webp){.center width=700px}
+^^^ Headstage 64. Ephys, 3D position and orientation tracking, and electrical and optical stimulation on one board, connected to the host over a single coaxial cable.
 
-The following pages in the Headstage 64 Guide provide an example workflow and a
-breakdown of its components.
+The following pages in the Headstage 64 Guide provide an example workflow, a
+breakdown of its components, and a Python script for loading data.
+
+> [!TIP]
+> Visit the
+> [Headstage 64 Hardware Guide](https://open-ephys.github.io/onix-docs/Hardware%20Guide/Headstages/headstage-64/index.html)
+> to learn more about the hardware such as weight, dimensions, and proper power voltages.

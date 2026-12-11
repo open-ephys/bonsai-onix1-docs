@@ -3,7 +3,8 @@
     {
       "src": [
         {
-          "files": ["src/**.csproj"]
+          "files": ["src/**.csproj"],
+          "exclude": ["src/**/*.Tests.csproj"]
         }
       ],
       "dest": "api",
@@ -57,7 +58,7 @@
         ]
       }
     ],
-    "template": ["default", "modern", "template", "docfx-tools/template"],
+    "template": ["default", "modern", "docfx-tools/template", "template"],
     "globalMetadata": {
       "_enableNewTab": true,
       "_enableSearch": true,

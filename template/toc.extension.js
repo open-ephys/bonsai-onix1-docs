@@ -4,11 +4,17 @@
 /**
  * This method will be called at the start of exports.transform in toc.html.js and toc.json.js
  */
+// Only these namespaces appear in the API TOC
+const tocNamespaces = [
+  'OpenEphys.Onix1',
+  'OpenEphys.Onix1.DataFrameWriter'
+];
+
 exports.preTransform = function (model) {
+  if (!model.items) return model;
+  model.items = model.items.filter(item => !item.name.startsWith('OpenEphys.Onix1') || tocNamespaces.includes(item.name));
   for (const namespace of model.items) {
-    if (!namespace.name.startsWith('OpenEphys.Onix1')) continue;
-    if (namespace.name.includes('Design')) continue;
-    if (!namespace.items) continue;
+    if (!tocNamespaces.includes(namespace.name) || !namespace.items) continue;
     const suffix = namespace.name === 'OpenEphys.Onix1' ? '' : '-' + namespace.name.split('.').pop().toLowerCase();
     let items = {
       core: {
@@ -70,7 +76,7 @@ exports.preTransform = function (model) {
     for (const child of namespace.items)
     {
       if (child.name.endsWith('Attribute')) continue;
-      globalYml = '~/api/' + child.topicUid + '.yml';
+      globalYml = '~/api/' + child.topicUid.replaceAll('`', '-') + '.yml';
       globalModel = model.__global._shared[globalYml];
       if (globalModel?.type === 'class' || globalModel?.type === 'struct')
       {
@@ -78,11 +84,11 @@ exports.preTransform = function (model) {
         {
           items.core.items.push(child);
         }
-        else if (globalModel?.inheritance.some(inherited => inherited.uid === 'OpenEphys.Onix1.MultiDeviceFactory'))
+        else if (globalModel?.inheritance.some(inherited => inherited.uid.startsWith('OpenEphys.Onix1.MultiDeviceFactory')))
         {
           items.configure.items.push(child);
         }
-        else if (globalModel?.inheritance.some(inherited => inherited.uid === 'OpenEphys.Onix1.SingleDeviceFactory'))
+        else if (globalModel?.inheritance.some(inherited => inherited.uid.startsWith('OpenEphys.Onix1.SingleDeviceFactory')))
         {
           items.other.items.deviceConfigure.items.push(child);
         }

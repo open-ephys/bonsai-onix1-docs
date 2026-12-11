@@ -4,7 +4,8 @@
                  xmlns:onix1="clr-namespace:OpenEphys.Onix1;assembly=OpenEphys.Onix1"
                  xmlns:rx="clr-namespace:Bonsai.Reactive;assembly=Bonsai.Core"
                  xmlns:io="clr-namespace:Bonsai.IO;assembly=Bonsai.System"
-                 xmlns:dsp="clr-namespace:Bonsai.Dsp;assembly=Bonsai.Dsp"
+                 xmlns:p1="clr-namespace:OpenEphys.Onix1.DataFrameWriter;assembly=OpenEphys.Onix1"
+                 xmlns:ephysviz="clr-namespace:OpenEphys.EphysVisualization.Design;assembly=OpenEphys.EphysVisualization.Design"
                  xmlns="https://bonsai-rx.org/2018/workflow">
   <Workflow>
     <Nodes>
@@ -12,6 +13,7 @@
         <Combinator xsi:type="onix1:CreateContext">
           <onix1:Driver>riffa</onix1:Driver>
           <onix1:Index>0</onix1:Index>
+          <onix1:ValidationLevel>Normal</onix1:ValidationLevel>
         </Combinator>
       </Expression>
       <Expression xsi:type="Combinator">
@@ -476,7 +478,7 @@
         <io:Append>false</io:Append>
         <io:Overwrite>false</io:Overwrite>
         <io:Suffix>FileCount</io:Suffix>
-        <io:IncludeHeader>false</io:IncludeHeader>
+        <io:IncludeHeader>true</io:IncludeHeader>
         <io:Selector>Timestamp,Value.AcquisitionClockHz,Value.BlockReadSize,Value.BlockWriteSize</io:Selector>
       </Expression>
       <Expression xsi:type="Combinator">
@@ -484,16 +486,12 @@
           <onix1:DeviceName>HeadstageRhs2116/LinkController</onix1:DeviceName>
         </Combinator>
       </Expression>
-      <Expression xsi:type="Combinator">
-        <Combinator xsi:type="rx:Timestamp" />
-      </Expression>
-      <Expression xsi:type="io:CsvWriter">
-        <io:FileName>port-status_.csv</io:FileName>
-        <io:Append>false</io:Append>
-        <io:Overwrite>false</io:Overwrite>
-        <io:Suffix>FileCount</io:Suffix>
-        <io:IncludeHeader>false</io:IncludeHeader>
-        <io:Selector>Timestamp,Value.Clock,Value.StatusCode</io:Selector>
+      <Expression xsi:type="p1:DataFrameWriter">
+        <p1:FileName>port-status_.arrow</p1:FileName>
+        <p1:Suffix>FileCount</p1:Suffix>
+        <p1:Buffered>true</p1:Buffered>
+        <p1:Overwrite>false</p1:Overwrite>
+        <p1:EnableCompression>false</p1:EnableCompression>
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:DigitalInput">
@@ -542,66 +540,60 @@
           <onix1:BufferSize>30</onix1:BufferSize>
         </Combinator>
       </Expression>
-      <Expression xsi:type="MemberSelector">
-        <Selector>Clock</Selector>
-      </Expression>
-      <Expression xsi:type="Combinator">
-        <Combinator xsi:type="dsp:MatrixWriter">
-          <dsp:Path>rhs2116pair-clock_.raw</dsp:Path>
-          <dsp:Suffix>FileCount</dsp:Suffix>
-          <dsp:Overwrite>false</dsp:Overwrite>
-          <dsp:Layout>ColumnMajor</dsp:Layout>
-        </Combinator>
-      </Expression>
-      <Expression xsi:type="MemberSelector">
-        <Selector>DCData</Selector>
-      </Expression>
-      <Expression xsi:type="Combinator">
-        <Combinator xsi:type="dsp:MatrixWriter">
-          <dsp:Path>rhs2116pair-dc_.raw</dsp:Path>
-          <dsp:Suffix>FileCount</dsp:Suffix>
-          <dsp:Overwrite>false</dsp:Overwrite>
-          <dsp:Layout>ColumnMajor</dsp:Layout>
-        </Combinator>
+      <Expression xsi:type="p1:DataFrameWriter">
+        <p1:FileName>rhs2116pair_.arrow</p1:FileName>
+        <p1:Suffix>FileCount</p1:Suffix>
+        <p1:Buffered>true</p1:Buffered>
+        <p1:Overwrite>false</p1:Overwrite>
+        <p1:EnableCompression>false</p1:EnableCompression>
       </Expression>
       <Expression xsi:type="MemberSelector">
         <Selector>AmplifierData</Selector>
       </Expression>
-      <Expression xsi:type="Combinator">
-        <Combinator xsi:type="dsp:MatrixWriter">
-          <dsp:Path>rhs2116pair-ac_.raw</dsp:Path>
-          <dsp:Suffix>FileCount</dsp:Suffix>
-          <dsp:Overwrite>false</dsp:Overwrite>
-          <dsp:Layout>ColumnMajor</dsp:Layout>
-        </Combinator>
+      <Expression xsi:type="ephysviz:WaveformScope">
+        <ephysviz:Timebase>0.1</ephysviz:Timebase>
+        <ephysviz:SampleRate>30193</ephysviz:SampleRate>
+        <ephysviz:Scale>0.195</ephysviz:Scale>
+        <ephysviz:Offset>32768</ephysviz:Offset>
+        <ephysviz:SaturationLow xsi:nil="true" />
+        <ephysviz:SaturationHigh xsi:nil="true" />
       </Expression>
       <Expression xsi:type="MemberSelector">
-        <Selector>RecoveryMask</Selector>
+        <Selector>DCData</Selector>
       </Expression>
-      <Expression xsi:type="Combinator">
-        <Combinator xsi:type="dsp:MatrixWriter">
-          <dsp:Path>rhs2116pair-recovery_.raw</dsp:Path>
-          <dsp:Suffix>FileCount</dsp:Suffix>
-          <dsp:Overwrite>false</dsp:Overwrite>
-          <dsp:Layout>ColumnMajor</dsp:Layout>
-        </Combinator>
+      <Expression xsi:type="ephysviz:WaveformScope">
+        <ephysviz:Timebase>10</ephysviz:Timebase>
+        <ephysviz:RangeAmplitude>2500</ephysviz:RangeAmplitude>
+        <ephysviz:SampleRate>30193</ephysviz:SampleRate>
+        <ephysviz:Scale>-19.23</ephysviz:Scale>
+        <ephysviz:Offset>512</ephysviz:Offset>
+        <ephysviz:SaturationLow xsi:nil="true" />
+        <ephysviz:SaturationHigh xsi:nil="true" />
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:Rhs2116TriggerData">
           <onix1:DeviceName>HeadstageRhs2116/StimulusTrigger</onix1:DeviceName>
         </Combinator>
       </Expression>
-      <Expression xsi:type="io:CsvWriter">
-        <io:FileName>rhs2116trigger_.csv</io:FileName>
-        <io:Append>false</io:Append>
-        <io:Overwrite>false</io:Overwrite>
-        <io:Suffix>FileCount</io:Suffix>
-        <io:IncludeHeader>false</io:IncludeHeader>
-        <io:Selector>Clock,Delay,Status,Origin</io:Selector>
+      <Expression xsi:type="p1:DataFrameWriter">
+        <p1:FileName>rhs2116trigger_.arrow</p1:FileName>
+        <p1:Suffix>FileCount</p1:Suffix>
+        <p1:Buffered>true</p1:Buffered>
+        <p1:Overwrite>false</p1:Overwrite>
+        <p1:EnableCompression>false</p1:EnableCompression>
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:MemoryMonitorData">
           <onix1:DeviceName>BreakoutBoard/MemoryMonitor</onix1:DeviceName>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:DataFrameWriter">
+          <p1:FileName>memory-monitor_.arrow</p1:FileName>
+          <p1:Suffix>FileCount</p1:Suffix>
+          <p1:Buffered>true</p1:Buffered>
+          <p1:Overwrite>false</p1:Overwrite>
+          <p1:EnableCompression>false</p1:EnableCompression>
         </Combinator>
       </Expression>
       <Expression xsi:type="MemberSelector">
@@ -615,21 +607,18 @@
       <Edge From="2" To="4" Label="Source1" />
       <Edge From="4" To="5" Label="Source1" />
       <Edge From="6" To="7" Label="Source1" />
-      <Edge From="7" To="8" Label="Source1" />
+      <Edge From="8" To="9" Label="Source1" />
       <Edge From="9" To="10" Label="Source1" />
       <Edge From="10" To="11" Label="Source1" />
       <Edge From="11" To="12" Label="Source1" />
-      <Edge From="12" To="13" Label="Source1" />
+      <Edge From="13" To="14" Label="Source1" />
       <Edge From="14" To="15" Label="Source1" />
       <Edge From="14" To="17" Label="Source1" />
-      <Edge From="14" To="19" Label="Source1" />
-      <Edge From="14" To="21" Label="Source1" />
       <Edge From="15" To="16" Label="Source1" />
       <Edge From="17" To="18" Label="Source1" />
       <Edge From="19" To="20" Label="Source1" />
       <Edge From="21" To="22" Label="Source1" />
-      <Edge From="23" To="24" Label="Source1" />
-      <Edge From="25" To="26" Label="Source1" />
+      <Edge From="22" To="23" Label="Source1" />
     </Edges>
   </Workflow>
 </WorkflowBuilder>

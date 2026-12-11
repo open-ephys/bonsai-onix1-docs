@@ -7,7 +7,6 @@ operator: ConfigureHeadstageNeuropixelsV2e
 dataRate: 18.1
 timeUntilFullBuffer: 440 μs
 blockReadSize: 8192
-workflowLocation: overview
 ---
 
 > [!NOTE] 
@@ -26,13 +25,8 @@ Default values for the headstage are:
 - Setting `Invert Polarity` to `True`
 
 > [!IMPORTANT] 
-> The workflow will not run unless gain correction and ProbeInterface files are provided for active
-> probes. Click the `HeadstageNeuropixelsV2e` operator, expand
-> `NeuropixelsV2e.ProbeConfiguration[A|B]` in the property pane, then choose the appropriate files
-> by selecting each property and clicking the <kbd>...</kbd> button.
-
-> [!TIP] 
-> For additional details on how to manually configure the headstage, such as enabling
-> specific electrodes for recording, check out the <xref:np2e_gui> page.
+> The workflow will not run unless gain calibration and ProbeInterface files are provided for
+> enabled probes. Choose them, and the electrodes to record from, in the headstage's configuration
+> GUI. See <xref:np2e_gui>.
 
 [!INCLUDE [timestamp-info](../../../includes/configuration-timestamp.md)]

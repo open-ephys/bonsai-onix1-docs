@@ -1,19 +1,23 @@
 ---
 uid: ephys-socket
-title: Visualizing Data in the Open Ephys GUI
+title: Sending Data to the Open Ephys GUI
 ---
 
-This tutorial shows how to stream ephys data from Bonsai the Open Ephys
-GUI through an intermediary TCP connection. This approach lets users take
-advantage of both the extensibility of Bonsai and specialized visualizers
-available in the Open Ephys GUI such as the Probe Viewer which is specifically
-designed for very dense arrays like Neuropixels probes. By the end of this
-tutorial, you will have a workflow that transmits two data streams from a
+The `WaveformScope` and `ProbeScope` visualizers display ephys data directly in
+Bonsai, as described in [Viewing Ephys and Analog Data](xref:view-ephys-data)
+and [Viewing Neuropixels Data](xref:view-neuropixels-data). This tutorial shows
+another option: streaming ephys data from Bonsai to the Open Ephys GUI over a
+TCP connection. The Open Ephys GUI is a standard tool in many labs, and this
+option is for those who find it more intuitive or already use it in their
+lab's workflow. By the end of
+this tutorial, you will have a workflow that transmits two data streams from a
 NeuropixelsV1e headstage (384 channels of LFP band and AP band data) and an Open
 Ephys GUI signal chain that receives and visualizes the two data streams in the
 Open Ephys GUI:
 
+^^^
 ![screenshot of final result from following tutorial](../../images/ephys-socket-tut/sockets-end-result.webp)
+^^^ The Open Ephys GUI visualizing AP and LFP band data from a NeuropixelsV1e headstage streamed from Bonsai, the result of this tutorial.
 
 > [!NOTE]
 > - This tutorial uses NeuropixelsV1e Headstage as an example, but the process is
@@ -30,7 +34,9 @@ Follow the [Getting Started](xref:getting-started) guide to set up and
 familiarize yourself with Bonsai. In particular, [download the necessary Bonsai
 packages](xref:install-configure-bonsai#package-management) or [check for
 updates](xref:install-configure-bonsai#updating-packages) if they're already
-installed. Once you've done that, copy/paste the following workflow into your
+installed. **This tutorial also needs the `OpenEphys.Sockets.Bonsai` package,
+which is not installed with `OpenEphys.Onix1`: install it from the Bonsai
+package manager.** Once you've done that, copy/paste the following workflow into your
 Bonsai editor. The following sections explain how to create this workflow and
 configure its elements.
 
@@ -43,7 +49,9 @@ configure its elements.
 Place one ``TcpServer`` node per datastream at the top of the workflow and
 set their properties:
 
+^^^
 ![Screenshot of TCPServer configuration in Bonsai](../../images/ephys-socket-tut/tcp-server-config.png)
+^^^ The properties of a `TcpServer` node.
 
 - **Address**: Use "localhost" if you are running Bonsai and the Open Ephys GUI
   on the same machine. Use the IP address of the machine running the GUI if not.
@@ -112,7 +120,7 @@ data.
 ### Transmit Data to Socket
 
 Connect a `SendMatOverSocket` operator to each of the electrophysiology data
-streams. This operator comes from the OpenEphys.Sockets Bonsai package.
+streams. This operator comes from the `OpenEphys.Sockets.Bonsai` package.
 
 ::: workflow
 ![SVG of workflow that creates TCP sockets, configures hardware, & streams data over sockets](../../workflows/tutorials/ephys-socket/ephys-socket.bonsai)
@@ -151,7 +159,9 @@ Once you've done that, <a href="../../workflows/tutorials/ephys-socket/sockets-s
 the following signal chain and load it into the GUI. The following sections explain how to
 create this signal chain and configure its elements.
 
+^^^
 ![cropped screenshot of sockets signal chains A & B](../../images/ephys-socket-tut/sockets-signal-chain.webp)
+^^^ The Open Ephys GUI signal chain, with one branch for spike data and one for LFP data.
 
 ### Configure processors to visualize spike data
 
@@ -181,7 +191,9 @@ In this tutorial we used the following values:
 After configuring `Ephys Socket` processor, press the "Connect" button to
 establish a connection with the `SpikeServer` running in Bonsai.
 
+^^^
 ![cropped screenshot of port 9001 signal chain](../../images/ephys-socket-tut/port-9001-signal-chain.webp)
+^^^ The spike data branch of the signal chain, with an `Ephys Socket` connected to the `SpikeServer` on port 9001 followed by a `Probe Viewer`.
 
 Open the visualizer by clicking the “tab” button in the upper right of the `Probe Viewer`. Click the
 play button in the Control Panel at the top of the GUI to begin data acquisition.
@@ -206,7 +218,9 @@ these parameters:
 After configuring `Ephys Socket` processor, press the "Connect" button to
 establish a connection with the `LfpServer` running in Bonsai.
 
+^^^
 ![cropped screenshot of port 9002 signal chain](../../images/ephys-socket-tut/port-9002-signal-chain.webp)
+^^^ The LFP data branch of the signal chain, with an `Ephys Socket` connected to the `LfpServer` on port 9002 followed by an `LFP Viewer`.
 
 Open the visualizer by clicking the “tab” button in the upper right of the `LFP
 Viewer`. Click the play button in the Control Panel at the top of the GUI to
@@ -225,6 +239,8 @@ visualizer](../../images/ephys-socket-tut/ephys_socket_lfp_viewer_gui_window.png
 
 Below is video summary of this tutorial showing how this works:
 
+^^^
 <video controls style="width:100%">
   <source src="../../images/ephys-socket-tut/ephys_socket.mp4" type="video/mp4">
 </video>
+^^^ A summary of this tutorial, streaming data from Bonsai over TCP sockets and visualizing it in the Open Ephys GUI.

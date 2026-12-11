@@ -43,7 +43,7 @@ Download and install [git](https://git-scm.com/downloads) if it is not installed
     even after installing .NET as described previously in the readme, refer to [this comment](https://github.com/dotnet/core/issues/6095#issuecomment-809006602) for a potential fix. If you follow the instructions described in the comment, make sure you proceed in a terminal or command prompt opened after changing the environment variables.
 1. Set up a local Bonsai environment for automatically exporting SVGs, run Setup.ps1 in PowerShell (or, if not using PowerShell, run Setup.Cmd):
     ``` console
-    cd .\src\bonsai-onix1\.bonsai\
+    cd .\.bonsai\
     ./Setup.ps1
     ```
     If the above command yields the following error:
@@ -59,7 +59,9 @@ Download and install [git](https://git-scm.com/downloads) if it is not installed
 
 ## Build Documentation Locally
 
-To build the docs and serve locally, run in PowerShell:
+As of [e17bbd3](https://github.com/bonsai-rx/docfx-tools/commit/e17bbd36822b670bbf8888fd949a9a4780d4ca53), the workflow SVG export script in the docfx-tools submodule requires [PowerShell 7.4+](https://learn.microsoft.com/powershell/scripting/install/install-powershell).
+Run `build.ps1` with `pwsh` (not `powershell` which launches the older Windows
+PowerShell 5.1).
 
 ``` console
 ./build.ps1 --serve

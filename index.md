@@ -3,22 +3,59 @@ uid: index
 title: OpenEphys.Onix1
 ---
 
+<div class="landing">
+<div class="landing-text">
+
 `OpenEphys.Onix1` is a [Bonsai](https://bonsai-rx.org/) library for the [ONIX
 PCIe Acquisition System](https://open-ephys.org/onix/oeps-9006). It supports:
 
-- [Neuropixels (all variants)](https://www.neuropixels.org/),
-  [Miniscopes](https://open-ephys.org/miniscope-v4/miniscope-v4), [Intan-based
-  headstages](https://open-ephys.org/onix/oeps-7741), and more.
-- Automatic hardware synchronization across all data streams.
+- Recording from:
+  - [Neuropixels](https://www.neuropixels.org/) probes:
+    - 1.0 standard: 10 mm shank
+    - 1.0 NHP: 10, 25, or 45 mm shank for non-human primates (staggered and linear)
+    - 1.0 UHD fixed: dense 384-electrode block (all layouts)
+    - 1.0 UHD switchable: dense 6144-electrodes block
+    - 2.0 single-shank: single 10 mm shank
+    - 2.0 quad-shank: four 10 mm shanks
+    - 2.0 beta
+  - [UCLA Miniscope V4](https://open-ephys.org/miniscope-v4)
+  - Tetrodes, silicon arrays, and EEG/ECoG arrays through the 64-channel
+    [Intan RHD2164-based headstage](https://open-ephys.org/onix/oeps-7741) or
+    the 32-channel [Intan RHS2116 headstage](https://open-ephys.org/onix/oeps-7746)
+  - EMG and breathing (thermistor), recorded alongside a Neuropixels 2.0 probe on
+    the hybrid Neuropixels 2.0/Intan RHD2000 headstage
+- Electrical stimulation:
+  - 32 bidirectional channels through the Intan RHS2116 headstage: every channel
+    records continuously and can also deliver stimuli, with ~1 ms artifact recovery
+  - Current-controlled stimulator on headstage-64
+- Optogenetic stimulation through headstage-64's dual-channel optical stimulator
+- Head tracking:
+  - 3D orientation from a BNO055 9-axis IMU (on most headstages)
+  - 3D position from TS4231 receivers with SteamVR/HTC Vive base stations
+- Lab integration through the breakout board:
+  - 12 ±10 V analog channels, each configurable as input or output, at 100 kHz
+  - 8 digital inputs and 8 digital outputs
+  - Hardware-timestamped buttons for manual event logging
+- Automatic hardware synchronization across all data streams, and with external
+  equipment through a [Harp](https://harp-tech.org/) clock synchronization input
+  and a programmable clock output.
 - Torque-free commutation of ultra-thin (down to ~0.2 mm diameter) tethers.
 - High-performance closed-loop feedback (~100 µs loop times).
+
+</div>
+<div class="landing-image">
+
+![An ONIX system running the NeuropixelsV2e example workflow in Bonsai, with a NeuropixelsV2ProbeScope showing live probe data](images/onix-np2e-bonsai.png)
+
+</div>
+</div>
 
 <br>
 <div class="quick-links">
 
 | [User Guide](xref:getting-started) | [Operator Reference](xref:OpenEphys.Onix1) | <xref:tutorials> | [Hardware Guide](https://open-ephys.github.io/onix-docs/) |
 |:----:|:----:|:----:|:----:|
-| [![User Guide](images/running.svg){width=150}](xref:getting-started) | [![Operator Reference](images/books.svg){width=150}](xref:OpenEphys.Onix1) | [![Tutorials](images/flask.svg){width=150}](xref:tutorials) |[![Tutorials](images/screwdriver.svg){width=150}](https://open-ephys.github.io/onix-docs/)|
+| [![User Guide](images/running.svg){width=150}](xref:getting-started) | [![Operator Reference](images/books.svg){width=150}](xref:OpenEphys.Onix1) | [![Tutorials](images/flask.svg){width=150}](xref:tutorials) |[![Hardware Guide](images/screwdriver.svg){width=150}](https://open-ephys.github.io/onix-docs/)|
 | Start here for usage instructions. | Detailed information on library components. | How to make the most of ONIX in Bonsai. | Go to the hardware documentation site. |
 
 </div>

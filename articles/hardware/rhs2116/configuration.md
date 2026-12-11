@@ -7,7 +7,6 @@ operator: ConfigureHeadstageRhs2116
 dataRate: 2.1
 timeUntilFullBuffer: 1 ms
 blockReadSize: 4096
-workflowLocation: overview
 ---
 
 ## Configuring the Breakout Board and Headstage Rhs2116

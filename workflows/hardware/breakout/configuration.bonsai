@@ -11,6 +11,7 @@
         <Combinator xsi:type="onix1:CreateContext">
           <onix1:Driver>riffa</onix1:Driver>
           <onix1:Index>0</onix1:Index>
+          <onix1:ValidationLevel>Normal</onix1:ValidationLevel>
         </Combinator>
       </Expression>
       <Expression xsi:type="Combinator">
@@ -93,8 +94,8 @@
         <io:Append>false</io:Append>
         <io:Overwrite>false</io:Overwrite>
         <io:Suffix>FileCount</io:Suffix>
-        <io:IncludeHeader>false</io:IncludeHeader>
-        <io:Selector>Timestamp,Value</io:Selector>
+        <io:IncludeHeader>true</io:IncludeHeader>
+        <io:Selector>Timestamp,Value.AcquisitionClockHz,Value.BlockReadSize,Value.BlockWriteSize</io:Selector>
       </Expression>
     </Nodes>
     <Edges>

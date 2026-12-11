@@ -7,7 +7,6 @@ operator: ConfigureUclaMiniscopeV4
 dataRate: 11.1
 timeUntilFullBuffer: 740 μs
 blockReadSize: 8192
-workflowLocation: overview
 ---
 
 ## Configuring the UCLA Miniscope v4

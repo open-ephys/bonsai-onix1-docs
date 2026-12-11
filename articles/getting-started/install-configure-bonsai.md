@@ -27,7 +27,10 @@ workflows. For example, the `OpenEphys.Onix1` package is required to interface
 with Onix hardware through Bonsai. The Bonsai package manager can be accessed
 from Bonsai's landing window or its workflow editor:
 
-![Package manager from splash page](../../images/bonsai-splash-page-package-manager-highlight.png){width=350px} or ![Package manager from editor](../../images/bonsai-editor-package-manager-highlight.png){width=425px}
+^^^
+![Package manager from splash page](../../images/bonsai-splash-page-package-manager-highlight.png){width=350px}
+![Package manager from editor](../../images/bonsai-editor-package-manager-highlight.png){width=425px}
+^^^ The package manager button on Bonsai's landing window (left) and in the workflow editor's toolbar (right).
 
 ### Installing Packages
 
@@ -39,8 +42,6 @@ The following packages are required to run the workflows in this documentation:
 - `Bonsai.StarterPack`: the "standard library" for Bonsai that contains tools
   that are used in almost every workflow.
 - `OpenEphys.Commutator`: for controlling Open Ephys commutators.
-- `OpenEphys.Sockets.Bonsai`: for establishing TCP Sockets (to stream data to
-  the Open Ephys GUI, for example).
 
 > [!TIP]
 > Additional packages will allow you to extend the functionality of ONIX hardware beyond the scope
@@ -57,7 +58,9 @@ To install packages, open the package manager and:
 1. Click `Install`.
 1. If a license agreement window appears, click `I Accept`.
 
+^^^
 ![Bonsai OpenEphys.Onix1.Design Install Screenshot](../../images/bonsai-install-OpenEphys.Onix1.Design.webp){width=650px}
+^^^ Installing `OpenEphys.Onix1.Design` from the `Browse` tab of the package manager.
 
 ### Updating Packages
 
@@ -73,7 +76,9 @@ It is good practice to periodically check for package updates. To do this, open 
   in the package browser. Alternatively, click on a package and click `Update`
   if you want to perform a subset of the available updates.
 
+^^^
 ![Bonsai Update All or Just One Screenshot](../../images/bonsai-update.webp){width=650px}
+^^^ The `Update` tab of the package manager, where `Update All` updates every listed package and `Update` updates only the selected one.
 
 ### Uninstalling Packages
 
@@ -86,7 +91,9 @@ Sometimes it is helpful to uninstall packages. Open the package manager and:
    that package's name in the search bar.
 1. Click a package and click `Uninstall`.
 
+^^^
 ![Bonsai Uninstall Screenshot](../../images/bonsai-uninstall-Bonsai.OpenEphys.webp){width=650px}
+^^^ Uninstalling a package from the `Installed` tab of the package manager.
 
 Now that Bonsai and pertinent packages are installed, the next step is to learn
 how to use the workflow editor to place operators from these newly acquired

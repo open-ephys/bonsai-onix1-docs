@@ -12,11 +12,15 @@ start Bonsai and click the **New File** button. Alternatively, you can select a
 file from the list of recently opened files on the right side of the start
 up menu.
 
+^^^
 ![Open a new file in Bonsai](../../images/bonsai-splash-page-new-file.png){width=650px}
+^^^ The **New File** button on Bonsai's start up menu, beside the list of recently opened files which is empty the first time you open it.
 
 This is how the workflow editor looks. There are currently no operators in the workflow.
 
+^^^
 ![Blank workflow](../../images/workflow-editor.png)
+^^^ The workflow editor with an empty workflow.
 
 ## Placing Operators into the Workflow
 
@@ -32,14 +36,18 @@ options to place a `CreateContext` operator in the workflow:
    line. The operator can then be added by either double-clicking it, or dragging and dropping the
    operator into the workflow.
 
+    ^^^
     ![Search for CreateContext operator manually](../../images/bonsai-editor-place-create-context-manually.png){width=700px}
+    ^^^ Finding `CreateContext` under **Source** › **OpenEphys.Onix1** in the toolbox.
 
 2. Click on the textbox at the top of the toolbox on the left, or from Ctrl + E to focus on the
    textbox, and type `CreateContext` to search for the operator. Same as (1), the operator can be
    placed by double-clicking or dragging and dropping; additionally, if the `CreateContext` string
    is highlighted Enter can be pressed to place the operator immediately.
 
+    ^^^
     ![Search for CreateContext operator from textbox](../../images/bonsai-editor-place-create-context-search.png){width=700px}
+    ^^^ Finding `CreateContext` by typing its name in the toolbox's search box.
 
 3. Hover over the image of the [CreateContext workflow](xref:OpenEphys.Onix1.CreateContext), and
    click on the clipboard icon in the top-right corner of the workflow image to copy the workflow to
@@ -76,7 +84,9 @@ is on the right side, or on the top, these actions will not work.
 Each operator can be modified by editing its properties. Properties are edited by
 clicking a node in the workflow and changing values in the Properties panel. 
 
+^^^
 ![properties panel screenshot](../../images/properties-panel.webp)
+^^^ The Properties panel, showing the properties of the selected operator, in this case `ConfigureBreakoutBoard`.
 
 For example, the DigitalIO device will be enabled and the HarpInput device will 
 be disabled when the above workflow starts. We'll take a closer look at what this 
@@ -137,7 +147,9 @@ Running a workflow can be done in one of two ways:
 - Press the **Start** button at the top of the Bonsai editor
 - Press <kbd>F5</kbd> on your keyboard.
 
+^^^
 ![Start button in Bonsai editor screenshot](../../images/bonsai-editor-start-button.webp)
+^^^ The **Start** button at the top of the Bonsai editor.
 
 Now that you know the basics of how to make a workflow and navigating the
 workflow editor, the next step is to construct and run workflow for ONIX

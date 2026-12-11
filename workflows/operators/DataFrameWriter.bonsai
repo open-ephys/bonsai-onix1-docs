@@ -7,13 +7,17 @@
   <Workflow>
     <Nodes>
       <Expression xsi:type="Combinator">
-        <Combinator xsi:type="onix1:DigitalInput" />
+        <Combinator xsi:type="onix1:DigitalInput">
+          <onix1:DeviceName>BreakoutBoard/DigitalIO</onix1:DeviceName>
+        </Combinator>
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="p1:DataFrameWriter">
-          <p1:Suffix>None</p1:Suffix>
+          <p1:FileName>digital-input_.arrow</p1:FileName>
+          <p1:Suffix>FileCount</p1:Suffix>
           <p1:Buffered>true</p1:Buffered>
           <p1:Overwrite>false</p1:Overwrite>
+          <p1:EnableCompression>false</p1:EnableCompression>
         </Combinator>
       </Expression>
     </Nodes>

@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WorkflowBuilder Version="2.9.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:onix1="clr-namespace:OpenEphys.Onix1;assembly=OpenEphys.Onix1" xmlns:p1="clr-namespace:OpenEphys.Onix1.Design;assembly=OpenEphys.Onix1.Design" xmlns="https://bonsai-rx.org/2018/workflow">
+  <Workflow>
+    <Nodes>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="onix1:CreateContext">
+          <onix1:Driver>riffa</onix1:Driver>
+          <onix1:Index>0</onix1:Index>
+          <onix1:ValidationLevel>Normal</onix1:ValidationLevel>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="onix1:ConfigureHeadstageNeuropixelsV1e">
+          <onix1:Name>HeadstageNeuropixelsV1e</onix1:Name>
+          <onix1:NeuropixelsV1>
+            <onix1:DeviceName>HeadstageNeuropixelsV1e/NeuropixelsV1</onix1:DeviceName>
+            <onix1:DeviceAddress>256</onix1:DeviceAddress>
+            <onix1:Enable>true</onix1:Enable>
+            <onix1:ProbeConfiguration>
+              <onix1:SpikeAmplifierGain>Gain1000</onix1:SpikeAmplifierGain>
+              <onix1:LfpAmplifierGain>Gain50</onix1:LfpAmplifierGain>
+              <onix1:Reference>External</onix1:Reference>
+              <onix1:SpikeFilter>true</onix1:SpikeFilter>
+              <onix1:InvertPolarity>true</onix1:InvertPolarity>
+            </onix1:ProbeConfiguration>
+          </onix1:NeuropixelsV1>
+          <onix1:Bno055>
+            <onix1:DeviceName>HeadstageNeuropixelsV1e/PolledBno055</onix1:DeviceName>
+            <onix1:DeviceAddress>257</onix1:DeviceAddress>
+            <onix1:Enable>false</onix1:Enable>
+            <onix1:AxisMap>YZX</onix1:AxisMap>
+            <onix1:AxisSign>MirrorZ MirrorX</onix1:AxisSign>
+          </onix1:Bno055>
+          <onix1:Port>PortA</onix1:Port>
+          <onix1:PortVoltage>
+            <onix1:Requested xsi:nil="true" />
+          </onix1:PortVoltage>
+          <onix1:TrackingLed>true</onix1:TrackingLed>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="onix1:StartAcquisition">
+          <onix1:ReadSize>8192</onix1:ReadSize>
+          <onix1:WriteSize>2048</onix1:WriteSize>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="onix1:NeuropixelsV1eData">
+          <onix1:DeviceName>HeadstageNeuropixelsV1e/NeuropixelsV1</onix1:DeviceName>
+          <onix1:BufferSize>36</onix1:BufferSize>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="p1:NeuropixelsV1ProbeScope" />
+    </Nodes>
+    <Edges>
+      <Edge From="0" To="1" Label="Source1" />
+      <Edge From="1" To="2" Label="Source1" />
+      <Edge From="3" To="4" Label="Source1" />
+    </Edges>
+  </Workflow>
+</WorkflowBuilder>

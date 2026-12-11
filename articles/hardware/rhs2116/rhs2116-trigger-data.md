@@ -3,7 +3,7 @@ uid: rhs2116_trigger_data
 title: Rhs2116 Trigger Data
 ---
 
-The following excerpt from the HeadstageRhs2116 [example workflow](xref:rhs2116) demonstrates how to
+The following excerpt from the HeadstageRhs2116 [example workflow](xref:rhs2116_workflow) demonstrates how to
 save data about the Rhs2116 stimulus.
 
 ::: workflow 
@@ -15,10 +15,9 @@ The <xref:OpenEphys.Onix1.Rhs2116TriggerData> operator generates a sequence of
 "HeadstageRhs2116/StimulusTrigger" which links `Rhs2116TriggerData` to the stimulus devices on the
 RHS2116 Headstage.
 
-The <xref:Bonsai.IO.CsvWriter> operator selects Clock, Delay, Status, and Origin members from the
-`Rhs2116TriggerDataFrame` to write to a file with a name of the following format:
-`rhs2116trigger_<filecount>.csv`. These members are selected using the `CsvWriter`'s `Selector`
-property. They contain the following information:
+The <xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> operator writes each
+`Rhs2116TriggerDataFrame` to a file with a name of the following format:
+`rhs2116trigger_<filecount>.arrow`. It saves the following members:
 - **Clock**: the <xref:OpenEphys.Onix1.ContextTask.AcquisitionClockHz>-based sample times that a
   stimulus trigger is received
 - **Delay**: the delay between receiving the trigger to the physical application of the stimulus, in
@@ -29,3 +28,4 @@ property. They contain the following information:
 - **Origin**: specifies whether the stimulus was triggered by writing to a register, setting a local
   GPIO pin, or via an external synchronization source
   
+[!INCLUDE [data-writing](../../../includes/data-writing.md)]

@@ -66,7 +66,8 @@ Analog input data is recorded from all analog IO channels, regardless of each ch
 <code>AnalogIO</code> setting. Because analog inputs and outputs share pins on the breakout board,
 this enables a loopback of signals from the analog output through the analog input so that a copy of
 the output signal being sent to external hardware can be saved automatically. The example workflow
-does exactly this on analog IO channel 0.
+does exactly this on analog IO channel 0. To watch the analog inputs live, see
+[Viewing Ephys and Analog Data](xref:view-ephys-data).
 
 :::workflow
 ![/workflows/hardware/breakout/analog-inputs.bonsai workflow](../../../workflows/hardware/breakout/analog-inputs.bonsai)
@@ -76,9 +77,9 @@ The <xref:OpenEphys.Onix1.AnalogInput> operator receives a sequence of
 [AnalogInputDataFrames](xref:OpenEphys.Onix1.AnalogInputDataFrame) with the following properties
 settings:
 
-- `BufferSize` is set to 50. Therefore, each frame will contain a 50-element
-  `Clock` vector and a 12-channel x 50-sample `AnalogData` matrix. The analog inputs are sampled at
-  100 kHz per channel so this corresponds to 500 µs of data. That's lower than the minimal latency
+- `BufferSize` is set to 100. Therefore, each frame will contain a 100-element
+  `Clock` vector and a 12-channel x 100-sample `AnalogData` matrix. The analog inputs are sampled at
+  100 kHz per channel so this corresponds to 1 ms of data. That's lower than the minimal latency
   introduced by the `BlockReadSize` setting. Therefore, the chosen value for  `BufferSize` will not
   impose a significant effect on processing latency. The buffer will be filled essentially every
   time hardware is accessed and propagated instantly.
@@ -87,17 +88,22 @@ settings:
 - `DeviceName` is set to "BreakoutBoard/AnalogIO". This links the `AnalogInput`
   operator to the corresponding configuration operator. 
 
-`Clock`, `AnalogData` are members of `AnalogInputDataFrame` which are each selected by a
-[MemberSelector](xref:Bonsai.Expressions.MemberSelectorBuilder) operator. They contain the
+The <xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> operator saves each
+`AnalogInputDataFrame` to a file with the following format: `analog-input_<filecount>.arrow`. This
+includes the `Clock` and `AnalogData` members, which contain the
 <xref:OpenEphys.Onix1.ContextTask.AcquisitionClockHz>-based sample times and analog sample values,
-respectively. The [MatrixWriter](xref:Bonsai.Dsp.MatrixWriter) operators save the selected members
-to files with the following format: `analog-clock_<filecount>.raw` and
-`analog-data_<filecount>.raw`, respectively. 
+respectively. The `AnalogData` member is also selected by a
+[MemberSelector](xref:Bonsai.Expressions.MemberSelectorBuilder) operator so that it can be
+visualized.
+
+[!INCLUDE [data-writing](../../../includes/data-writing.md)]
 
 > [!Tip]
 > The easiest way to add a `MemberSelector` to the output of an operator is to right-click the node and hover over
 > `Output` in the resulting context menu to examine the output type. A <code>MemberSelector</code> can be added by
 > left-clicking the desired expanded property of the `Output` type.
 >
-> ![Add a MemberSelector](../../../images/hardware/breakout/add-member-selector.gif){width=600px,align=center}
+> ^^^
+> ![Add a MemberSelector](../../../images/hardware/breakout/add-member-selector.gif){width=600px}
+> ^^^ Adding a `MemberSelector` from the `Output` option of a node's context menu.
 

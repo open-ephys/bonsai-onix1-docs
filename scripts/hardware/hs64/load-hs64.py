@@ -1,8 +1,7 @@
 # Import necessary packages
-import os
 import numpy as np
+import pyarrow as pa
 import matplotlib.pyplot as plt
-import spikeinterface.extractors as se
 from pathlib import Path
 
 #%% Set parameters for loading data
@@ -10,17 +9,24 @@ from pathlib import Path
 suffix = 0                    # Change to match filenames' suffix
 data_directory = Path('./')   # Change to match files' directory
 plot_num_channels = 10        # Number of channels to plot
-start_t = None                # Plot start time (seconds) "None" starts the plot at the first sample in the recording
-end_t = None                  # Plot time duration (seconds) "None" ends the plot at the last sample in the recording
+start_t = 0                   # Plot start time (seconds)
+end_t = np.inf                # Plot end time (seconds) "np.inf" ends the plot at the last sample in the recording
 
 # RHD2164 constants
-fs_hz = 30e3
 gain_to_uV_ephys = 0.195
-offset_ephys = 0.195 * -32768
-num_channels_ephys = 64
-gain_to_uV_aux = 37.4e-6
-offset_aux = 0
+offset_ephys = 32768
+gain_to_V_aux = 37.4e-6
 num_channels_aux = 3
+
+def load_arrow(file_name):
+    """Memory-map an Arrow file written by DataFrameWriter. Data is read from disk only when it is used."""
+    return pa.ipc.open_file(pa.memory_map(str(data_directory / file_name))).read_all()
+
+def time_slice(table, start_t, end_t):
+    """Keep the rows of a table whose Clock is from start_t up to end_t seconds."""
+    time = table['Clock'].to_numpy() / meta['acq_clk_hz']
+    first, last = np.searchsorted(time, [start_t, end_t])
+    return table.slice(first, last - first)
 
 #%%  Load acquisition session data
 
@@ -32,58 +38,45 @@ print(f'Acquisition clock rate was {meta["acq_clk_hz"] / 1e6 } MHz')
 
 #%% Load RHD2164 data
 
-rhd2164 = {}
+rhd2164 = time_slice(load_arrow(f'rhd2164_{suffix}.arrow'), start_t, end_t)
 
-rec_ephys = se.read_binary(data_directory / f'rhd2164-ephys_{suffix}.raw',
-                        sampling_frequency=fs_hz,
-                        dtype=np.uint16,
-                        num_channels=num_channels_ephys,
-                        gain_to_uV=gain_to_uV_ephys,
-                        offset_to_uV=offset_ephys)
-rec_ephys.set_times(np.fromfile(data_directory / f'rhd2164-clock_{suffix}.raw', dtype=np.uint64).astype(np.double) / meta['acq_clk_hz'],
-                with_warning=False)
-rec_ephys_slice = rec_ephys.time_slice(start_time=start_t, end_time=end_t)
+# Convert clock cycles to seconds
+rhd2164_time = rhd2164['Clock'].to_numpy() / meta['acq_clk_hz']
 
-rec_aux = se.read_binary(data_directory / f'rhd2164-aux_{suffix}.raw',
-                        sampling_frequency=fs_hz,
-                        dtype=np.uint16,
-                        num_channels=num_channels_aux,
-                        gain_to_uV=gain_to_uV_aux,
-                        offset_to_uV=offset_aux)
-rec_ephys.set_times(np.fromfile(data_directory / f'rhd2164-clock_{suffix}.raw', dtype=np.uint64).astype(np.double) / meta['acq_clk_hz'],
-                with_warning=False)
-rec_aux_slice = rec_aux.time_slice(start_time=start_t, end_time=end_t)
+# Scale ephys data to µV and aux data to V
+ephys = np.asarray(rhd2164.select([f'AmplifierData{i}' for i in range(plot_num_channels)]))
+ephys_uV = (ephys.astype(np.float32) - offset_ephys) * gain_to_uV_ephys
+aux = np.asarray(rhd2164.select([f'AuxData{i}' for i in range(num_channels_aux)]))
+aux_V = aux.astype(np.float32) * gain_to_V_aux
 
 #%% Load BNO055 data
 
-dt = {'names': ('clock', 'euler', 'quat', 'is_quat_id', 'accel', 'grav', 'temp'),
-      'formats': ('u8', '(1,3)f8', '(1,4)f8', '?', '(1,3)f8', '(1,3)f8', 'f8')}
-bno055 = np.genfromtxt(data_directory / f'bno055_{suffix}.csv', delimiter=',', dtype=dt)
+bno055_table = time_slice(load_arrow(f'bno055_{suffix}.arrow'), start_t, end_t)
+bno055 = {
+    'euler': np.asarray(bno055_table.select(['EulerAngle_Yaw', 'EulerAngle_Pitch', 'EulerAngle_Roll'])),
+    'quat': np.asarray(bno055_table.select(['Quaternion_X', 'Quaternion_Y', 'Quaternion_Z', 'Quaternion_W'])),
+    'accel': np.asarray(bno055_table.select(['Acceleration_X', 'Acceleration_Y', 'Acceleration_Z'])),
+    'grav': np.asarray(bno055_table.select(['Gravity_X', 'Gravity_Y', 'Gravity_Z'])),
+}
 
 # Convert clock cycles to seconds
-bno055_time = bno055['clock'] / meta['acq_clk_hz']
-bno055_time_mask = np.bitwise_and(bno055_time >= 0 if start_t is None else start_t,
-                                  bno055_time <= bno055_time[-1] if end_t is None else end_t)
+bno055_time = bno055_table['Clock'].to_numpy() / meta['acq_clk_hz']
 
 #%% Load TS4231 data
 
-# Load TS4231 data
-dt = {'names': ('clock', 'position'),
-      'formats': ('u8', '(1,3)f8')}
-ts4231 = np.genfromtxt(data_directory / f'ts4231v1-calibrated_{suffix}.csv', delimiter=',', dtype=dt)
+ts4231_table = time_slice(load_arrow(f'ts4231v1-calibrated_{suffix}.arrow'), start_t, end_t)
+ts4231_position = np.asarray(ts4231_table.select(['Position_X', 'Position_Y', 'Position_Z']))
 
 # Convert clock cycles to seconds
-ts4231_time = ts4231['clock'] / meta['acq_clk_hz']
-ts4231_time_mask = np.bitwise_and(ts4231_time >= 0 if start_t is None else start_t,
-                                  ts4231_time <= ts4231_time[-1] if end_t is None else end_t)
+ts4231_time = ts4231_table['Clock'].to_numpy() / meta['acq_clk_hz']
 
 #%% Plot RHD2164 ephys data
 
 fig, ax = plt.subplots(1, 1)
 
 col_indices = np.arange(plot_num_channels)[np.newaxis, :]
-offset_uV = rec_ephys_slice.get_traces(return_in_uV=True, channel_ids=np.arange(plot_num_channels)) + 1000 * col_indices
-ax.plot(rec_ephys_slice.get_times(), offset_uV)
+offset_uV = ephys_uV + 1000 * col_indices
+ax.plot(rhd2164_time, offset_uV)
 ax.set_xlabel('Time (seconds)')
 ax.set_ylabel('Channel Number')
 ax.set_yticks(1000 * np.arange(plot_num_channels))
@@ -95,11 +88,11 @@ scale_bar_x = ax.get_xlim()[0]
 scale_bar_y = ax.get_ylim()[0]
 
 ax.text(scale_bar_x, scale_bar_y,
-        f'  {scale_bar_length} µV', 
+        f'  {scale_bar_length} µV',
         va='bottom', ha='left', fontsize=10,
         bbox=dict(boxstyle='round,pad=0.5', facecolor='white', alpha=0.7, edgecolor='none'))
-ax.plot([scale_bar_x, scale_bar_x], 
-        [scale_bar_y, scale_bar_y + scale_bar_length], 
+ax.plot([scale_bar_x, scale_bar_x],
+        [scale_bar_y, scale_bar_y + scale_bar_length],
         'k-', linewidth=2, zorder=10)
 
 fig.set_size_inches((8,8))
@@ -110,39 +103,33 @@ fig.tight_layout()
 fig, axes = plt.subplots(6, 1, sharex=True)
 
 # Plot RHD2164 aux data
-axes[0].plot(rec_aux_slice.get_times(), 
-             rec_aux_slice.get_traces(return_in_uV=True, channel_ids=np.arange(num_channels_aux)))
-axes[0].set_xlabel('Time (seconds)')
+axes[0].plot(rhd2164_time, aux_V)
 axes[0].set_ylabel('Voltage (V)')
 axes[0].set_title('RHD2164 Aux Data')
 
 # Plot BNO055 data
-axes[1].plot(bno055_time[bno055_time_mask], bno055['euler'].squeeze()[bno055_time_mask])
-axes[1].set_xlabel('Time (seconds)')
+axes[1].plot(bno055_time, bno055['euler'])
 axes[1].set_ylabel('degrees')
 axes[1].set_title('Euler Angles')
 axes[1].legend(['Yaw', 'Pitch', 'Roll'],loc='lower right')
 
-axes[2].plot(bno055_time[bno055_time_mask], bno055['quat'].squeeze()[bno055_time_mask])
-axes[2].set_xlabel('Time (seconds)')
+axes[2].plot(bno055_time, bno055['quat'])
 axes[2].set_title('Quaternion')
 axes[2].legend(['X', 'Y', 'Z', 'W'],loc='lower right')
 
-axes[3].plot(bno055_time[bno055_time_mask], bno055['accel'].squeeze()[bno055_time_mask])
-axes[3].set_xlabel('Time (seconds)')
-axes[3].set_ylabel('m/s\u00b2')
+axes[3].plot(bno055_time, bno055['accel'])
+axes[3].set_ylabel('m/s²')
 axes[3].set_title('Linear Acceleration')
 axes[3].legend(['X', 'Y', 'Z'],loc='lower right')
 
-axes[4].plot(bno055_time[bno055_time_mask], bno055['grav'].squeeze()[bno055_time_mask])
-axes[4].set_xlabel('Time (seconds)')
-axes[4].set_ylabel('m/s\u00b2')
+axes[4].plot(bno055_time, bno055['grav'])
+axes[4].set_ylabel('m/s²')
 axes[4].set_title('Gravity Vector')
 axes[4].legend(['X', 'Y', 'Z'],loc='lower right')
 
 # Plot TS4231 data
-axes[5].plot(ts4231_time[ts4231_time_mask], ts4231['position'].squeeze()[ts4231_time_mask])
-axes[5].set_xlabel('Time (seconds)')
+axes[5].plot(ts4231_time, ts4231_position)
+axes[5].set_xlabel('Time (s)')
 axes[5].set_ylabel('Position (units)')
 axes[5].set_title('Position Data')
 axes[5].legend(['X', 'Y', 'Z'],loc='lower right')

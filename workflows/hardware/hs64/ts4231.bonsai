@@ -2,7 +2,7 @@
 <WorkflowBuilder Version="2.9.0"
                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                  xmlns:onix1="clr-namespace:OpenEphys.Onix1;assembly=OpenEphys.Onix1"
-                 xmlns:io="clr-namespace:Bonsai.IO;assembly=Bonsai.System"
+                 xmlns:p1="clr-namespace:OpenEphys.Onix1.DataFrameWriter;assembly=OpenEphys.Onix1"
                  xmlns="https://bonsai-rx.org/2018/workflow">
   <Workflow>
     <Nodes>
@@ -21,13 +21,12 @@
           </onix1:Q>
         </Combinator>
       </Expression>
-      <Expression xsi:type="io:CsvWriter">
-        <io:FileName>ts4231v1-uncalibrated_.csv</io:FileName>
-        <io:Append>false</io:Append>
-        <io:Overwrite>false</io:Overwrite>
-        <io:Suffix>FileCount</io:Suffix>
-        <io:IncludeHeader>false</io:IncludeHeader>
-        <io:Selector>Clock,Position</io:Selector>
+      <Expression xsi:type="p1:DataFrameWriter">
+        <p1:FileName>ts4231v1-uncalibrated_.arrow</p1:FileName>
+        <p1:Suffix>FileCount</p1:Suffix>
+        <p1:Buffered>true</p1:Buffered>
+        <p1:Overwrite>false</p1:Overwrite>
+        <p1:EnableCompression>false</p1:EnableCompression>
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:TS4231V1LinearTransform">
@@ -81,13 +80,12 @@
           </onix1:LinearTransform>
         </Combinator>
       </Expression>
-      <Expression xsi:type="io:CsvWriter">
-        <io:FileName>ts4231v1-calibrated_.csv</io:FileName>
-        <io:Append>false</io:Append>
-        <io:Overwrite>false</io:Overwrite>
-        <io:Suffix>FileCount</io:Suffix>
-        <io:IncludeHeader>false</io:IncludeHeader>
-        <io:Selector>Clock,Position</io:Selector>
+      <Expression xsi:type="p1:DataFrameWriter">
+        <p1:FileName>ts4231v1-calibrated_.arrow</p1:FileName>
+        <p1:Suffix>FileCount</p1:Suffix>
+        <p1:Buffered>true</p1:Buffered>
+        <p1:Overwrite>false</p1:Overwrite>
+        <p1:EnableCompression>false</p1:EnableCompression>
       </Expression>
       <Expression xsi:type="MemberSelector">
         <Selector>Position</Selector>

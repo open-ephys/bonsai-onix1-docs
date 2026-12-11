@@ -34,9 +34,9 @@ stimulation and simultaneously visualizing the resulting waveform. From the GUI,
 This configuration GUI can be accessed by double-clicking on the `ConfigureHeadstage64`
 operator when the workflow is not running.
 
-<p align="center">
-  <img src="../../../images/hs64-gui-tut/where-to-click.png">
-</p>
+^^^
+![ConfigureHeadstage64 operator in the workflow editor](../../../images/hs64-gui-tut/where-to-click.png)
+^^^ The `ConfigureHeadstage64` operator, which opens its GUI when double-clicked.
 
 ### Saving settings
 
@@ -56,16 +56,16 @@ There are two ways to access the interface for the `ElectricalStimulator` device
    [above](#opening-the-gui)). Note that this is the default tab that is opened first when the
    headstage GUI is opened.
 
-<p align="center">
-  <img src="../../../images/hs64-gui-tut/estim-tab.png">
-</p>
+^^^
+![Electrical Stimulator tab of the Headstage64 GUI](../../../images/hs64-gui-tut/estim-tab.png)
+^^^ The `Electrical Stimulator` tab of the headstage GUI.
 
 2. From the main Bonsai editor, select the `ElectricalStimulator` property from the Devices
    category, and click on the <kbd>...</kbd> button to the right of the name.
 
-<p align="center">
-  <img src="../../../images/hs64-gui-tut/estim-ellipsis.png">
-</p>
+^^^
+![ElectricalStimulator property in the Bonsai editor](../../../images/hs64-gui-tut/estim-ellipsis.png)
+^^^ The <kbd>...</kbd> button of the `ElectricalStimulator` property, which opens the device's GUI on its own.
 
 Whichever method is used to open the interface, the descriptions below will be the same for both.
 However, if method 2 is used, the other devices are not available from the same window; the
@@ -76,9 +76,9 @@ sure to [save the settings](#saving-settings).
 An alternative view of the properties can be found by clicking on the `Properties` tab, which will
 show a property grid similar to what is shown by the Bonsai editor.
 
-<p align="center">
-  <img src="../../../images/hs64-gui-tut/estim-properties.png">
-</p>
+^^^
+![Properties tab of the Electrical Stimulator GUI](../../../images/hs64-gui-tut/estim-properties.png)
+^^^ The `Properties` tab of the `ElectricalStimulator` GUI.
 
 ### Interacting with the stimulus waveform
 
@@ -142,16 +142,16 @@ There are two ways to access the interface for the `OpticalStimulator` device:
    [above](#opening-the-gui)). Note that this is the second tab when the
    headstage GUI is opened.
 
-<p align="center">
-  <img src="../../../images/hs64-gui-tut/ostim-tab.png">
-</p>
+^^^
+![Optical Stimulator tab of the Headstage64 GUI](../../../images/hs64-gui-tut/ostim-tab.png)
+^^^ The `Optical Stimulator` tab of the headstage GUI.
 
 2. From the main Bonsai editor, select the `OpticalStimulator` property from the Devices
    category, and click on the <kbd>...</kbd> button to the right of the name.
 
-<p align="center">
-  <img src="../../../images/hs64-gui-tut/ostim-ellipsis.png">
-</p>
+^^^
+![OpticalStimulator property in the Bonsai editor](../../../images/hs64-gui-tut/ostim-ellipsis.png)
+^^^ The <kbd>...</kbd> button of the `OpticalStimulator` property, which opens the device's GUI on its own.
 
 Whichever method is used to open the interface, the descriptions below will be the same for both.
 However, if method 2 is used, the other devices are not available from the same window; the
@@ -162,9 +162,9 @@ sure to [save the settings](#saving-settings).
 An alternative view of the properties can be found by clicking on the `Properties` tab, which will
 show a property grid similar to what is shown by the Bonsai editor.
 
-<p align="center">
-  <img src="../../../images/hs64-gui-tut/ostim-properties.png">
-</p>
+^^^
+![Properties tab of the Optical Stimulator GUI](../../../images/hs64-gui-tut/ostim-properties.png)
+^^^ The `Properties` tab of the `OpticalStimulator` GUI.
 
 Maneuvering along the waveform is the same as the section [above](#interacting-with-the-stimulus-waveform).
 

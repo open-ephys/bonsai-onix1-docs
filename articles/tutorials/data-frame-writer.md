@@ -158,6 +158,23 @@ match a column name in the file, a `KeyError` is raised.
 > automatically when necessary. This decompression process can incur CPU overhead
 > that extends the amount of time it takes to load a file.
 
+### Loading multiple Arrow files
+
+A recording of a single data stream can be spread over several Arrow files, as
+shown in the [Segmenting Recordings](xref:segment-toggle-recordings) tutorial.
+The following script loads every file of a stream and joins them into a single
+table, in order:
+
+[!code-python[](../../scripts/tutorials/data-frame-writer/load-multiple-files.py)]
+
+The files are sorted by the number at the end of their name rather than
+alphabetically, so that `memory-monitor_10.arrow` comes after
+`memory-monitor_9.arrow`. The joined table stays memory mapped.
+
+> [!NOTE]
+> The script joins every matching file in the folder. Only join files from the
+> same continuous recording, and use the `Clock` column to check for gaps.
+
 ### Converting to other formats
 
 PyArrow can convert Arrow tables into several other formats for use with
@@ -245,7 +262,7 @@ import numpy as np
 
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
       'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt)
+meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1)
 acq_clk_hz = meta['acq_clk_hz']
 ```
 
@@ -266,7 +283,7 @@ from load_arrow import load_arrow_file
 
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
       'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt)
+meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1)
 acq_clk_hz = meta['acq_clk_hz']
 
 table = load_arrow_file("memory-monitor_0.arrow")
@@ -295,7 +312,7 @@ from load_arrow import load_arrow_file
 
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
       'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt)
+meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1)
 acq_clk_hz = meta['acq_clk_hz']
 
 table = load_arrow_file("memory-monitor_0.arrow")
@@ -309,6 +326,7 @@ df.plot(
   ax=axes[0],
   x="time_s",
   y="PercentUsed",
+  xlabel="",
   ylabel="FIFO used (%)",
   legend=False)
 

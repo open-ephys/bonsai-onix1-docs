@@ -1,6 +1,6 @@
 <p>
-  The following excerpt from the Breakout Board <a class="xref"
-  href="~/articles/hardware/{{{oe.hardwareDirectory}}}/{{{workflowLocation}}}.html">example
+  The following excerpt from the {{{hardware}}} <a class="xref"
+  href="{{{oe.workflowHref}}}">example
   workflow</a> demonstrates memory monitor functionality.
 </p>
 
@@ -22,6 +22,17 @@
   <code>MemoryMonitorDataFrame</code> so the user can visualize the percentage of the breakout
   board's memory that is occupied.
 </p>
+
+<p>
+  Before the PercentUsed member is selected, the <a class="xref"
+  href="~/api/OpenEphys.Onix1.DataFrameWriter.DataFrameWriter.html">DataFrameWriter</a> operator
+  writes each <code>MemoryMonitorDataFrame</code> to a file with the following format:
+  <code>memory-monitor_&lt;filecount&gt;.arrow</code>. Because <code>DataFrameWriter</code> is a
+  <em>sink</em> operator, its output sequence is equivalent to its input sequence, so members can be
+  selected downstream of it.
+</p>
+
+{{>partials/hardware/dataWriting}}
 
 <div class="NOTE">
   <h5>Note</h5>

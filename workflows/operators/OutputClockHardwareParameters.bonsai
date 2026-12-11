@@ -6,7 +6,9 @@
   <Workflow>
     <Nodes>
       <Expression xsi:type="Combinator">
-        <Combinator xsi:type="onix1:OutputClockHardwareParameters" />
+        <Combinator xsi:type="onix1:OutputClockHardwareParameters">
+          <onix1:DeviceName>BreakoutBoard/OutputClock</onix1:DeviceName>
+        </Combinator>
       </Expression>
       <Expression xsi:type="MemberSelector">
         <Selector>Frequency</Selector>

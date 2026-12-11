@@ -15,23 +15,15 @@ These are the devices available on the NeuropixelsV1e Headstage:
   sampled up to ~100 Hz for easy automated commutation with Open Ephys
   commutators.
 
+^^^
+![Image of the NeuropixelsV1e Headstage with a Neuropixels 1.0 probe attached](../../../images/hardware/np1e/headstage-np1e.webp){.center width=600px}
+^^^ The NeuropixelsV1e Headstage with a Neuropixels 1.0 probe attached.
+
+The following pages in the NeuropixelsV1e Headstage Guide provide an example
+workflow, a breakdown of its components, and a Python script for loading data.
+
 > [!TIP]
 > Visit the [NeuropixelsV1e Headstage Hardware
 > Guide](https://open-ephys.github.io/onix-docs/Hardware%20Guide/Headstages/headstage-neuropix-1e.html)
 > to learn more about the hardware such as weight, dimensions, and proper power
 > voltages.
-
-The example workflow below can be copy/pasted into the Bonsai editor using the
-clipboard icon in the top right. This workflow:
-
-- Captures electrophysiology data from the Neuropixels 1.0 probe and saves it to disk.
-- Captures orientation data from the Bno055 IMU and saves it to disk.
-- Monitors the NeuropixelsV1e Headstage port status.
-- Automatically commutates the tether if there is a proper commutator connection.
-
-::: workflow
-![/workflows/hardware/np1e/np1e.bonsai workflow](../../../workflows/hardware/np1e/np1e.bonsai)
-:::
-
-The following pages in the Neuropixels V1e Headstage Guide provide a breakdown
-of the above example workflow.

@@ -12,25 +12,15 @@ These are the devices available on the UCLA Miniscope v4:
 - [Bno055](xref:ucla-miniscope-v4_bno055): 9-axis IMU for real-time, 3D
   orientation tracking updated at the same frame rate as the camera
 
+^^^
+![Photo of the UCLA Miniscope v4](../../../images/hardware/ucla-miniscope-v4/ucla-miniscope-v4.webp){.center width=350px}
+^^^ The UCLA Miniscope v4.
+
+The following pages in the UCLA Miniscope v4 Guide provide an example workflow and a breakdown of
+its components.
+
 > [!TIP]
 > Visit the [UCLA Miniscope v4 Hardware
 > Guide](https://open-ephys.github.io/miniscope-docs/Hardware-Guide/miniscope-v4/index.html)
 > to learn more about the hardware such as weight, dimensions, and proper power
 > voltages.
-
-The example workflow below can be copy/pasted into the Bonsai editor using the
-clipboard icon in the top right. This workflow:
-
-- Captures image data from the UCLA Miniscope v4 Camera System and saves it to
-  disk.
-- Captures orientation data from the Bno055 IMU and saves it to disk.
-- Monitors the UCLA Miniscope v4 port status.
-- Automatically commutates the tether if there is a proper commutator
-  connection.
-
-::: workflow
-![/workflows/hardware/ucla-miniscope-v4/ucla-miniscope-v4.bonsai workflow](../../../workflows/hardware/ucla-miniscope-v4/ucla-miniscope-v4.bonsai)
-:::
-
-The following pages in the UCLA Miniscope v4 Guide provide a breakdown of the
-above example workflow.

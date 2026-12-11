@@ -23,9 +23,11 @@ Under the hood, this action produces a
 <xref:Bonsai.Expressions.MemberSelectorBuilder> operator that selects a single
 member from the output of any operator in the editor.
 
+^^^
 <video controls>
   <source src="../../images/select-member.mp4" type="video/mp4">
 </video>
+^^^ Selecting a member of an operator's output from the "Output" option of its context menu, which adds a `MemberSelector` operator.
 
 > [!NOTE]
 > Member selection is useful when an operator's output type doesn't have type
@@ -42,9 +44,11 @@ Select the visualizer you would like to use for visualizing data:
 1. Hover the cursor over the "Select Visualizer" option in the context menu.
 1. Click the visualizer you would like to use from the list of visualizers.
 
+^^^
 <video controls>
     <source src="../../images/set-visualizer.mp4" type="video/mp4">
 </video>
+^^^ Choosing a visualizer for an operator from the "Select Visualizer" option of its context menu.
 
 At this point, the visualizer should open when the workflow is started.
 
@@ -85,9 +89,11 @@ For example, the MatVisualizer allows configuration of:
   visualizer. Move between pages by using the PageUp and PageDn keys on the
   keyboard.
 
+^^^
 <video controls>
   <source src="../../images/visualize-data.mp4" type="video/mp4">
 </video>
+^^^ Configuring a MatVisualizer from the options that appear when the visualizer window is right-clicked.
 
 > [!TIP]
 > For other data visualization options, additional visualizers are available as
@@ -96,7 +102,28 @@ For example, the MatVisualizer allows configuration of:
 > produces a sequence of compatible data. The visualizer window can be opened by
 > double-clicking the visualizer node instead of the preceding data node.
 
-## Next steps
+## Use dedicated visualizer nodes
 
-Find and run an example workflow for your particular hardware in the
-<xref:data-acq-quick-start>. After that, check out the <xref:tutorials>.
+Bonsai's default type visualizers work with any type of data, so they can't offer
+features specific to one kind of data, such as ephys or Neuropixels data. For
+this reason, Bonsai supports nodes that serve as dedicated visualizers for
+specific data. `OpenEphys.Onix1.Design` comes with the
+following dedicated visualizer nodes:
+
+- [WaveformScope](https://open-ephys.github.io/bonsai-ephysvisualization/articles/waveform-scope.html),
+  a generic node for viewing analog and ephys data.
+  ^^^
+  ![A WaveformScope showing 64 channels of ephys data](../../images/tutorials/view-ephys-data/waveform-scope-plain.png)
+  ^^^ A `WaveformScope` showing 64 channels of ephys data as traces. It shows data from any device.
+- [NeuropixelsV1ProbeScope and NeuropixelsV2ProbeScope](xref:view-neuropixels-data),
+  which are specific to Neuropixels probes and place a schematic of the probe
+  beside its waveforms.
+  ^^^
+  ![A NeuropixelsV2ProbeScope showing every channel as a heatmap, with the probe colored by spike rate](../../images/tutorials/view-neuropixels-data/hero.png)
+  ^^^ A `NeuropixelsV2ProbeScope` showing a Neuropixels probe's data as a heatmap. Unlike a `WaveformScope`, it shows where on the probe each channel records.
+
+To set up a `WaveformScope` for ONIX hardware, such as a headstage or the
+breakout board's analog inputs, see the
+[Viewing Ephys and Analog Data](xref:view-ephys-data) tutorial.
+
+Now that you can visualize data, the next step is to [save it](xref:save-data).

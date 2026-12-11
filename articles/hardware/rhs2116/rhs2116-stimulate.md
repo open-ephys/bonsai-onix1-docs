@@ -3,7 +3,7 @@ uid: rhs2116_stimulate
 title: Rhs2116 Stimulating
 ---
 
-The following excerpt from the HeadstageRhs2116 [example workflow](xref:rhs2116) demonstrates the Rhs2116
+The following excerpt from the HeadstageRhs2116 [example workflow](xref:rhs2116_workflow) demonstrates the Rhs2116
 stimulation functionality by using button presses on the breakout board to trigger multichannel stimulation sequences on the headstage.
 
 ::: workflow

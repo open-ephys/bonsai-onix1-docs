@@ -7,7 +7,6 @@ operator: ConfigureHeadstageNeuropixelsV1e
 dataRate: 20.6
 timeUntilFullBuffer: 400 μs
 blockReadSize: 8192
-workflowLocation: overview
 ---
 
 ## Configuring the NeuropixelsV1e Headstage
@@ -22,11 +21,7 @@ Default values for the headstage are:
 
 > [!IMPORTANT]
 > The workflow will not run unless gain calibration, ADC calibration, and ProbeInterface files are
-> provided. Click the `HeadstageNeuropixelsV1e` operator, expand `NeuropixelsV1e.ProbeConfiguration` in the properties
-> pane, then choose the appropriate files by selecting each property and clicking the <kbd>...</kbd> button.
-
-> [!TIP] 
-> For additional details on how to manually configure the headstage, such as enabling
-> specific electrodes for recording or modifying AP / LFP gain, check out the <xref:np1e_gui> page.
+> provided. Choose them, and the electrodes to record from, in the headstage's configuration GUI.
+> See <xref:np1e_gui>.
 
 [!INCLUDE [timestamp-info](../../../includes/configuration-timestamp.md)]

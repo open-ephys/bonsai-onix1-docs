@@ -27,3 +27,11 @@ port on the breakout board.
 ::: workflow
 ![/workflows/hardware/breakout/harp-sync.bonsai workflow](../../../workflows/hardware/breakout/harp-sync.bonsai)
 :::
+
+The <xref:OpenEphys.Onix1.HarpSyncInputData> operator generates a sequence of
+[HarpSyncInputDataFrames](xref:OpenEphys.Onix1.HarpSyncInputDataFrame), each of which pairs a
+`HarpTime` value with the ONIX acquisition `Clock` value at which it was received. The
+<xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> operator writes these frames to a file with
+the following format: `harp-sync_<filecount>.arrow`.
+
+[!INCLUDE [data-writing](../../../includes/data-writing.md)]
