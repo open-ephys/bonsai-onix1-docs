@@ -3,7 +3,7 @@ uid: rhs2116_record
 title: Rhs2116 Recording
 ---
 
-The following excerpt from the HeadstageRhs2116 [example workflow](xref:rhs2116)
+The following excerpt from the HeadstageRhs2116 [example workflow](xref:rhs2116_workflow)
 demonstrates the Rhs2116 recording functionality by streaming and saving data
 from the Rhs2116 device.
 

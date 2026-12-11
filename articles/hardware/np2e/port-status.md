@@ -5,7 +5,6 @@ hardware: NeuropixelsV2e Headstage
 portStatus: true
 configureHardwareOperator: ConfigureHeadstageNeuropixelsV2e
 hardwareOperator: HeadstageNeuropixelsV2e
-workflowLocation: overview
 ---
 
 > [!NOTE]

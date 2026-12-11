@@ -12,27 +12,16 @@ These are the devices available on the NeuropixelsV2e Headstage:
         - Bandwidth of 0.3-10 kHz, sampled at 30 kHz
 - [Bno055](xref:np2e_bno055): 9-axis IMU for real-time, 3D orientation tracking sampled up to ~100 Hz for easy automated commutation with Open Ephys commutators.
 
-> [!TIP]
-> Visit the [NeuropixelsV2e Headstage Hardware Guide](https://open-ephys.github.io/onix-docs/Hardware%20Guide/Headstages/headstage-neuropix-2e.html) to learn more about the hardware such as weight, dimensions, and proper power voltages.
+^^^
+![Image of the NeuropixelsV2e Headstage with a Neuropixels 2.0 probe attached](../../../images/hardware/np2e/headstage-np2e.webp)
+^^^ The NeuropixelsV2e Headstage with two quad-shank Neuropixels 2.0 probes attached.
 
-The example workflow below can be copy/pasted into the Bonsai editor using the clipboard icon in the top right. This workflow:
-- Captures electrophysiology data from the Neuropixels 2.0 probe(s), saves it to disk, and displays it live alongside a schematic of each probe.
-- Captures orientation data from the Bno055 IMU and saves it to disk.
-- Monitors the NeuropixelsV2e Headstage port status
-- Automatically commutates the tether if there is a proper commutator connection. 
-
-::: workflow
-![/workflows/hardware/np2e/np2e.bonsai workflow](../../../workflows/hardware/np2e/np2e.bonsai)
-:::
-
-[!INCLUDE [data-writing](../../../includes/data-writing.md)]
-
-> [!TIP] 
-> It is possible to test the headstage connection without any probes connected by disabling
-> the [Neuropixelsv2eData nodes](xref:OpenEphys.Onix1.NeuropixelsV2eData) and only streaming from
-> [Bno055Data nodes](xref:OpenEphys.Onix1.PolledBno055Data).
-
-The following pages in the NeuropixelsV2e Headstage Guide provide a breakdown of the above example workflow.
+The following pages in the NeuropixelsV2e Headstage Guide provide an example workflow, a breakdown
+of its components, and a Python script for loading data.
 
 > [!NOTE]
-> The NeuropixelsV2eBeta Headstage example workflow (<a href="~/workflows/hardware/np2ebeta/np2ebeta.bonsai" download>download here</a>) is nearly identical to the NeuropixelsV2e Headstage example workflow. Follow the pages in the NeuropixelsV2e Headstage Guide to learn how it works.
+> The NeuropixelsV2eBeta Headstage functions nearly identically to the NeuropixelsV2e Headstage.
+> Follow the pages in the NeuropixelsV2e Headstage Guide to learn how to use it.
+
+> [!TIP]
+> Visit the [NeuropixelsV2e Headstage Hardware Guide](https://open-ephys.github.io/onix-docs/Hardware%20Guide/Headstages/headstage-neuropix-2e.html) to learn more about the hardware such as weight, dimensions, and proper power voltages.

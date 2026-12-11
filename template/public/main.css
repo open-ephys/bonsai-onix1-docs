@@ -113,7 +113,12 @@ article figure video {
   display: block;
   max-width: 100%;
   height: auto;
-  border: 1px solid var(--bs-border-color);
+}
+
+/* A figure whose image has the center class sits in the middle of the page. */
+article figure:has(img.center) {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Images that share a figure sit side by side, shrinking to fit the page.

@@ -34,6 +34,8 @@
     - href: hardware/breakout/load-data.md
   - href: hardware/np1e/overview.md
     items:
+    - name: Example Workflow
+      href: hardware/np1e/workflow.md
     - name: Configuration
       href: hardware/np1e/configuration.md
     - name: Probe Configuration
@@ -48,6 +50,8 @@
     - href: hardware/np1e/load-data.md
   - href: hardware/np2e/overview.md
     items:
+    - name: Example Workflow
+      href: hardware/np2e/workflow.md
     - name: Configuration
       href: hardware/np2e/configuration.md
     - name: Probe Configuration
@@ -87,6 +91,8 @@
     - href: hardware/hs64/load-data.md
   - href: hardware/rhs2116/overview.md
     items:
+    - name: Example Workflow
+      href: hardware/rhs2116/workflow.md
     - name: Configuration
       href: hardware/rhs2116/configuration.md
     - name: Rhs2116 GUI
@@ -103,6 +109,8 @@
     - href: hardware/rhs2116/load-data.md
   - href: hardware/ucla-miniscope-v4/overview.md
     items:
+    - name: Example Workflow
+      href: hardware/ucla-miniscope-v4/workflow.md
     - name: Configuration
       href: hardware/ucla-miniscope-v4/configuration.md
     - name: Port Status

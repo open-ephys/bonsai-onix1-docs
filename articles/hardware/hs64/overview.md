@@ -22,10 +22,14 @@ These are the devices available on the Headstage 64:
 - [Gpo Trigger](xref:hs64_gpo-trigger): Trigger an optical or an electrical
   stimulus based on which devices are enabled.
 
+^^^
+![Image of the top and bottom of the Headstage 64 with call outs naming its components](../../../images/hardware/hs64/headstage-64.webp)
+^^^ The top and bottom of the Headstage 64, with call outs naming its components.
+
+The following pages in the Headstage 64 Guide provide an example workflow, a
+breakdown of its components, and a Python script for loading data.
+
 > [!TIP]
 > Visit the 
 > [Headstage 64 Hardware Guide](https://open-ephys.github.io/onix-docs/Hardware%20Guide/Headstages/headstage-64/index.html) 
 > to learn more about the hardware such as weight, dimensions, and proper power voltages.
-
-The following pages in the Headstage 64 Guide provide an example workflow and a
-breakdown of its components.

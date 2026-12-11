@@ -4,7 +4,7 @@ title: NeuropixelsV1e Headstage Neuropixels 1.0 Probe
 hardware: NeuropixelsV1e Headstage
 ---
 
-The following excerpt from the NeuropixelsV1e Headstage [example workflow](xref:np1e) demonstrates Neuropixels 1.0 probe
+The following excerpt from the NeuropixelsV1e Headstage [example workflow](xref:np1e_workflow) demonstrates Neuropixels 1.0 probe
 functionality by streaming and saving probe data.
 
 ::: workflow

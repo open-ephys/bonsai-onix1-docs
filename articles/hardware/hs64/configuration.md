@@ -7,7 +7,6 @@ operator: ConfigureHeadstage64
 dataRate: 4.1
 timeUntilFullBuffer: 1000 μs
 blockReadSize: 4096
-workflowLocation: workflow
 ---
 
 ## Configuring the Breakout Board and Headstage 64

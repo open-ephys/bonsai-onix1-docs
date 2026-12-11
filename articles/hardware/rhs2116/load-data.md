@@ -4,7 +4,7 @@ title: Load Data
 ---
 
 The following python script can be used to load and plot the data produced by the Headstage Rhs2116
-[example workflow](xref:rhs2116).
+[example workflow](xref:rhs2116_workflow).
 
 > [!NOTE]
 > This script memory-maps each Arrow file with [PyArrow](https://arrow.apache.org/docs/python/index.html)

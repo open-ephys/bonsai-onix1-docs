@@ -5,7 +5,7 @@ title: Headstage Rhs2116
 
 These are the devices available on the Headstage Rhs2116:
 
-- [Rhs2116 Pair](xref:rhs2116):
+- [Rhs2116 Pair](xref:rhs2116_record):
   - 32 electrophysiology channels that are independently configurable to record electrophysiological signals from or
   deliver electrical stimuli to passive probes.
     - 30193.2367 Hz sample rate with 16 bit depth
@@ -17,15 +17,14 @@ These are the devices available on the Headstage Rhs2116:
 - [Electrical Stimulation](xref:rhs2116_stimulate): Single current source with ±15V compliance voltage and automatic electrode discharge
     - The stimulation waveform is highly configurable via the <xref:OpenEphys.Onix1.Rhs2116StimulusTrigger>'s properties.
 
+^^^
+![Image of the Headstage Rhs2116](../../../images/hardware/rhs2116/headstage-rhs2116.webp){.center width=450px}
+^^^ The Headstage Rhs2116.
+
+The following pages in the Headstage Rhs2116 Guide provide an example workflow, a breakdown of its
+components, and a Python script for loading data.
+
 > [!TIP]
 > Visit the 
 > [Headstage Rhs2116 Hardware Guide](https://open-ephys.github.io/onix-docs/Hardware%20Guide/Headstages/headstage-rhs2116.html) 
 > to learn more about the hardware such as weight, dimensions, and proper power voltages.
-
-::: workflow
-![/workflows/hardware/rhs2116/rhs2116.bonsai workflow](../../../workflows/hardware/rhs2116/rhs2116.bonsai)
-:::
-
-[!INCLUDE [data-writing](../../../includes/data-writing.md)]
-
-The following pages in the Headstage Rhs2116 Guide provide a breakdown of the above example workflow.

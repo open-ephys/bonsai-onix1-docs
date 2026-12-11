@@ -4,7 +4,7 @@ title: Load Data
 ---
 
 The following python script can be used to load and plot the data produced by the NeuropixelsV2e
-Headstage [example workflow](xref:np2e).
+Headstage [example workflow](xref:np2e_workflow).
 
 DataFrameWriter saves channels in channel number order (i.e., from 0 to 383).
 

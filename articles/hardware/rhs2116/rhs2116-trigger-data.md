@@ -3,7 +3,7 @@ uid: rhs2116_trigger_data
 title: Rhs2116 Trigger Data
 ---
 
-The following excerpt from the HeadstageRhs2116 [example workflow](xref:rhs2116) demonstrates how to
+The following excerpt from the HeadstageRhs2116 [example workflow](xref:rhs2116_workflow) demonstrates how to
 save data about the Rhs2116 stimulus.
 
 ::: workflow 

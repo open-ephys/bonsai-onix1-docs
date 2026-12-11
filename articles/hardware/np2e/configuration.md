@@ -7,7 +7,6 @@ operator: ConfigureHeadstageNeuropixelsV2e
 dataRate: 18.1
 timeUntilFullBuffer: 440 μs
 blockReadSize: 8192
-workflowLocation: overview
 ---
 
 > [!NOTE] 

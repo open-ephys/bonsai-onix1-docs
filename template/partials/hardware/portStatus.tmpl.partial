@@ -7,7 +7,7 @@
   reception of a badly formatted packet, etc. Knowing the time and type of an aberrant state can
   help track down its cause. The following excerpt from the {{{hardware}}} 
   <a class="xref"
-  href="~/articles/hardware/{{{oe.hardwareDirectory}}}/{{{workflowLocation}}}.html">example
+  href="{{{oe.workflowHref}}}">example
   workflow</a>
   demonstrates port status functionality and saves port status data.
 </p> 

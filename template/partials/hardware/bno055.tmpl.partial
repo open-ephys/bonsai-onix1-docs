@@ -1,6 +1,6 @@
 <p>
   The following excerpt from the {{{hardware}}} <a class="xref"
-  href="~/articles/hardware/{{{oe.hardwareDirectory}}}/{{{workflowLocation}}}.html">example
+  href="{{{oe.workflowHref}}}">example
   workflow</a> visualizes Bno055 data, saves Bno055 data, and commutates the {{{hardware}}} if there
   is a proper commutator connection.
 </p> 

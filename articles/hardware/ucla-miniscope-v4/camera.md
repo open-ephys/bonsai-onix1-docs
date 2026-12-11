@@ -3,7 +3,7 @@ uid: ucla-miniscope-v4_camera
 title: UCLA Miniscope v4 Camera Data
 ---
 
-The following excerpt from the UCLA Miniscope v4 [example workflow](xref:ucla-miniscope-v4) demonstrates the UCLA
+The following excerpt from the UCLA Miniscope v4 [example workflow](xref:ucla-miniscope-v4_workflow) demonstrates the UCLA
 Miniscope v4 camera-related functionality by streaming and saving data from the UCLA Miniscope v4 camera and allowing
 the user to dynamically modify camera parameters.
 

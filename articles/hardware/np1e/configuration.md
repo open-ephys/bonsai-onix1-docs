@@ -7,7 +7,6 @@ operator: ConfigureHeadstageNeuropixelsV1e
 dataRate: 20.6
 timeUntilFullBuffer: 400 μs
 blockReadSize: 8192
-workflowLocation: overview
 ---
 
 ## Configuring the NeuropixelsV1e Headstage

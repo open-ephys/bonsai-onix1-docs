@@ -5,10 +5,12 @@
  * This method will be called at the start of exports.transform in conceptual.html.primary.js
  */
 exports.preTransform = function (model) {
-  model.oe = 
+  var hardwareDirectory = model._key.split("/")[2];
+  model.oe =
     {
       "path": model._key.split(".").slice(null,-1).join().split("/").slice(1).join("/"),
-      "hardwareDirectory": model._key.split("/")[2]
+      "hardwareDirectory": hardwareDirectory,
+      "workflowHref": "~/articles/hardware/" + hardwareDirectory + "/workflow.html"
     };
   return model;
 }

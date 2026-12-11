@@ -12,7 +12,7 @@ hardware: NeuropixelsV2e Headstage
 > <xref:OpenEphys.Onix1.NeuropixelsV2Scale> and passing it to a `WaveformScope`, because `NeuropixelsV2ProbeScope`
 > only accepts data from the NeuropixelsV2e Headstage.
 
-The following excerpt from the NeuropixelsV2e Headstage [example workflow](xref:np2e) demonstrates Neuropixels 2.0 probe
+The following excerpt from the NeuropixelsV2e Headstage [example workflow](xref:np2e_workflow) demonstrates Neuropixels 2.0 probe
 functionality by streaming, displaying, and saving Neuropixels 2.0 probe data. The second chain is disabled by default, assuming
 that only one probe is connected to the headstage. If two probes are connected, the second `NeuropixelsV2eData` chain
 can be enabled to stream data from both probes simultaneously. To enable, select all nodes in the disabled chain and

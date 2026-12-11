@@ -5,6 +5,5 @@ hardware: Headstage 64
 portStatus: true
 configureHardwareOperator: ConfigureHeadstage64
 hardwareOperator: Headstage64
-workflowLocation: workflow
 ---
 
