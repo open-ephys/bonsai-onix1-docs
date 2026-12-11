@@ -3,7 +3,8 @@
     {
       "src": [
         {
-          "files": ["src/**.csproj"]
+          "files": ["src/**.csproj"],
+          "exclude": ["src/**/*.Tests.csproj"]
         }
       ],
       "dest": "api",
