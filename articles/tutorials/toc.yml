@@ -1,6 +1,5 @@
 - href: index.md
 - href: ephys-processing-listening.md
-- href: ephys-socket.md
 - href: tune-readsize.md
 - href: calibrate-ts4231.md
 - href: data-frame-writer.md
@@ -10,3 +9,4 @@
 - href: neuropixels-configuration.md
 - href: view-ephys-data.md
 - href: view-neuropixels-data.md
+- href: ephys-socket.md

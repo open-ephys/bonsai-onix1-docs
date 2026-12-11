@@ -42,8 +42,6 @@ The following packages are required to run the workflows in this documentation:
 - `Bonsai.StarterPack`: the "standard library" for Bonsai that contains tools
   that are used in almost every workflow.
 - `OpenEphys.Commutator`: for controlling Open Ephys commutators.
-- `OpenEphys.Sockets.Bonsai`: for establishing TCP Sockets (to stream data to
-  the Open Ephys GUI, for example).
 
 > [!TIP]
 > Additional packages will allow you to extend the functionality of ONIX hardware beyond the scope

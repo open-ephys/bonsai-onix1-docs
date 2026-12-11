@@ -1,14 +1,16 @@
 ---
 uid: ephys-socket
-title: Visualizing Data in the Open Ephys GUI
+title: Sending Data to the Open Ephys GUI
 ---
 
-This tutorial shows how to stream ephys data from Bonsai the Open Ephys
-GUI through an intermediary TCP connection. This approach lets users take
-advantage of both the extensibility of Bonsai and specialized visualizers
-available in the Open Ephys GUI such as the Probe Viewer which is specifically
-designed for very dense arrays like Neuropixels probes. By the end of this
-tutorial, you will have a workflow that transmits two data streams from a
+The `WaveformScope` and `ProbeScope` visualizers display ephys data directly in
+Bonsai, as described in [Viewing Ephys and Analog Data](xref:view-ephys-data)
+and [Viewing Neuropixels Data](xref:view-neuropixels-data). This tutorial shows
+another option: streaming ephys data from Bonsai to the Open Ephys GUI over a
+TCP connection. The Open Ephys GUI is a standard tool in many labs, and this
+option is for those who find it more intuitive or already use it in their
+lab's workflow. By the end of
+this tutorial, you will have a workflow that transmits two data streams from a
 NeuropixelsV1e headstage (384 channels of LFP band and AP band data) and an Open
 Ephys GUI signal chain that receives and visualizes the two data streams in the
 Open Ephys GUI:
@@ -32,7 +34,9 @@ Follow the [Getting Started](xref:getting-started) guide to set up and
 familiarize yourself with Bonsai. In particular, [download the necessary Bonsai
 packages](xref:install-configure-bonsai#package-management) or [check for
 updates](xref:install-configure-bonsai#updating-packages) if they're already
-installed. Once you've done that, copy/paste the following workflow into your
+installed. **This tutorial also needs the `OpenEphys.Sockets.Bonsai` package,
+which is not installed with `OpenEphys.Onix1`: install it from the Bonsai
+package manager.** Once you've done that, copy/paste the following workflow into your
 Bonsai editor. The following sections explain how to create this workflow and
 configure its elements.
 
@@ -116,7 +120,7 @@ data.
 ### Transmit Data to Socket
 
 Connect a `SendMatOverSocket` operator to each of the electrophysiology data
-streams. This operator comes from the OpenEphys.Sockets Bonsai package.
+streams. This operator comes from the `OpenEphys.Sockets.Bonsai` package.
 
 ::: workflow
 ![SVG of workflow that creates TCP sockets, configures hardware, & streams data over sockets](../../workflows/tutorials/ephys-socket/ephys-socket.bonsai)

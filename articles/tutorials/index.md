@@ -12,8 +12,6 @@ Tutorials include:
 
 - [Process & Listen to Ephys Data](xref:ephys-process-listen): serves as a primer for processing
   data in Bonsai.
-- [Visualize Data in the Open Ephys GUI](xref:ephys-socket): teaches how to stream ephys data from
-  Bonsai to the Open Ephys GUI through an intermediary TCP connection for advanced visualizations.
 - [Calibrate TS4231 Measurements](xref:calibrate-ts4231): demonstrates how to convert TS4231
   position coordinates from the TS4231 device reference frame to a reference frame that is more
   intuitive or relevant to the experimental system using the TS4231V1 Position Calibration GUI.
@@ -40,3 +38,6 @@ Tutorials include:
 - [Viewing Neuropixels Data](xref:view-neuropixels-data): shows how to use a ProbeScope to
   visualize Neuropixels data, with the same features as the WaveformScope plus band filtering,
   spike detection, and each electrode's spike rate shown on the probe.
+- [Send Data to the Open Ephys GUI](xref:ephys-socket): teaches how to stream ephys data from
+  Bonsai to the Open Ephys GUI over a TCP connection, to use the GUI's processing plugins and
+  visualizers alongside a Bonsai workflow.
