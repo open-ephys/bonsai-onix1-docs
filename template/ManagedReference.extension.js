@@ -55,18 +55,19 @@ function extractPropertiesData(model, sharedModel) {
     .map(child => processChildProperty(child, sharedModel));
 }
 
+// A member inherited from a constructed generic type, such as MultiDeviceFactory<OnixContextTask>, is
+// documented on its generic type definition, such as MultiDeviceFactory`1, whose page is MultiDeviceFactory-1.yml
+function findInheritedMember(inheritedMember, sharedModel) {
+  const uid = inheritedMember.definition || inheritedMember.uid;
+  const parent = inheritedMember.definition ? uid.substring(0, uid.lastIndexOf('.')) : inheritedMember.parent;
+  return sharedModel[`~/api/${parent.replace(/`/g, '-')}.yml`]?.children.find(child => child.uid === uid);
+}
+
 function extractPropertiesFromInheritedMembersData(model, sharedModel) {
   return (model.inheritedMembers || [])
-    .filter(filterProperties)
-    .map(inheritedMember => 
-    (
-      processChildProperty
-      (
-        sharedModel[`~/api/${inheritedMember.parent}.yml`].children.find(inheritedMemberChild => inheritedMemberChild.uid === inheritedMember.uid),
-        sharedModel
-      )
-    )
-  );
+    .map(inheritedMember => findInheritedMember(inheritedMember, sharedModel))
+    .filter(member => member && filterProperties(member))
+    .map(member => processChildProperty(member, sharedModel));
 }
 
 function extractConstituentOperatorsData(model) {
@@ -92,15 +93,18 @@ function extractOperatorData(model) {
   const checkForCategory = (category) => model.syntax?.content[0].value.includes(`[WorkflowElementCategory(ElementCategory.${category})]`);
   const checkInheritance = (inheritance) => model.inheritance?.some(inherited => inherited.uid.includes(inheritance));
   source = checkForCategory('Source') || checkInheritance('Bonsai.Source');
-  sink = checkForCategory('Sink') || checkInheritance('Bonsai.Sink');
+  // DeviceFactory declares itself a sink with an attribute that derived classes do not repeat
+  sink = checkForCategory('Sink') || checkInheritance('Bonsai.Sink') || checkInheritance('OpenEphys.Onix1.DeviceFactory');
   combinator = checkForCategory('Combinator') || checkInheritance('Bonsai.Combinator');
   transform = checkForCategory('Transform') || checkInheritance('Bonsai.Transform');
   hub = checkInheritance('OpenEphys.Onix1.MultiDeviceFactory');
   configureDevice = checkInheritance('OpenEphys.Onix1.SingleDeviceFactory');
   type = model.uid.includes('DeviceFactory') ? false : sink ? 'sink' : combinator ? 'combinator' : source ? 'source' : transform ? 'transform' : false;
   if (hub) {model = model.__global._shared['~/api/OpenEphys.Onix1.MultiDeviceFactory-1.yml'];}
+  // Only methods named exactly Process or Generate that return a value are operator overloads
+  const isOperatorOverload = child => /^(Process|Generate)[<(]/.test(child.name[0].value) && child.syntax?.return;
   overloads = model.children
-    .filter(child => child.name[0].value.includes('Process') || child.name[0].value.includes('Generate'))
+    .filter(isOperatorOverload)
     .map(child => ({
       'overloadsDescription': [child.summary, child.remarks].join(''),
       'input': [child.syntax?.parameters[0].description, child.syntax?.parameters[0].remarks].join(''),
