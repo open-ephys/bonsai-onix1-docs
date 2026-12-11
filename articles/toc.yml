@@ -36,7 +36,8 @@
     items:
     - name: Configuration
       href: hardware/np1e/configuration.md
-    - href: hardware/np1e/gui.md
+    - name: Probe Configuration
+      href: hardware/np1e/gui.md
     - name: Port Status
       href: hardware/np1e/port-status.md
     - name: Neuropixels 1.0 Data
@@ -49,7 +50,8 @@
     items:
     - name: Configuration
       href: hardware/np2e/configuration.md
-    - href: hardware/np2e/gui.md
+    - name: Probe Configuration
+      href: hardware/np2e/gui.md
     - name: Port Status
       href: hardware/np2e/port-status.md
     - name: Neuropixels 2.0 Data

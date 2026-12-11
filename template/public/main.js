@@ -56,6 +56,12 @@ export default {
       WorkflowContainer.init();
       labelFigures();
 
+      // Neuropixels tabs list 1.0 before 2.0, but show 2.0 unless the URL selects a tab
+      if (!new URLSearchParams(location.search).has('tabs')) {
+        const np2Tab = document.querySelector('.tabGroup > ul > li > a[data-tab="np2"]');
+        if (np2Tab) setTimeout(() => np2Tab.dispatchEvent(new CustomEvent('click', { bubbles: true })));
+      }
+
       // Prevent .details-download links from toggling their parent <details>
       document.querySelectorAll('summary .details-download').forEach(link => {
         link.addEventListener('click', e => e.stopPropagation());

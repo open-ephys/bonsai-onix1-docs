@@ -3,8 +3,10 @@ uid: tutorials
 title: Tutorials
 ---
 
-This section contains tutorials that demonstrate how to make the most of
-the `OpenEphys.Onix1` Bonsai package by combining ONIX with third party software tools.
+This section contains tutorials that go beyond the basics of acquiring data with
+the `OpenEphys.Onix1` Bonsai package: setting up, configuring, and calibrating
+hardware; visualizing, saving, and loading data; processing data in Bonsai; and
+streaming data to other software.
 
 Tutorials include:
 
@@ -28,3 +30,13 @@ Tutorials include:
 - [Restarting Recordings on Error](xref:restart-on-error): shows how to wrap an acquisition workflow
   so that it automatically closes the hardware, reopens it, and starts a new set of data files when
   an error occurs or when a headstage stops sending data.
+- [Configuring Neuropixels Probes](xref:neuropixels-configuration): describes the Neuropixels
+  configuration GUI in full: giving each probe a channel map, choosing and pinning
+  electrodes, setting gain and reference, finding active electrodes with the electrode survey, and
+  saving the configuration to the workflow and the ProbeInterface file.
+- [Viewing Ephys and Analog Data](xref:view-ephys-data): shows how to set up a WaveformScope for
+  headstage ephys data or the breakout board's analog inputs, and use it to inspect the signals
+  with trace plots, the heatmap, the timebase, cursors, and clipping warnings.
+- [Viewing Neuropixels Data](xref:view-neuropixels-data): shows how to use a ProbeScope to
+  visualize Neuropixels data, with the same features as the WaveformScope plus band filtering,
+  spike detection, and each electrode's spike rate shown on the probe.

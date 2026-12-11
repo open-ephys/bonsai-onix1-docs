@@ -102,4 +102,28 @@ For example, the MatVisualizer allows configuration of:
 > produces a sequence of compatible data. The visualizer window can be opened by
 > double-clicking the visualizer node instead of the preceding data node.
 
+## Use dedicated visualizer nodes
+
+Bonsai's default type visualizers work with any type of data, so they can't offer
+features specific to one kind of data, such as ephys or Neuropixels data. For
+this reason, Bonsai supports nodes that serve as dedicated visualizers for
+specific data. `OpenEphys.Onix1.Design` comes with the
+following dedicated visualizer nodes:
+
+- [WaveformScope](https://open-ephys.github.io/bonsai-ephysvisualization/articles/waveform-scope.html),
+  a generic node for viewing analog and ephys data.
+  ^^^
+  ![A WaveformScope showing 64 channels of ephys data](../../images/tutorials/view-ephys-data/waveform-scope-plain.png)
+  ^^^ A `WaveformScope` showing 64 channels of ephys data as traces. It shows data from any device.
+- [NeuropixelsV1ProbeScope and NeuropixelsV2ProbeScope](xref:view-neuropixels-data),
+  which are specific to Neuropixels probes and place a schematic of the probe
+  beside its waveforms.
+  ^^^
+  ![A NeuropixelsV2ProbeScope showing every channel as a heatmap, with the probe colored by spike rate](../../images/tutorials/view-neuropixels-data/hero.png)
+  ^^^ A `NeuropixelsV2ProbeScope` showing a Neuropixels probe's data as a heatmap. Unlike a `WaveformScope`, it shows where on the probe each channel records.
+
+To set up a `WaveformScope` for ONIX hardware, such as a headstage or the
+breakout board's analog inputs, see the
+[Viewing Ephys and Analog Data](xref:view-ephys-data) tutorial.
+
 Now that you can visualize data, the next step is to [save it](xref:save-data).

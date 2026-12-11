@@ -66,7 +66,8 @@ Analog input data is recorded from all analog IO channels, regardless of each ch
 <code>AnalogIO</code> setting. Because analog inputs and outputs share pins on the breakout board,
 this enables a loopback of signals from the analog output through the analog input so that a copy of
 the output signal being sent to external hardware can be saved automatically. The example workflow
-does exactly this on analog IO channel 0.
+does exactly this on analog IO channel 0. To watch the analog inputs live, see
+[Viewing Ephys and Analog Data](xref:view-ephys-data).
 
 :::workflow
 ![/workflows/hardware/breakout/analog-inputs.bonsai workflow](../../../workflows/hardware/breakout/analog-inputs.bonsai)

@@ -13,8 +13,8 @@ electrode depth.
 [!code-python[](../../../scripts/hardware/np1e/load-np1e.py)]
 
 > [!NOTE]
-> - To plot probeinterface data, [save the probe configuration file](xref:np1e_gui#save-probeinterface-file) 
->   into the same directory of your data.
+> - To plot probeinterface data, [save the probe's ProbeInterface file](xref:neuropixels-configuration#saving) 
+>   in the same directory as your data.
 > - This script will attempt to load entire files into arrays. For long recordings, data will need to
 >   be split into more manageable chunks by:
 >   - Modifying this script to partially load files

@@ -13,8 +13,8 @@ electrode depth.
 [!code-python[](../../../scripts/hardware/np2e/load-np2e.py)]
 
 > [!NOTE]
-> - To plot probeinterface data, [save the probe configuration file](xref:np2e_gui#save-probeinterface-file) 
->   into the same directory of your data.
+> - To plot probeinterface data, [save the probe's ProbeInterface file](xref:neuropixels-configuration#saving) 
+>   in the same directory as your data.
 > - By default, this script only populates plots for the Neuropixels 2.0 probe A and leaves plots
 >   for Neuropixels 2.0 probe B empty. If you are recording from both probes and want to plot probe
 >   B ephys and probe data, uncomment the relevant lines in the script.
