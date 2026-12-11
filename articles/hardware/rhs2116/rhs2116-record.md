@@ -5,21 +5,23 @@ title: Rhs2116 Recording
 
 The following excerpt from the HeadstageRhs2116 [example workflow](xref:rhs2116_workflow)
 demonstrates the Rhs2116 recording functionality by streaming and saving data
-from the Rhs2116 device.
+from the two Rhs2116 chips on the headstage.
 
 ::: workflow
 ![/workflows/hardware/rhs2116/rhs2116-record.bonsai workflow](../../../workflows/hardware/rhs2116/rhs2116-record.bonsai)
 :::
 
-The <xref:OpenEphys.Onix1.Rhs2116PairData> operator generates a sequence of
-[Rhs2116PairDataFrames](xref:OpenEphys.Onix1.Rhs2116DataFrame) using the following
-settings:
+The headstage has two 16-channel Rhs2116 chips. The FPGA samples them in sync, so the
+software treats them as a single 32-channel device, `Rhs2116Pair`. The
+<xref:OpenEphys.Onix1.Rhs2116PairData> operator generates a sequence of
+[Rhs2116PairDataFrames](xref:OpenEphys.Onix1.Rhs2116PairDataFrame), each holding samples from
+both chips, using the following settings:
 - The BufferSize property is set to 30. Each `Rhs2116PairDataFrame` will contain a
   [1 x 30 sample] Clock vector, a [32 channel x 30 sample] AmplifierData matrix,
   a [32 channel x 30 sample] DcData matrix, and [1 channel x 30 sample] recovery
   mask vector. This corresponds to 1 ms of data per data frame.
-- The DeviceName property is set to "HeadstageRhs2116/Rhs2116Pair". This links
-  `Rhs2116PairData` to the Rhs2116s on the Headstage Rhs2116.
+- The DeviceName property is set to "HeadstageRhs2116/Rhs2116Pair", which selects that
+  device.
 
 The <xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> operator saves each
 <xref:OpenEphys.Onix1.Rhs2116PairDataFrame>, including its Clock, AmplifierData, DCData, and

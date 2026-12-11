@@ -13,7 +13,7 @@ These are the devices available on the NeuropixelsV2e Headstage:
 - [Bno055](xref:np2e_bno055): 9-axis IMU for real-time, 3D orientation tracking sampled up to ~100 Hz for easy automated commutation with Open Ephys commutators.
 
 ^^^
-![Image of the NeuropixelsV2e Headstage with a Neuropixels 2.0 probe attached](../../../images/hardware/np2e/headstage-np2e.webp)
+![Image of the NeuropixelsV2e Headstage with a Neuropixels 2.0 probe attached](../../../images/hardware/np2e/headstage-np2e.webp){.center width=700px}
 ^^^ The NeuropixelsV2e Headstage with two quad-shank Neuropixels 2.0 probes attached.
 
 The following pages in the NeuropixelsV2e Headstage Guide provide an example workflow, a breakdown

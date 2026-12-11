@@ -13,7 +13,7 @@ These are the devices available on the UCLA Miniscope v4:
   orientation tracking updated at the same frame rate as the camera
 
 ^^^
-![Photo of the UCLA Miniscope v4](../../../images/hardware/ucla-miniscope-v4/ucla-miniscope-v4.webp){.center width=450px}
+![Photo of the UCLA Miniscope v4](../../../images/hardware/ucla-miniscope-v4/ucla-miniscope-v4.webp){.center width=350px}
 ^^^ The UCLA Miniscope v4.
 
 The following pages in the UCLA Miniscope v4 Guide provide an example workflow and a breakdown of

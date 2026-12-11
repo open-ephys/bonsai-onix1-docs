@@ -16,7 +16,7 @@ These are the devices available on the NeuropixelsV1e Headstage:
   commutators.
 
 ^^^
-![Image of the NeuropixelsV1e Headstage with a Neuropixels 1.0 probe attached](../../../images/hardware/np1e/headstage-np1e.webp)
+![Image of the NeuropixelsV1e Headstage with a Neuropixels 1.0 probe attached](../../../images/hardware/np1e/headstage-np1e.webp){.center width=600px}
 ^^^ The NeuropixelsV1e Headstage with a Neuropixels 1.0 probe attached.
 
 The following pages in the NeuropixelsV1e Headstage Guide provide an example
