@@ -23,9 +23,16 @@ the Headstage 64 example tutorial, it is configured to enable streaming of
 electrophysiology data from a Rhd2164 amplifier, orientation data from the
 on-board Bno055 IMU, and position data from the Ts4231. This is accomplished in
 the Headstage 64 example workflow by leaving all of the `ConfigureHeadstage64`
-properties set to their default values.
+properties set to their default values except the `Rhd2164` `DspCutoff`
+property, which is set to `Dsp146mHz`.
 
-You can modify the stimuli waveforms by double-clicking the
+The Rhd2164's internal electronics add a random DC offset to each channel after
+its analog gain and filtering stages. These offsets are not physiological. To
+remove them, the Rhd2164 applies a digital IIR high-pass filter to each channel
+after analog-to-digital conversion. Setting `DspCutoff` to `Dsp146mHz` enables
+this filter at its lowest cutoff frequency, 0.146 Hz.
+
+You can modify the stimulus waveforms by double-clicking the
 `ConfigureHeadstage64` node while the workflow is stopped.
 
 [!INCLUDE [timestamp-info](../../../includes/configuration-timestamp.md)]

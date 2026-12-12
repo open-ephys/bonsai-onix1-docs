@@ -1,6 +1,7 @@
 # Import necessary packages
 import os
 import numpy as np
+from datetime import datetime, timezone
 import pyarrow as pa
 import matplotlib.pyplot as plt
 
@@ -30,9 +31,13 @@ def time_slice(table, start_t, end_t):
 
 #%%  Load acquisition session data
 
+def to_utc(s):
+    return np.datetime64(datetime.fromisoformat(s).astimezone(timezone.utc).replace(tzinfo=None), 'us')
+
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
       'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt(os.path.join(data_directory, f'start-time_{suffix}.csv'), delimiter=',', dtype=dt, skip_header=1)
+meta = np.genfromtxt(os.path.join(data_directory, f'start-time_{suffix}.csv'), delimiter=',', dtype=dt, skip_header=1,
+                     converters={0: to_utc})
 print(f"Recording was started at {meta['time']} GMT")
 print(f'Acquisition clock rate was {meta["acq_clk_hz"] / 1e6 } MHz')
 

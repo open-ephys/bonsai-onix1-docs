@@ -66,8 +66,7 @@ Analog input data is recorded from all analog IO channels, regardless of each ch
 <code>AnalogIO</code> setting. Because analog inputs and outputs share pins on the breakout board,
 this enables a loopback of signals from the analog output through the analog input so that a copy of
 the output signal being sent to external hardware can be saved automatically. The example workflow
-does exactly this on analog IO channel 0. To watch the analog inputs live, see
-[Viewing Ephys and Analog Data](xref:view-ephys-data).
+does exactly this on analog IO channel 0.
 
 :::workflow
 ![/workflows/hardware/breakout/analog-inputs.bonsai workflow](../../../workflows/hardware/breakout/analog-inputs.bonsai)
@@ -93,8 +92,22 @@ The <xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> operator saves each
 includes the `Clock` and `AnalogData` members, which contain the
 <xref:OpenEphys.Onix1.ContextTask.AcquisitionClockHz>-based sample times and analog sample values,
 respectively. The `AnalogData` member is also selected by a
-[MemberSelector](xref:Bonsai.Expressions.MemberSelectorBuilder) operator so that it can be
-visualized.
+[MemberSelector](xref:Bonsai.Expressions.MemberSelectorBuilder) operator and passed to a
+`WaveformScope` node, which is a sink node designed specifically for visualizing ephys and analog
+data. In this case, it displays all 12 analog input channels while the workflow is running. Its
+properties are set to display the analog input samples in volts:
+- `SampleRate` is set to 100000, the rate at which each channel is sampled.
+- `Scale` is set to 1 and `Offset` is set to 0 because the `AnalogInput` operator's `DataType` is
+  set to `Volts`, so samples are already in volts.
+- `RangeAmplitude` is set to 20 to span the ±10 V input range.
+- `SaturationLow` and `SaturationHigh` are set to -9.9 and 9.9, just inside the input range, so
+  that the `WaveformScope` warns when a channel clips.
+- `HistorySize` is set to 138 MB, which holds about 30 s of 12 channels at 100 kHz.
+
+To learn more:
+
+- <xref:visualize-data> introduces the concept of visualizers more broadly.
+- <xref:view-ephys-data> explains how to use `WaveformScope` specifically.
 
 [!INCLUDE [data-writing](../../../includes/data-writing.md)]
 
