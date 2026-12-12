@@ -116,19 +116,29 @@ Loading in Python might look something like:
 
 ```python
 import numpy as np
+from datetime import datetime, timezone
+
+def to_utc(s):
+    return np.datetime64(datetime.fromisoformat(s).astimezone(timezone.utc).replace(tzinfo=None), 'us')
 
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
       'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1)
+meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1,
+                     converters={0: to_utc})
 
 dt = {'names': ('clock', 'bytes', 'percent'),
       'formats': ('u8', 'u4', 'f8')}
 memory_use = np.genfromtxt("memory-use_0.csv", delimiter=',', dtype=dt, skip_header=1)
 ```
 
-The `skip_header=1` parameter skips the first line of each csv file, which holds the column names
-because `IncludeHeader` is set to `true` on both `CsvWriter` operators in the
-workflow.
+The `skip_header=1` parameter skips the first line of each CSV file, which holds
+the column names because `IncludeHeader` is set to `true` on both `CsvWriter`
+operators in the workflow.
+
+`CsvWriter` writes each timestamp with its UTC offset, for example
+`2026-12-12T10:00:00.1234567-05:00`. NumPy's `datetime64` type cannot store an
+offset, so `to_utc` converts each timestamp to UTC as it is loaded. Parsing the
+seven fractional digits that `CsvWriter` writes requires Python 3.11 or later.
 
 CSV files are human-readable and can be opened in a text editor or spreadsheet
 software. However, converting values to text incurs CPU overhead and produces

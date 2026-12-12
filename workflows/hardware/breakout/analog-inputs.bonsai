@@ -29,8 +29,9 @@
         <ephysviz:SampleRate>100000</ephysviz:SampleRate>
         <ephysviz:Scale>1</ephysviz:Scale>
         <ephysviz:Offset>0</ephysviz:Offset>
-        <ephysviz:SaturationLow>-9.99</ephysviz:SaturationLow>
-        <ephysviz:SaturationHigh>9.99</ephysviz:SaturationHigh>
+        <ephysviz:SaturationLow>-9.9</ephysviz:SaturationLow>
+        <ephysviz:SaturationHigh>9.9</ephysviz:SaturationHigh>
+        <ephysviz:HistorySize>138</ephysviz:HistorySize>
       </Expression>
     </Nodes>
     <Edges>

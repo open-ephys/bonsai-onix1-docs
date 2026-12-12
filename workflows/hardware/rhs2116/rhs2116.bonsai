@@ -557,6 +557,7 @@
         <ephysviz:Offset>32768</ephysviz:Offset>
         <ephysviz:SaturationLow xsi:nil="true" />
         <ephysviz:SaturationHigh xsi:nil="true" />
+        <ephysviz:HistorySize>111</ephysviz:HistorySize>
       </Expression>
       <Expression xsi:type="MemberSelector">
         <Selector>DCData</Selector>
@@ -569,6 +570,7 @@
         <ephysviz:Offset>512</ephysviz:Offset>
         <ephysviz:SaturationLow xsi:nil="true" />
         <ephysviz:SaturationHigh xsi:nil="true" />
+        <ephysviz:HistorySize>111</ephysviz:HistorySize>
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="onix1:Rhs2116TriggerData">
