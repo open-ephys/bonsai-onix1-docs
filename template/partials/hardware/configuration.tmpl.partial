@@ -1,18 +1,21 @@
 <p>
   The following excerpt from the {{{hardware}}} <a class="xref"
   href="{{{oe.workflowHref}}}">
-  example workflow</a> demonstrates how to configure your {{{hardware}}} and Breakout Board
-  in Bonsai. This process comprises the following steps:
+  example workflow</a> demonstrates how to <a class="xref"
+  href="~/articles/getting-started/onix-configuration.html">configure</a> your {{{hardware}}}{{#oe.separateBreakoutBoard}} and
+  Breakout Board{{/oe.separateBreakoutBoard}} in Bonsai. This process comprises the following steps:
   <ul>
     <li>
       Create an ONIX acquisition context using <a class="xref"
       href="~/api/OpenEphys.Onix1.CreateContext.html">CreateContext</a>
     </li>
     <li>
-      Configure the {{{hardware}}} and the Breakout Board using <a class="xref"
-      href="~/api/OpenEphys.Onix1.{{{operator}}}.html">{{{operator}}}</a> and
-      <a class="xref" href="~/api/OpenEphys.Onix1.ConfigureBreakoutBoard.html">
+      Configure the {{{hardware}}}{{#oe.separateBreakoutBoard}} and the Breakout Board{{/oe.separateBreakoutBoard}}
+      using <a class="xref" href="~/api/OpenEphys.Onix1.{{{operator}}}.html">{{{operator}}}</a>
+      {{#oe.separateBreakoutBoard}}
+      and <a class="xref" href="~/api/OpenEphys.Onix1.ConfigureBreakoutBoard.html">
       ConfigureBreakoutBoard</a>
+      {{/oe.separateBreakoutBoard}}
     </li>
     <li>
       Start acquisition using <a class="xref"
@@ -24,16 +27,6 @@
 
 <div class="workflow">
   <p><img src="~/workflows/{{{oe.path}}}.bonsai" alt="~/workflows/{{{oe.path}}}.bonsai workflow"></p>
-</div>
-
-<div class="NOTE alert alert-info">
-    <h5>NOTE</h5>
-    <p>
-        To learn more about the top-level configuration motif in every workflow involving ONIX
-        hardware, visit the <a class="xref"
-        href="~/articles/getting-started/onix-configuration.html">Configuration Chain
-        Tutorial</a>.
-    </p>
 </div>
 
 <h2>Creating an Acquisition Context</h2>

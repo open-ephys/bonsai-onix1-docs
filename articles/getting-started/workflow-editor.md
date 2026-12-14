@@ -54,6 +54,18 @@ options to place a `CreateContext` operator in the workflow:
    the clipboard. Navigate back to Bonsai, and paste the copied workflow into the active editor.
    Pasting can be done via <kbd>Ctrl + V</kbd>, or right-clicking in the editor and choosing **Paste**.
 
+### Selecting a Member of an Operator's Output
+
+Many operators output objects with several members, such as a data frame's `Clock` and its data. A
+[MemberSelector](xref:Bonsai.Expressions.MemberSelectorBuilder) operator passes on a single member.
+The easiest way to add one is to right-click the node and hover over **Output** in the context menu
+to examine the output type. Clicking one of its members adds a `MemberSelector` for that member,
+connected to the node.
+
+^^^
+![Add a MemberSelector](../../images/bonsai-editor-add-member-selector.gif){width=600px}
+^^^ Adding a `MemberSelector` from the **Output** option of a node's context menu.
+
 ## Editing Connections
 
 The table below provides information on how to add connections between operators, remove

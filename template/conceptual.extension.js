@@ -10,7 +10,8 @@ exports.preTransform = function (model) {
     {
       "path": model._key.split(".").slice(null,-1).join().split("/").slice(1).join("/"),
       "hardwareDirectory": hardwareDirectory,
-      "workflowHref": "~/articles/hardware/" + hardwareDirectory + "/workflow.html"
+      "workflowHref": "~/articles/hardware/" + hardwareDirectory + "/workflow.html",
+      "separateBreakoutBoard": model.operator !== "ConfigureBreakoutBoard"
     };
   return model;
 }

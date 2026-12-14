@@ -33,8 +33,6 @@ and `Buttons` members, which contain the
 <xref:OpenEphys.Onix1.ContextTask.AcquisitionClockHz>-based sample times,
 digital port status, and buttons' status, respectively.
 
-[!INCLUDE [data-writing](../../../includes/data-writing.md)]
-
 The `DigitalInputs` and `Buttons` members are also each selected by a
 [MemberSelector](xref:Bonsai.Expressions.MemberSelectorBuilder) operator so that
 digital data can be processed downstream. The selected `DigitalInputs` and

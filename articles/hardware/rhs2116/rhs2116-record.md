@@ -27,8 +27,6 @@ The <xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> operator saves each
 <xref:OpenEphys.Onix1.Rhs2116PairDataFrame>, including its Clock, AmplifierData, DCData, and
 RecoveryMask members, to a file with the following format: `rhs2116pair_<filecount>.arrow`.
 
-[!INCLUDE [data-writing](../../../includes/data-writing.md)]
-
 The AmplifierData and DCData members are each selected by a
 [MemberSelector](xref:Bonsai.Expressions.MemberSelectorBuilder) operator and passed to a
 `WaveformScope` node, which displays all 32 channels while the workflow is running. Both have
@@ -43,6 +41,8 @@ signal:
 
 [Data Visualization](xref:visualize-data#use-dedicated-visualizer-nodes) introduces this node, and
 [Viewing Ephys and Analog Data](xref:view-ephys-data) explains how to use it.
+
+[!INCLUDE [visualizer-package](../../../includes/visualizer-package.md)]
 
 > [!TIP]
 > For more details about configuring the Rhs2116 and its data, read the

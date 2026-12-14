@@ -35,9 +35,13 @@ properties settings:
 The <xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> operator saves each `NeuropixelsV2DataFrame` to a file with
 the following format: `np2-a_<filecount>.arrow` (or `np2-b_<filecount>.arrow` for the second chain). Channels are saved in channel number order (i.e., from 0 to 383).
 
-[!INCLUDE [data-writing](../../../includes/data-writing.md)]
-
 The `NeuropixelsV2ProbeScope` node displays the probe's data beside a schematic of the probe while the workflow is
 running. Its `DeviceName` property is left empty because it uses the device of the `NeuropixelsV2eData` operator
 connected to it. [Data Visualization](xref:visualize-data#use-dedicated-visualizer-nodes) introduces this node, and
-[Viewing Ephys and Analog Data](xref:view-ephys-data) explains how to use it.
+[Viewing Neuropixels Data](xref:view-neuropixels-data) explains how to use it.
+
+^^^
+![A NeuropixelsV2ProbeScope showing every channel as a heatmap, with the probe colored by spike rate](../../../images/tutorials/view-neuropixels-data/hero.png)
+^^^ A `NeuropixelsV2ProbeScope` showing the spike band of a recording from mouse hippocampus as a heatmap, with threshold crossings detected and each electrode on the probe colored by its channel's spike rate. Data from [DANDI:001470](https://dandiarchive.org/dandiset/001470/draft) (Mohapatra, Leaman, Janssen, Baker, and van der Meer, CC BY 4.0).
+
+[!INCLUDE [visualizer-package](../../../includes/visualizer-package.md)]

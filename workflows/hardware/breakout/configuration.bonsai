@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<WorkflowBuilder Version="2.9.0"
+<WorkflowBuilder Version="2.9.3"
                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                  xmlns:onix1="clr-namespace:OpenEphys.Onix1;assembly=OpenEphys.Onix1"
                  xmlns:rx="clr-namespace:Bonsai.Reactive;assembly=Bonsai.Core"
@@ -20,7 +20,7 @@
           <onix1:Heartbeat>
             <onix1:DeviceName>BreakoutBoard/PersistentHeartbeat</onix1:DeviceName>
             <onix1:DeviceAddress>0</onix1:DeviceAddress>
-            <onix1:BeatsPerSecond>100</onix1:BeatsPerSecond>
+            <onix1:BeatsPerSecond>1000</onix1:BeatsPerSecond>
           </onix1:Heartbeat>
           <onix1:AnalogIO>
             <onix1:DeviceName>BreakoutBoard/AnalogIO</onix1:DeviceName>
@@ -39,17 +39,17 @@
             <onix1:InputRange10>TenVolts</onix1:InputRange10>
             <onix1:InputRange11>TenVolts</onix1:InputRange11>
             <onix1:Direction0>Output</onix1:Direction0>
-            <onix1:Direction1>Input</onix1:Direction1>
-            <onix1:Direction2>Input</onix1:Direction2>
-            <onix1:Direction3>Input</onix1:Direction3>
-            <onix1:Direction4>Input</onix1:Direction4>
-            <onix1:Direction5>Input</onix1:Direction5>
-            <onix1:Direction6>Input</onix1:Direction6>
-            <onix1:Direction7>Input</onix1:Direction7>
-            <onix1:Direction8>Input</onix1:Direction8>
-            <onix1:Direction9>Input</onix1:Direction9>
-            <onix1:Direction10>Input</onix1:Direction10>
-            <onix1:Direction11>Input</onix1:Direction11>
+            <onix1:Direction1>Output</onix1:Direction1>
+            <onix1:Direction2>Output</onix1:Direction2>
+            <onix1:Direction3>Output</onix1:Direction3>
+            <onix1:Direction4>Output</onix1:Direction4>
+            <onix1:Direction5>Output</onix1:Direction5>
+            <onix1:Direction6>Output</onix1:Direction6>
+            <onix1:Direction7>Output</onix1:Direction7>
+            <onix1:Direction8>Output</onix1:Direction8>
+            <onix1:Direction9>Output</onix1:Direction9>
+            <onix1:Direction10>Output</onix1:Direction10>
+            <onix1:Direction11>Output</onix1:Direction11>
           </onix1:AnalogIO>
           <onix1:DigitalIO>
             <onix1:DeviceName>BreakoutBoard/DigitalIO</onix1:DeviceName>
@@ -97,12 +97,20 @@
         <io:IncludeHeader>true</io:IncludeHeader>
         <io:Selector>Timestamp,Value.AcquisitionClockHz,Value.BlockReadSize,Value.BlockWriteSize</io:Selector>
       </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Value.AcquisitionClockHz</Selector>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>AcquisitionClockHz</Name>
+      </Expression>
     </Nodes>
     <Edges>
       <Edge From="0" To="1" Label="Source1" />
       <Edge From="1" To="2" Label="Source1" />
       <Edge From="1" To="3" Label="Source1" />
       <Edge From="3" To="4" Label="Source1" />
+      <Edge From="4" To="5" Label="Source1" />
+      <Edge From="5" To="6" Label="Source1" />
     </Edges>
   </Workflow>
 </WorkflowBuilder>

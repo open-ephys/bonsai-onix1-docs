@@ -1,65 +1,145 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<WorkflowBuilder Version="2.9.0"
+<WorkflowBuilder Version="2.9.3"
                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                 xmlns:rx="clr-namespace:Bonsai.Reactive;assembly=Bonsai.Core"
-                 xmlns:dsp="clr-namespace:Bonsai.Dsp;assembly=Bonsai.Dsp"
                  xmlns:onix1="clr-namespace:OpenEphys.Onix1;assembly=OpenEphys.Onix1"
+                 xmlns:rx="clr-namespace:Bonsai.Reactive;assembly=Bonsai.Core"
+                 xmlns:scr="clr-namespace:Bonsai.Scripting.Expressions;assembly=Bonsai.Scripting.Expressions"
+                 xmlns:dsp="clr-namespace:Bonsai.Dsp;assembly=Bonsai.Dsp"
                  xmlns="https://bonsai-rx.org/2018/workflow">
   <Workflow>
     <Nodes>
-      <Expression xsi:type="GroupWorkflow">
-        <Name>Ramp Generator</Name>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>AcquisitionClockHz</Name>
+      </Expression>
+      <Expression xsi:type="rx:SelectMany">
+        <Name>Analog Output</Name>
         <Workflow>
           <Nodes>
             <Expression xsi:type="Combinator">
-              <Combinator xsi:type="rx:Timer">
-                <rx:DueTime>PT0S</rx:DueTime>
-                <rx:Period>PT0.01S</rx:Period>
+              <Combinator xsi:type="onix1:HeartbeatData">
+                <onix1:DeviceName>BreakoutBoard/PersistentHeartbeat</onix1:DeviceName>
               </Combinator>
+            </Expression>
+            <Expression xsi:type="WorkflowInput">
+              <Name>Source1</Name>
             </Expression>
             <Expression xsi:type="Combinator">
-              <Combinator xsi:type="FloatProperty">
-                <Value>0.2</Value>
-              </Combinator>
+              <Combinator xsi:type="rx:WithLatestFrom" />
             </Expression>
-            <Expression xsi:type="rx:Accumulate" />
-            <Expression xsi:type="Mod">
-              <Operand xsi:type="FloatProperty">
-                <Value>20</Value>
-              </Operand>
+            <Expression xsi:type="scr:ExpressionTransform">
+              <scr:Name>Time (s)</scr:Name>
+              <scr:Expression>Convert.ToDouble(it.Item1.Clock) / it.Item2</scr:Expression>
             </Expression>
-            <Expression xsi:type="Add">
-              <Operand xsi:type="FloatProperty">
-                <Value>-10</Value>
-              </Operand>
+            <Expression xsi:type="GroupWorkflow">
+              <Name>Signal Generator</Name>
+              <Workflow>
+                <Nodes>
+                  <Expression xsi:type="WorkflowInput">
+                    <Name>Source1</Name>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>Ch0 Sine 1 Hz</scr:Name>
+                    <scr:Expression>Convert.ToSingle(5.0 * Math.Sin(2 * Math.PI * 1 * it))</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>Ch1 Square 1 Hz</scr:Name>
+                    <scr:Expression>Convert.ToSingle(5.0 * Math.Sign(Math.Sin(2 * Math.PI * 1 * it)))</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>Ch2 Triangular 1 Hz</scr:Name>
+                    <scr:Expression>Convert.ToSingle(10.0 / Math.PI * Math.Asin(Math.Sin(2 * Math.PI * 1 * it)))</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>Ch3 Sawtooth 1 Hz</scr:Name>
+                    <scr:Expression>Convert.ToSingle(10.0 * (1 * it - Math.Floor(1 * it + 0.5)))</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>Ch4 Sine 2 Hz</scr:Name>
+                    <scr:Expression>Convert.ToSingle(5.0 * Math.Sin(2 * Math.PI * 2 * it))</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>Ch5 Square 2 Hz</scr:Name>
+                    <scr:Expression>Convert.ToSingle(5.0 * Math.Sign(Math.Sin(2 * Math.PI * 2 * it)))</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>Ch6 Triangular 2 Hz</scr:Name>
+                    <scr:Expression>Convert.ToSingle(10.0 / Math.PI * Math.Asin(Math.Sin(2 * Math.PI * 2 * it)))</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>Ch7 Sawtooth 2 Hz</scr:Name>
+                    <scr:Expression>Convert.ToSingle(10.0 * (2 * it - Math.Floor(2 * it + 0.5)))</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>Ch8 Sine 5 Hz</scr:Name>
+                    <scr:Expression>Convert.ToSingle(5.0 * Math.Sin(2 * Math.PI * 5 * it))</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>Ch9 Square 5 Hz</scr:Name>
+                    <scr:Expression>Convert.ToSingle(5.0 * Math.Sign(Math.Sin(2 * Math.PI * 5 * it)))</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>Ch10 Triangular 5 Hz</scr:Name>
+                    <scr:Expression>Convert.ToSingle(10.0 / Math.PI * Math.Asin(Math.Sin(2 * Math.PI * 5 * it)))</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>Ch11 Sawtooth 5 Hz</scr:Name>
+                    <scr:Expression>Convert.ToSingle(10.0 * (5 * it - Math.Floor(5 * it + 0.5)))</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="rx:Zip" />
+                  </Expression>
+                  <Expression xsi:type="dsp:ConvertToArray">
+                    <dsp:Depth xsi:nil="true" />
+                  </Expression>
+                  <Expression xsi:type="WorkflowOutput" />
+                </Nodes>
+                <Edges>
+                  <Edge From="0" To="1" Label="Source1" />
+                  <Edge From="0" To="2" Label="Source1" />
+                  <Edge From="0" To="3" Label="Source1" />
+                  <Edge From="0" To="4" Label="Source1" />
+                  <Edge From="0" To="5" Label="Source1" />
+                  <Edge From="0" To="6" Label="Source1" />
+                  <Edge From="0" To="7" Label="Source1" />
+                  <Edge From="0" To="8" Label="Source1" />
+                  <Edge From="0" To="9" Label="Source1" />
+                  <Edge From="0" To="10" Label="Source1" />
+                  <Edge From="0" To="11" Label="Source1" />
+                  <Edge From="0" To="12" Label="Source1" />
+                  <Edge From="1" To="13" Label="Source1" />
+                  <Edge From="2" To="13" Label="Source2" />
+                  <Edge From="3" To="13" Label="Source3" />
+                  <Edge From="4" To="13" Label="Source4" />
+                  <Edge From="5" To="13" Label="Source5" />
+                  <Edge From="6" To="13" Label="Source6" />
+                  <Edge From="7" To="13" Label="Source7" />
+                  <Edge From="8" To="13" Label="Source8" />
+                  <Edge From="9" To="13" Label="Source9" />
+                  <Edge From="10" To="13" Label="Source10" />
+                  <Edge From="11" To="13" Label="Source11" />
+                  <Edge From="12" To="13" Label="Source12" />
+                  <Edge From="13" To="14" Label="Source1" />
+                  <Edge From="14" To="15" Label="Source1" />
+                </Edges>
+              </Workflow>
             </Expression>
             <Expression xsi:type="Combinator">
-              <Combinator xsi:type="rx:BufferCount">
-                <rx:Count>12</rx:Count>
-                <rx:Skip>1</rx:Skip>
+              <Combinator xsi:type="onix1:AnalogOutput">
+                <onix1:DeviceName>BreakoutBoard/AnalogIO</onix1:DeviceName>
+                <onix1:DataType>Volts</onix1:DataType>
               </Combinator>
-            </Expression>
-            <Expression xsi:type="dsp:ConvertToArray">
-              <dsp:Depth xsi:nil="true" />
             </Expression>
             <Expression xsi:type="WorkflowOutput" />
           </Nodes>
           <Edges>
-            <Edge From="0" To="1" Label="Source1" />
-            <Edge From="1" To="2" Label="Source1" />
+            <Edge From="0" To="2" Label="Source1" />
+            <Edge From="1" To="2" Label="Source2" />
             <Edge From="2" To="3" Label="Source1" />
             <Edge From="3" To="4" Label="Source1" />
             <Edge From="4" To="5" Label="Source1" />
             <Edge From="5" To="6" Label="Source1" />
-            <Edge From="6" To="7" Label="Source1" />
           </Edges>
         </Workflow>
-      </Expression>
-      <Expression xsi:type="Combinator">
-        <Combinator xsi:type="onix1:AnalogOutput">
-          <onix1:DeviceName>BreakoutBoard/AnalogIO</onix1:DeviceName>
-          <onix1:DataType>Volts</onix1:DataType>
-        </Combinator>
       </Expression>
     </Nodes>
     <Edges>
