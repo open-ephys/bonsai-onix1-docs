@@ -23,7 +23,7 @@ can also be
 to be sampled at regular intervals. The digital input ports on the Breakout
 Board use 3.3V logic levels but are also 5V tolerant. In the Breakout
 Board example workflow, the `DigitalInput`'s `DeviceName` property is set to
-"BreakoutBoard/DigitalInput". This links the `DigitalInput` operator to the
+"BreakoutBoard/DigitalIO". This links the `DigitalInput` operator to the
 corresponding configuration operator.
 
 The <xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> operator saves each
@@ -40,8 +40,8 @@ digital data can be processed downstream. The selected `DigitalInputs` and
 <xref:OpenEphys.Onix1.DigitalPortState> and
 <xref:OpenEphys.Onix1.BreakoutButtonState>, respectively. Enumerators assign
 names to values. When `DigitalPortState` or `BreakoutButtonState` is connected
-to a `HasFlags` operator, these names appear in the `HasFlags`'s `Value`
+to a `HasFlag` operator, these names appear in the `HasFlag`'s `Value`
 property's dropdown menu. In this case, the values that these names represent
 correspond to bit positions of the breakout board's digital ports. In this
-workflow, the top `HasFlags` operator checks if `Pin0` is `True`, and the bottom
-`HasFlags` operator checks if `Triangle` or `X` are `True`.
+workflow, the top `HasFlag` operator checks if `Pin0` is `True`, and the bottom
+`HasFlag` operator checks if `Triangle` or `X` are `True`.

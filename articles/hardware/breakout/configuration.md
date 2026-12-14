@@ -44,7 +44,7 @@ breakout board example workflow:
 - The `BreakoutBoard`'s `Heartbeat BeatsPerSecond` property is set to 1000. The heartbeat paces the
   [analog outputs](xref:breakout_analog-io#analog-outputs).
 - The `BreakoutBoard`'s `MemoryMonitor Enable` property is set to `True`.
-- The `BreakoutBoard`'s `OutputClock Gate` property is set to `True`.
+- The `BreakoutBoard`'s `ClockOutput ClockGate` property is set to `True`.
 
 [!INCLUDE [timestamp-info](../../../includes/configuration-timestamp.md)]
 

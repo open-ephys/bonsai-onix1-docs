@@ -166,51 +166,51 @@
                   </Expression>
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Name>Ch0 Sine 1 Hz</scr:Name>
-                    <scr:Expression>Convert.ToSingle(10.0 * Math.Sin(2 * Math.PI * 1 * it))</scr:Expression>
+                    <scr:Expression>Convert.ToSingle(5.0 * Math.Sin(2 * Math.PI * 1 * it))</scr:Expression>
                   </Expression>
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Name>Ch1 Square 1 Hz</scr:Name>
-                    <scr:Expression>Convert.ToSingle(10.0 * Math.Sign(Math.Sin(2 * Math.PI * 1 * it)))</scr:Expression>
+                    <scr:Expression>Convert.ToSingle(5.0 * Math.Sign(Math.Sin(2 * Math.PI * 1 * it)))</scr:Expression>
                   </Expression>
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Name>Ch2 Triangular 1 Hz</scr:Name>
-                    <scr:Expression>Convert.ToSingle(20.0 / Math.PI * Math.Asin(Math.Sin(2 * Math.PI * 1 * it)))</scr:Expression>
+                    <scr:Expression>Convert.ToSingle(10.0 / Math.PI * Math.Asin(Math.Sin(2 * Math.PI * 1 * it)))</scr:Expression>
                   </Expression>
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Name>Ch3 Sawtooth 1 Hz</scr:Name>
-                    <scr:Expression>Convert.ToSingle(20.0 * (1 * it - Math.Floor(1 * it + 0.5)))</scr:Expression>
+                    <scr:Expression>Convert.ToSingle(10.0 * (1 * it - Math.Floor(1 * it + 0.5)))</scr:Expression>
                   </Expression>
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Name>Ch4 Sine 2 Hz</scr:Name>
-                    <scr:Expression>Convert.ToSingle(10.0 * Math.Sin(2 * Math.PI * 2 * it))</scr:Expression>
+                    <scr:Expression>Convert.ToSingle(5.0 * Math.Sin(2 * Math.PI * 2 * it))</scr:Expression>
                   </Expression>
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Name>Ch5 Square 2 Hz</scr:Name>
-                    <scr:Expression>Convert.ToSingle(10.0 * Math.Sign(Math.Sin(2 * Math.PI * 2 * it)))</scr:Expression>
+                    <scr:Expression>Convert.ToSingle(5.0 * Math.Sign(Math.Sin(2 * Math.PI * 2 * it)))</scr:Expression>
                   </Expression>
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Name>Ch6 Triangular 2 Hz</scr:Name>
-                    <scr:Expression>Convert.ToSingle(20.0 / Math.PI * Math.Asin(Math.Sin(2 * Math.PI * 2 * it)))</scr:Expression>
+                    <scr:Expression>Convert.ToSingle(10.0 / Math.PI * Math.Asin(Math.Sin(2 * Math.PI * 2 * it)))</scr:Expression>
                   </Expression>
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Name>Ch7 Sawtooth 2 Hz</scr:Name>
-                    <scr:Expression>Convert.ToSingle(20.0 * (2 * it - Math.Floor(2 * it + 0.5)))</scr:Expression>
+                    <scr:Expression>Convert.ToSingle(10.0 * (2 * it - Math.Floor(2 * it + 0.5)))</scr:Expression>
                   </Expression>
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Name>Ch8 Sine 5 Hz</scr:Name>
-                    <scr:Expression>Convert.ToSingle(10.0 * Math.Sin(2 * Math.PI * 5 * it))</scr:Expression>
+                    <scr:Expression>Convert.ToSingle(5.0 * Math.Sin(2 * Math.PI * 5 * it))</scr:Expression>
                   </Expression>
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Name>Ch9 Square 5 Hz</scr:Name>
-                    <scr:Expression>Convert.ToSingle(10.0 * Math.Sign(Math.Sin(2 * Math.PI * 5 * it)))</scr:Expression>
+                    <scr:Expression>Convert.ToSingle(5.0 * Math.Sign(Math.Sin(2 * Math.PI * 5 * it)))</scr:Expression>
                   </Expression>
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Name>Ch10 Triangular 5 Hz</scr:Name>
-                    <scr:Expression>Convert.ToSingle(20.0 / Math.PI * Math.Asin(Math.Sin(2 * Math.PI * 5 * it)))</scr:Expression>
+                    <scr:Expression>Convert.ToSingle(10.0 / Math.PI * Math.Asin(Math.Sin(2 * Math.PI * 5 * it)))</scr:Expression>
                   </Expression>
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Name>Ch11 Sawtooth 5 Hz</scr:Name>
-                    <scr:Expression>Convert.ToSingle(20.0 * (5 * it - Math.Floor(5 * it + 0.5)))</scr:Expression>
+                    <scr:Expression>Convert.ToSingle(10.0 * (5 * it - Math.Floor(5 * it + 0.5)))</scr:Expression>
                   </Expression>
                   <Expression xsi:type="Combinator">
                     <Combinator xsi:type="rx:Zip" />
