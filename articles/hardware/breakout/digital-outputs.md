@@ -1,6 +1,6 @@
 ---
 uid: breakout_digital-outputs
-title: Breakout Board Digital Outputs
+title: Digital Outputs
 hardware: true
 device: digital outputs
 videoCaption: This visualizes digital output data using Bonsai visualizers. The "Accumulate" window

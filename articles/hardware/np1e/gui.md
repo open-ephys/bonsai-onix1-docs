@@ -1,6 +1,6 @@
 ---
 uid: np1e_gui
-title: NeuropixelsV1e Probe Configuration
+title: Probe Configuration
 ---
 
 ^^^

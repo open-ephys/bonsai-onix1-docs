@@ -1,6 +1,6 @@
 ---
 uid: rhs2116_workflow
-title: Headstage Rhs2116 Example Workflow
+title: Example Workflow
 ---
 
 The example workflow below can be copy/pasted into the Bonsai editor using the

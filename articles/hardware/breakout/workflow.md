@@ -1,6 +1,6 @@
 ---
 uid: breakout_workflow
-title: Breakout Board Example Workflow
+title: Example Workflow
 ---
 
 In the following example workflow, we will explore all of the breakout board's

@@ -1,6 +1,6 @@
 ---
 uid: np1e_np1
-title: NeuropixelsV1e Headstage Neuropixels 1.0 Probe
+title: Neuropixels 1.0 Data
 hardware: NeuropixelsV1e Headstage
 ---
 

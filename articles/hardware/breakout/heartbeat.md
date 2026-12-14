@@ -1,6 +1,6 @@
 ---
 uid: breakout_heartbeat
-title: Breakout Board Heartbeat
+title: Heartbeat
 hardware: true
 device: heartbeat
 ---
@@ -26,7 +26,7 @@ how to observe the heartbeat.
 The <xref:OpenEphys.Onix1.HeartbeatData> operator generates a sequence of
 [HeartbeatDataFrames](xref:OpenEphys.Onix1.HeartbeatDataFrame). `HeartbeatData`
 emits `HeartbeatDataFrames` at a regular interval defined during
-<xref:breakout_configuration> using the
+[Breakout Board configuration](xref:breakout_configuration) using the
 <xref:OpenEphys.Onix1.ConfigureBreakoutBoard>'s `Heartbeat BeatsPerSecond`
 property (in our case 1000 Hz; the minimum allowable frequency is 100 Hz). The
 `HeartbeatData`'s `DeviceName` property is set to "BreakoutBoard/PersistentHeartbeat".

@@ -1,6 +1,6 @@
 ---
 uid: np2e_np2
-title: NeuropixelsV2e Headstage Neuropixels 2.0 Probe(s)
+title: Neuropixels 2.0 Data
 hardware: NeuropixelsV2e Headstage
 ---
 

@@ -1,6 +1,6 @@
 ---
 uid: breakout_digital-inputs
-title: Breakout Board Digital Inputs
+title: Digital Inputs
 hardware: true
 device: digital inputs
 videoCaption: This visualizes digital input data using Bonsai visualizers. The "Buttons" window shows which buttons are being pressed. The "HasFlags" window shows whether or not certain button are being pressed (in the case of the breakout board example workflow, "Triangle" or "X"). These visualizers correspond to actual button presses which are demonstrated by the bottom-right breakout board inset.

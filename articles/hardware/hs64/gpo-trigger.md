@@ -1,6 +1,6 @@
 ---
 uid: hs64_gpo-trigger
-title: Headstage 64 GPO Trigger
+title: GPO Trigger
 ---
 
 The following excerpt from the Headstage 64 [example

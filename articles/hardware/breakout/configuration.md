@@ -1,6 +1,6 @@
 ---
 uid: breakout_configuration
-title: Breakout Board Configuration
+title: Configuration
 configuration: true
 hardware: Breakout Board
 operator: ConfigureBreakoutBoard

@@ -1,6 +1,6 @@
 ---
 uid: rhs2116_stimulate
-title: Rhs2116 Stimulating
+title: Rhs2116 Stimulation
 ---
 
 The following excerpt from the HeadstageRhs2116 [example workflow](xref:rhs2116_workflow) demonstrates the Rhs2116

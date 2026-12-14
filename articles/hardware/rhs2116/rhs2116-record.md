@@ -1,6 +1,6 @@
 ---
 uid: rhs2116_record
-title: Rhs2116 Recording
+title: Rhs2116 Electrophysiology Data
 ---
 
 The following excerpt from the HeadstageRhs2116 [example workflow](xref:rhs2116_workflow)

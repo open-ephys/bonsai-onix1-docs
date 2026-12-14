@@ -107,7 +107,7 @@ workflow does and how it works in the following pages.
 ## Accessing Configuration GUIs
 
 Some operators, specifically many of the `Configure*` operators can have a GUI 
-(e.g. <xref:np2e_gui>) attached to the operator that allows for easy
+(e.g. the [NeuropixelsV2e probe configuration](xref:np2e_gui) GUI) attached to the operator that allows for easy
 manipulation of **Configuration** properties in a graphical environment. These
 GUIs can be accessed by double-clicking on an operator when the workflow is not
 running. If there is a GUI assigned to it, then it will be opened up in a new,

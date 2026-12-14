@@ -1,6 +1,6 @@
 ---
 uid: rhs2116_port-status
-title: Headstage Rhs2116 Port Status
+title: Port Status
 hardware: Headstage Rhs2116
 portStatus: true
 configureHardwareOperator: ConfigureHeadstageRhs2116

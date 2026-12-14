@@ -1,6 +1,6 @@
 ---
 uid: breakout_analog-io
-title: Breakout Board Analog IO
+title: Analog IO
 device: analog io
 ---
 
@@ -25,7 +25,7 @@ replaced by any computation Bonsai can perform, including computations that resp
 
 The breakout board's [heartbeat](xref:breakout_heartbeat) is a convenient source of update events. It
 produces frames at the rate set by the `ConfigureBreakoutBoard`'s `Heartbeat BeatsPerSecond` property,
-1000 per second in the example workflow (see <xref:breakout_configuration>). Each frame carries a
+1000 per second in the example workflow (see [Breakout Board configuration](xref:breakout_configuration)). Each frame carries a
 `Clock` member, the acquisition clock counter value at which it was produced, so every update knows
 the exact hardware time. Computing the outputs from this time makes them a function of acquisition
 time:
@@ -44,7 +44,7 @@ values (see <xref:tune-readsize>).
 Converting `Clock` to seconds requires the acquisition clock rate,
 <xref:OpenEphys.Onix1.ContextTask.AcquisitionClockHz>, which the example workflow stores in a
 [BehaviorSubject](xref:Bonsai.Reactive.BehaviorSubject) named `AcquisitionClockHz` (see
-<xref:breakout_configuration>). A [SubscribeSubject](xref:Bonsai.Expressions.SubscribeSubject) operator
+[Breakout Board configuration](xref:breakout_configuration)). A [SubscribeSubject](xref:Bonsai.Expressions.SubscribeSubject) operator
 passes the rate to the `Analog Output` group, a [SelectMany](xref:Bonsai.Reactive.SelectMany) operator
 that starts the operators inside it when the rate arrives. Examine its internals by pressing
 <kbd>Ctrl</kbd> + <kbd>Enter</kbd> when the node is selected:
@@ -74,7 +74,7 @@ In the example workflow:
   single-precision floating point values in volts. With `DataType` set to "S16", `AnalogOutput` instead
   expects signed 16-bit DAC codes.
 
-All 12 analog IO channels are configured as outputs (see <xref:breakout_configuration>); a channel
+All 12 analog IO channels are configured as outputs (see [Breakout Board configuration](xref:breakout_configuration)); a channel
 configured as an input ignores the values sent to it. The `Signal Generator` is a
 [GroupWorkflow](https://bonsai-rx.org/docs/articles/editor.html#workflow). Examine its internals in the
 same way:

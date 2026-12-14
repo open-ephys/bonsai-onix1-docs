@@ -1,6 +1,6 @@
 ---
 uid: breakout_harp-sync
-title: Breakout Board Harp Sync
+title: HARP Sync
 hardware: true
 device: harp sync
 ---

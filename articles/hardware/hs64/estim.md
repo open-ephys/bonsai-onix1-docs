@@ -1,6 +1,6 @@
 ---
 uid: hs64_estim
-title: Headstage 64 Electrical Stimulation
+title: Electrical Stimulation
 ---
 
 The following excerpt from the Headstage 64 [example

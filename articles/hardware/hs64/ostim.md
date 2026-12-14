@@ -1,6 +1,6 @@
 ---
 uid: hs64_ostim
-title: Headstage 64 Optical Stimulation
+title: Optical Stimulation
 ---
 
 The following excerpt from the Headstage64 [example
