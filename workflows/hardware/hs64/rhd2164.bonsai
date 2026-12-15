@@ -28,6 +28,7 @@
         <ephysviz:Offset>32768</ephysviz:Offset>
         <ephysviz:SaturationLow xsi:nil="true" />
         <ephysviz:SaturationHigh xsi:nil="true" />
+        <ephysviz:HistorySize>220</ephysviz:HistorySize>
       </Expression>
     </Nodes>
     <Edges>

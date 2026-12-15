@@ -32,8 +32,9 @@ RecoveryMask members, to a file with the following format: `rhs2116pair_<filecou
 The AmplifierData and DCData members are each selected by a
 [MemberSelector](xref:Bonsai.Expressions.MemberSelectorBuilder) operator and passed to a
 `WaveformScope` node, which displays all 32 channels while the workflow is running. Both have
-`SampleRate` set to 30193, the rate at which each channel is sampled. The other properties are set
-for each signal:
+`SampleRate` set to 30193, the rate at which each channel is sampled, and `HistorySize` set to
+111 MB, which holds about 30 s of 32 channels at that rate. The other properties are set for each
+signal:
 - AmplifierData: `Offset` is set to 32768 and `Scale` to 0.195, so that each displayed value is
   (sample - 32768) × 0.195 µV. `Timebase` is set to 0.1 s.
 - DCData: `Offset` is set to 512 and `Scale` to -19.23, so that each displayed value is

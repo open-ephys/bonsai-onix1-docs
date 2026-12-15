@@ -249,7 +249,7 @@ This section shows how to plot data saved from a
 <xref:OpenEphys.Onix1.MemoryMonitorData> operator. The MemoryMonitor schema
 contains columns including `Clock`, `PercentUsed`, and `BytesUsed`. The `Clock`
 column records the acquisition clock counter value and must be divided by the
-acquisition clock rate convert its value to seconds.
+acquisition clock rate to convert its value to seconds.
 
 ### Reading the acquisition clock rate
 
@@ -259,12 +259,22 @@ file each time it runs. Load it with NumPy before plotting:
 
 ```python
 import numpy as np
+from datetime import datetime, timezone
+
+def to_utc(s):
+    return np.datetime64(datetime.fromisoformat(s).astimezone(timezone.utc).replace(tzinfo=None), 'us')
 
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
       'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1)
+meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1,
+                     converters={0: to_utc})
 acq_clk_hz = meta['acq_clk_hz']
 ```
+
+The `time` column holds the time the workflow started, written with its UTC
+offset. NumPy's `datetime64` type cannot store an offset, so `to_utc` converts
+the time to UTC as it is loaded. Parsing the seven fractional digits that
+`CsvWriter` writes requires Python 3.11 or later.
 
 ### Plotting directly from a PyArrow table
 
@@ -278,12 +288,17 @@ NumPy array.
 ```python
 import pyarrow as pa
 import numpy as np
+from datetime import datetime, timezone
 import matplotlib.pyplot as plt
 from load_arrow import load_arrow_file
 
+def to_utc(s):
+    return np.datetime64(datetime.fromisoformat(s).astimezone(timezone.utc).replace(tzinfo=None), 'us')
+
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
       'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1)
+meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1,
+                     converters={0: to_utc})
 acq_clk_hz = meta['acq_clk_hz']
 
 table = load_arrow_file("memory-monitor_0.arrow")
@@ -306,13 +321,18 @@ more concise. The pandas workflow for the memory monitor data looks like this:
 
 ```python
 import numpy as np
+from datetime import datetime, timezone
 import pandas as pd
 import matplotlib.pyplot as plt
 from load_arrow import load_arrow_file
 
+def to_utc(s):
+    return np.datetime64(datetime.fromisoformat(s).astimezone(timezone.utc).replace(tzinfo=None), 'us')
+
 dt = {'names': ('time', 'acq_clk_hz', 'block_read_sz', 'block_write_sz'),
       'formats': ('datetime64[us]', 'u4', 'u4', 'u4')}
-meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1)
+meta = np.genfromtxt("start-time_0.csv", delimiter=',', dtype=dt, skip_header=1,
+                     converters={0: to_utc})
 acq_clk_hz = meta['acq_clk_hz']
 
 table = load_arrow_file("memory-monitor_0.arrow")
