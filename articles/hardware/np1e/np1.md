@@ -34,5 +34,3 @@ The `NeuropixelsV1ProbeScope` node displays the probe's data beside a schematic 
 running. Its `DeviceName` property is left empty because it uses the device of the `NeuropixelsV1eData` operator
 connected to it. [Data Visualization](xref:visualize-data#use-dedicated-visualizer-nodes) introduces this node, and
 [Viewing Neuropixels Data](xref:view-neuropixels-data) explains how to use it.
-
-[!INCLUDE [visualizer-package](../../../includes/visualizer-package.md)]

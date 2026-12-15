@@ -26,7 +26,7 @@ headstage's amplifier channels and the [breakout board's analog inputs](xref:bre
 
 A WaveformScope takes a matrix with a row for each channel and a column for each sample, which is
 how OpenEphys.Onix1 organizes its ephys and analog data.
-[Select the member](xref:visualize-data#select-data-members) of the data frame that holds the
+[Select the member](xref:workflow-editor#selecting-members-of-an-operators-output) of the data frame that holds the
 data: `AmplifierData` from the <xref:OpenEphys.Onix1.Rhd2000DataFrame> of an
 <xref:OpenEphys.Onix1.Rhd2164Data> node, or `AnalogData` from the
 <xref:OpenEphys.Onix1.AnalogInputDataFrame> of an <xref:OpenEphys.Onix1.AnalogInput> node.

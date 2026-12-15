@@ -42,8 +42,6 @@ signal:
 [Data Visualization](xref:visualize-data#use-dedicated-visualizer-nodes) introduces this node, and
 [Viewing Ephys and Analog Data](xref:view-ephys-data) explains how to use it.
 
-[!INCLUDE [visualizer-package](../../../includes/visualizer-package.md)]
-
 > [!TIP]
 > For more details about configuring the Rhs2116 and its data, read the
 > [datasheet](https://intantech.com/files/Intan_RHS2116_datasheet.pdf).

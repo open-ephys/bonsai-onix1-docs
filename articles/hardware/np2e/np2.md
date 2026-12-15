@@ -43,5 +43,3 @@ connected to it. [Data Visualization](xref:visualize-data#use-dedicated-visualiz
 ^^^
 ![A NeuropixelsV2ProbeScope showing every channel as a heatmap, with the probe colored by spike rate](../../../images/tutorials/view-neuropixels-data/hero.png)
 ^^^ A `NeuropixelsV2ProbeScope` showing the spike band of a recording from mouse hippocampus as a heatmap, with threshold crossings detected and each electrode on the probe colored by its channel's spike rate. Data from [DANDI:001470](https://dandiarchive.org/dandiset/001470/draft) (Mohapatra, Leaman, Janssen, Baker, and van der Meer, CC BY 4.0).
-
-[!INCLUDE [visualizer-package](../../../includes/visualizer-package.md)]

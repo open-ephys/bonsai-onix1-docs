@@ -56,7 +56,7 @@ say what type it is or how it is shaped.
   extra library.
 
 To save part of an ONIX data frame with `MatrixWriter`, [select the
-member](xref:visualize-data#select-data-members) to save and connect a
+member](xref:workflow-editor#selecting-members-of-an-operators-output) to save and connect a
 `MatrixWriter` to each one:
 
 ::: workflow

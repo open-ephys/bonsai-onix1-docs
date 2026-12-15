@@ -10,31 +10,12 @@ Double-click any node while the workflow is running to open its visualizer.
 
 ## Select data member(s)
 
-Some data types, such as [ONIX data frames](xref:data-elements), are composed of
-multiple grouped data elements. It's often useful to be able to select certain
-data features from composed types either for downstream processing or
-visualization. To select data members in the Bonsai Editor:
-
-1. Right-click the node.
-1. Hover the cursor over the "Output" option that appears in the context menu.
-1. Click the inner data member you would like to select.
-
-Under the hood, this action produces a
-<xref:Bonsai.Expressions.MemberSelectorBuilder> operator that selects a single
-member from the output of any operator in the editor.
-
-^^^
-<video controls>
-  <source src="../../images/select-member.mp4" type="video/mp4">
-</video>
-^^^ Selecting a member of an operator's output from the "Output" option of its context menu, which adds a `MemberSelector` operator.
-
-> [!NOTE]
-> Member selection is useful when an operator's output type doesn't have type
-> visualizers that allow users to inspect the data in a meaningful capacity.
-> This is often the case for [data source operators](xref:datasource) which
-> produce [data frames](xref:data-elements) that typically contain multiple
-> different data features.
+Some data types, such as the [data frames](xref:data-elements) produced by
+[data source operators](xref:datasource), are composed of multiple grouped data
+elements, and often have no type visualizer that shows their data in a
+meaningful way. To visualize one of these elements, first [select that
+member](xref:workflow-editor#selecting-members-of-an-operators-output) of the
+operator's output with a `MemberSelector` operator.
 
 ## Select visualizers
 

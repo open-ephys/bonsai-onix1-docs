@@ -100,8 +100,6 @@ in `Convert.ToSingle` so that every channel produces a single-precision floating
 into a list in channel order, and the <xref:Bonsai.Dsp.ConvertToArray> operator converts the list into
 the 12-element array that `AnalogOutput` expects.
 
-[!INCLUDE [expression-scripting-package](../../../includes/expression-scripting-package.md)]
-
 > [!Tip]
 > To see how the `Signal Generator` works, double-click each node while the workflow is running to
 > visualize the data flowing through it. Press <kbd>F1</kbd> with a node selected to open its
@@ -162,5 +160,3 @@ To learn more:
 
 - <xref:visualize-data> introduces the concept of visualizers more broadly.
 - <xref:view-ephys-data> explains how to use `WaveformScope` specifically.
-
-[!INCLUDE [visualizer-package](../../../includes/visualizer-package.md)]

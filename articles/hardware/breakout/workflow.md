@@ -18,6 +18,4 @@ using the clipboard icon in the top right. This workflow:
 ![/workflows/hardware/breakout/breakout.bonsai workflow](../../../workflows/hardware/breakout/breakout.bonsai)
 :::
 
-[!INCLUDE [expression-scripting-package](../../../includes/expression-scripting-package.md)]
-
 [!INCLUDE [data-writing](../../../includes/data-writing.md)]
