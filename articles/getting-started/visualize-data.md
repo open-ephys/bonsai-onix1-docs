@@ -29,7 +29,7 @@ Select the visualizer you would like to use for visualizing data:
 <video controls>
     <source src="../../images/set-visualizer.mp4" type="video/mp4">
 </video>
-^^^ Choosing a visualizer for an operator from the "Select Visualizer" option of its context menu.
+^^^ Choosing a visualizer for an operator from the "Select Visualizer" option of its context menu. A blue circle marks a right click and a yellow circle marks a left click.
 
 At this point, the visualizer should open when the workflow is started.
 
@@ -53,8 +53,8 @@ At this point, the visualizer should open when the workflow is started.
 ## Configure visualizers
 
 Some visualizers, in particular those that involve plots, allow additional
-configuration. Right-click the visualizer window to gain access to configuration
-options.
+configuration. Use the toolbar along the bottom of the visualizer window to gain
+access to configuration options.
 
 For example, the MatVisualizer allows configuration of:
 
@@ -74,7 +74,7 @@ For example, the MatVisualizer allows configuration of:
 <video controls>
   <source src="../../images/visualize-data.mp4" type="video/mp4">
 </video>
-^^^ Configuring a MatVisualizer from the options that appear when the visualizer window is right-clicked.
+^^^ Starting the workflow to open a MatVisualizer, then configuring it from the toolbar along the bottom of its window. A blue circle marks a right click and a yellow circle marks a left click.
 
 > [!TIP]
 > For other data visualization options, additional visualizers are available as
@@ -102,6 +102,15 @@ following dedicated visualizer nodes:
   ^^^
   ![A NeuropixelsV2ProbeScope showing every channel as a heatmap, with the probe colored by spike rate](../../images/tutorials/view-neuropixels-data/hero.png)
   ^^^ A `NeuropixelsV2ProbeScope` showing a Neuropixels probe's data as a heatmap. Unlike a `WaveformScope`, it shows where on the probe each channel records.
+
+To use a dedicated visualizer, add its node after the node producing the data,
+and set its properties. 
+
+^^^
+<video controls>
+  <source src="../../images/dedicated-visualizer.mp4" type="video/mp4">
+</video>
+^^^ Starting from where the previous video left off: adding a `WaveformScope` after a `MemberSelector` that selects `AnalogData`, setting its `SampleRate`, starting the workflow, and double-clicking the node to open its visualizer. A yellow circle marks a left click.
 
 To set up a `WaveformScope` for ONIX hardware, such as a headstage or the
 breakout board's analog inputs, see the

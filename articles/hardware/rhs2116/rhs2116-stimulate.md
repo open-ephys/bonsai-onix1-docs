@@ -47,7 +47,7 @@ spikes to every input, each through a 100 kΩ resistor that stands in for an ext
 electrode, and each channel receives a biphasic pulse of 10 µA and 100 µs per phase, 100 ms after
 the previous channel.
 
-The `DCData` member records the electrode voltage. During the pulse, channel 10 swings to about
+The [DCData](xref:OpenEphys.Onix1.Rhs2116PairDataFrame.DCData) member records the electrode voltage. During the pulse, channel 10 swings to about
 +0.94 V in the anodic phase and −0.9 V in the cathodic phase, close to the 1 V expected from 10 µA
 through 100 kΩ.
 
@@ -55,7 +55,7 @@ through 100 kΩ.
 ![The DCData of channel 10 during a biphasic pulse, positive for 100 µs and then negative for 100 µs](../../../images/hardware/rhs2116/10uA-100k-100usec-per-phase_ch10_dc.png)
 ^^^ The `DCData` of channel 10 during its pulse, anodic phase first.
 
-The `AmplifierData` member shows the artifact the pulse leaves. In the screenshots below, cursor C1
+The [AmplifierData](xref:OpenEphys.Onix1.Rhs2116PairDataFrame.AmplifierData) member shows the artifact the pulse leaves. In the screenshots below, cursor C1
 marks the pulse on channel 10 and cursor C0 marks a spike from the test signal 1.32 ms later. The
 pulse drives channel 10 off the display, and the spike is recorded on top of its recovering
 baseline. Channel 0 records the same spike but shows no artifact.

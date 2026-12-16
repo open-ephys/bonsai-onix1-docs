@@ -68,7 +68,7 @@ a tuple.
 <video controls>
   <source src="../../images/select-member.mp4" type="video/mp4">
 </video>
-^^^ Selecting a member of an operator's output from the **Output** option of its context menu, which adds a `MemberSelector` operator.
+^^^ Selecting a member of an operator's output from the **Output** option of its context menu, which adds a `MemberSelector` operator. A blue circle marks a right click and a yellow circle marks a left click.
 
 ## Editing Connections
 

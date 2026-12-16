@@ -17,8 +17,9 @@ software treats them as a single 32-channel device, `Rhs2116Pair`. The
 [Rhs2116PairDataFrames](xref:OpenEphys.Onix1.Rhs2116PairDataFrame), each holding samples from
 both chips, using the following settings:
 - The BufferSize property is set to 30. Each `Rhs2116PairDataFrame` will contain a
-  [1 x 30 sample] Clock vector, a [32 channel x 30 sample] AmplifierData matrix,
-  a [32 channel x 30 sample] DcData matrix, and [1 channel x 30 sample] recovery
+  [1 x 30 sample] Clock vector, a [32 channel x 30 sample]
+  [AmplifierData](xref:OpenEphys.Onix1.Rhs2116PairDataFrame.AmplifierData) matrix,
+  a [32 channel x 30 sample] [DCData](xref:OpenEphys.Onix1.Rhs2116PairDataFrame.DCData) matrix, and [1 channel x 30 sample] recovery
   mask vector. This corresponds to 1 ms of data per data frame.
 - The DeviceName property is set to "HeadstageRhs2116/Rhs2116Pair", which selects that
   device.
