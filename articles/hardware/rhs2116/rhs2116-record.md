@@ -39,6 +39,19 @@ signal:
   (sample - 512) × -19.23 mV. `RangeAmplitude` is set to 2500 mV and `Timebase` to 10 s, to follow
   the slow electrode voltages.
 
+The screenshots below were taken with a test signal generator playing recorded spikes to every
+input, each through a 100 kΩ resistor that stands in for an extracellular electrode. Meanwhile, the
+[stimulus sequence](xref:rhs2116_stimulate) delivered a biphasic pulse of 10 µA and 100 µs per
+phase to each channel in turn, 100 ms apart.
+
+^^^
+![The AmplifierData WaveformScope showing spikes on all 32 channels, with a stimulus artifact that moves from channel 0 to channel 31](../../../images/hardware/rhs2116/10uA-100k-100usec-per-phase_amplifier-data.png)
+^^^ The AmplifierData `WaveformScope`, with `Timebase` set to 5 s. Each pulse leaves an artifact on the stimulated channel and its neighbors.
+
+^^^
+![The DCData WaveformScope showing a brief pulse on each of the 32 channels in turn](../../../images/hardware/rhs2116/10uA-100k-100usec-per-phase_dc.png)
+^^^ The DCData `WaveformScope`, with `Timebase` set to 5 s. Each channel's electrode voltage jumps briefly when that channel is stimulated.
+
 [Data Visualization](xref:visualize-data#use-dedicated-visualizer-nodes) introduces this node, and
 [Viewing Ephys and Analog Data](xref:view-ephys-data) explains how to use it.
 

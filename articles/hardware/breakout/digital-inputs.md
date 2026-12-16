@@ -16,7 +16,7 @@ functionality by responding to button presses and saves digital inputs data.
 The <xref:OpenEphys.Onix1.DigitalInput> operator generates a sequence of
 [DigitalInputDataFrames](xref:OpenEphys.Onix1.DigitalInputDataFrame). In this workflow, digital inputs
 are configured to be asynchronous. This means that although the digital inputs
-are sampled in hardware at 4 Mhz, data frames are only emitted when the port
+are sampled in hardware at 4 MHz, data frames are only emitted when the port
 status changes (i.e., when a pin, button, or switch is toggled). Digital inputs
 can also be
 [configured](xref:OpenEphys.Onix1.ConfigureBreakoutBoard#OpenEphys_Onix1_ConfigureBreakoutBoard_DigitalIO)
