@@ -1,6 +1,6 @@
 ---
 uid: np2e_configuration
-title: NeuropixelsV2e Headstage Configuration
+title: Configuration
 hardware: NeuropixelsV2e Headstage
 configuration: true
 operator: ConfigureHeadstageNeuropixelsV2e
@@ -27,6 +27,6 @@ Default values for the headstage are:
 > [!IMPORTANT] 
 > The workflow will not run unless gain calibration and ProbeInterface files are provided for
 > enabled probes. Choose them, and the electrodes to record from, in the headstage's configuration
-> GUI. See <xref:np2e_gui>.
+> GUI. See [NeuropixelsV2e probe configuration](xref:np2e_gui).
 
 [!INCLUDE [timestamp-info](../../../includes/configuration-timestamp.md)]

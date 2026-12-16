@@ -1,6 +1,6 @@
 ---
 uid: ucla-miniscope-v4_camera
-title: UCLA Miniscope v4 Camera Data
+title: Camera Data
 ---
 
 The following excerpt from the UCLA Miniscope v4 [example workflow](xref:ucla-miniscope-v4_workflow) demonstrates the UCLA

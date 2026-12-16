@@ -1,6 +1,6 @@
 ---
 uid: np2e_port-status
-title: NeuropixelsV2e Headstage Port Status
+title: Port Status
 hardware: NeuropixelsV2e Headstage
 portStatus: true
 configureHardwareOperator: ConfigureHeadstageNeuropixelsV2e

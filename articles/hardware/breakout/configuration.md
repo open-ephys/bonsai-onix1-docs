@@ -1,6 +1,6 @@
 ---
 uid: breakout_configuration
-title: Breakout Board Configuration
+title: Configuration
 configuration: true
 hardware: Breakout Board
 operator: ConfigureBreakoutBoard
@@ -40,8 +40,17 @@ demonstrates how properties were edited for the example workflow:
 Namely, the following properties were changed from their default values in the
 breakout board example workflow:
 
-- The `BreakoutBoard`'s `AnalogIO Direction0` property is set to `Output`.
+- The `BreakoutBoard`'s `AnalogIO Direction0` through `Direction11` properties are set to `Output`.
+- The `BreakoutBoard`'s `Heartbeat BeatsPerSecond` property is set to 1000. The heartbeat paces the
+  [analog outputs](xref:breakout_analog-io#analog-outputs).
 - The `BreakoutBoard`'s `MemoryMonitor Enable` property is set to `True`.
-- The `BreakoutBoard`'s `OutputClock Gate` property is set to `True`.
+- The `BreakoutBoard`'s `ClockOutput ClockGate` property is set to `True`.
 
 [!INCLUDE [timestamp-info](../../../includes/configuration-timestamp.md)]
+
+After the start time is saved, a [MemberSelector](xref:Bonsai.Expressions.MemberSelectorBuilder)
+operator selects <xref:OpenEphys.Onix1.ContextTask.AcquisitionClockHz> and passes it to a
+[BehaviorSubject](xref:Bonsai.Reactive.BehaviorSubject) named `AcquisitionClockHz`, which stores it. The
+[analog outputs](xref:breakout_analog-io#analog-outputs) use it to convert clock counter values to
+seconds. This branch is connected after the `StartAcquisition` branch, so it receives the
+`ContextTask` after acquisition has started.

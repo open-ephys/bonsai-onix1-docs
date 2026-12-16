@@ -54,6 +54,22 @@ options to place a `CreateContext` operator in the workflow:
    the clipboard. Navigate back to Bonsai, and paste the copied workflow into the active editor.
    Pasting can be done via <kbd>Ctrl + V</kbd>, or right-clicking in the editor and choosing **Paste**.
 
+### Selecting Members of an Operator's Output
+
+Many operators output objects with several members, such as a data frame's `Clock` and its data. A
+[MemberSelector](xref:Bonsai.Expressions.MemberSelectorBuilder) operator selects one or more of
+these members and passes them on. The easiest way to add one is to right-click the node and hover
+over **Output** in the context menu to examine the output type. Clicking one of its members adds a
+`MemberSelector` for that member, connected to the node. To select several members, list them,
+separated by commas, in its `Selector` property. The `MemberSelector` then outputs them together as
+a tuple.
+
+^^^
+<video controls>
+  <source src="../../images/select-member.mp4" type="video/mp4">
+</video>
+^^^ Selecting a member of an operator's output from the **Output** option of its context menu, which adds a `MemberSelector` operator. A blue circle marks a right click and a yellow circle marks a left click.
+
 ## Editing Connections
 
 The table below provides information on how to add connections between operators, remove
@@ -95,7 +111,7 @@ workflow does and how it works in the following pages.
 ## Accessing Configuration GUIs
 
 Some operators, specifically many of the `Configure*` operators can have a GUI 
-(e.g. <xref:np2e_gui>) attached to the operator that allows for easy
+(e.g. the [NeuropixelsV2e probe configuration](xref:np2e_gui) GUI) attached to the operator that allows for easy
 manipulation of **Configuration** properties in a graphical environment. These
 GUIs can be accessed by double-clicking on an operator when the workflow is not
 running. If there is a GUI assigned to it, then it will be opened up in a new,

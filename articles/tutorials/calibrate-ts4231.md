@@ -36,7 +36,8 @@ coordinates measured by the TS4231 device to the user-defined coordinate system.
    Open Bonsai and paste this workflow by clicking the Bonsai workflow editor
    pane and pressing <kbd>Ctrl+V</kbd>.
 
-   Visit the <xref:hs64_workflow> and <xref:hs64_ts4231> pages to develop a
+   Visit the [Headstage 64 example workflow](xref:hs64_workflow) and
+   [Headstage 64 position data](xref:hs64_ts4231) pages to develop a
    foundation on how to use Bonsai to acquire data from an ONIX headstage that
    has a TS4231 device.
 1. Before beginning the calibration process, confirm that the lighthouse

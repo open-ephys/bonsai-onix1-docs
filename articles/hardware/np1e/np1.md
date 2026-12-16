@@ -1,6 +1,6 @@
 ---
 uid: np1e_np1
-title: NeuropixelsV1e Headstage Neuropixels 1.0 Probe
+title: Neuropixels 1.0 Data
 hardware: NeuropixelsV1e Headstage
 ---
 
@@ -30,9 +30,7 @@ The <xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> operator saves each `
 its `Clock`, `SpikeData`, and `LfpData` members, to a file with the following format: `np1_<filecount>.arrow`. Channels
 are saved in channel number order (i.e., from 0 to 383).
 
-[!INCLUDE [data-writing](../../../includes/data-writing.md)]
-
 The `NeuropixelsV1ProbeScope` node displays the probe's data beside a schematic of the probe while the workflow is
 running. Its `DeviceName` property is left empty because it uses the device of the `NeuropixelsV1eData` operator
 connected to it. [Data Visualization](xref:visualize-data#use-dedicated-visualizer-nodes) introduces this node, and
-[Viewing Ephys and Analog Data](xref:view-ephys-data) explains how to use it.
+[Viewing Neuropixels Data](xref:view-neuropixels-data) explains how to use it.

@@ -1,6 +1,6 @@
 ---
 uid: ucla-miniscope-v4_configuration
-title: UCLA Miniscope v4 Configuration
+title: Configuration
 hardware: UCLA Miniscope v4
 configuration: true
 operator: ConfigureUclaMiniscopeV4

@@ -1,6 +1,6 @@
 ---
 uid: hs64_workflow
-title: Headstage 64 Example Workflow
+title: Example Workflow
 ---
 
 The example workflow below can be copy/pasted into the Bonsai editor using the clipboard icon in the top right. This workflow:

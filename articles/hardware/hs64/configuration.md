@@ -1,6 +1,6 @@
 ---
 uid: hs64_configuration
-title: Headstage 64 Configuration
+title: Configuration
 hardware: Headstage 64
 configuration: true
 operator: ConfigureHeadstage64

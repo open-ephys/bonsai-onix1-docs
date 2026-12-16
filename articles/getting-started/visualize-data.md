@@ -10,31 +10,12 @@ Double-click any node while the workflow is running to open its visualizer.
 
 ## Select data member(s)
 
-Some data types, such as [ONIX data frames](xref:data-elements), are composed of
-multiple grouped data elements. It's often useful to be able to select certain
-data features from composed types either for downstream processing or
-visualization. To select data members in the Bonsai Editor:
-
-1. Right-click the node.
-1. Hover the cursor over the "Output" option that appears in the context menu.
-1. Click the inner data member you would like to select.
-
-Under the hood, this action produces a
-<xref:Bonsai.Expressions.MemberSelectorBuilder> operator that selects a single
-member from the output of any operator in the editor.
-
-^^^
-<video controls>
-  <source src="../../images/select-member.mp4" type="video/mp4">
-</video>
-^^^ Selecting a member of an operator's output from the "Output" option of its context menu, which adds a `MemberSelector` operator.
-
-> [!NOTE]
-> Member selection is useful when an operator's output type doesn't have type
-> visualizers that allow users to inspect the data in a meaningful capacity.
-> This is often the case for [data source operators](xref:datasource) which
-> produce [data frames](xref:data-elements) that typically contain multiple
-> different data features.
+Some data types, such as the [data frames](xref:data-elements) produced by
+[data source operators](xref:datasource), are composed of multiple grouped data
+elements, and often have no type visualizer that shows their data in a
+meaningful way. To visualize one of these elements, first [select that
+member](xref:workflow-editor#selecting-members-of-an-operators-output) of the
+operator's output with a `MemberSelector` operator.
 
 ## Select visualizers
 
@@ -48,7 +29,7 @@ Select the visualizer you would like to use for visualizing data:
 <video controls>
     <source src="../../images/set-visualizer.mp4" type="video/mp4">
 </video>
-^^^ Choosing a visualizer for an operator from the "Select Visualizer" option of its context menu.
+^^^ Choosing a visualizer for an operator from the "Select Visualizer" option of its context menu. A blue circle marks a right click and a yellow circle marks a left click.
 
 At this point, the visualizer should open when the workflow is started.
 
@@ -72,8 +53,8 @@ At this point, the visualizer should open when the workflow is started.
 ## Configure visualizers
 
 Some visualizers, in particular those that involve plots, allow additional
-configuration. Right-click the visualizer window to gain access to configuration
-options.
+configuration. Use the toolbar along the bottom of the visualizer window to gain
+access to configuration options.
 
 For example, the MatVisualizer allows configuration of:
 
@@ -93,7 +74,7 @@ For example, the MatVisualizer allows configuration of:
 <video controls>
   <source src="../../images/visualize-data.mp4" type="video/mp4">
 </video>
-^^^ Configuring a MatVisualizer from the options that appear when the visualizer window is right-clicked.
+^^^ Starting the workflow to open a MatVisualizer, then configuring it from the toolbar along the bottom of its window. A blue circle marks a right click and a yellow circle marks a left click.
 
 > [!TIP]
 > For other data visualization options, additional visualizers are available as
@@ -121,6 +102,15 @@ following dedicated visualizer nodes:
   ^^^
   ![A NeuropixelsV2ProbeScope showing every channel as a heatmap, with the probe colored by spike rate](../../images/tutorials/view-neuropixels-data/hero.png)
   ^^^ A `NeuropixelsV2ProbeScope` showing a Neuropixels probe's data as a heatmap. Unlike a `WaveformScope`, it shows where on the probe each channel records.
+
+To use a dedicated visualizer, add its node after the node producing the data,
+and set its properties. 
+
+^^^
+<video controls>
+  <source src="../../images/dedicated-visualizer.mp4" type="video/mp4">
+</video>
+^^^ Starting from where the previous video left off: adding a `WaveformScope` after a `MemberSelector` that selects `AnalogData`, setting its `SampleRate`, starting the workflow, and double-clicking the node to open its visualizer. A yellow circle marks a left click.
 
 To set up a `WaveformScope` for ONIX hardware, such as a headstage or the
 breakout board's analog inputs, see the

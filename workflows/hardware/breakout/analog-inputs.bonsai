@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<WorkflowBuilder Version="2.9.0"
+<WorkflowBuilder Version="2.9.3"
                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                  xmlns:onix1="clr-namespace:OpenEphys.Onix1;assembly=OpenEphys.Onix1"
                  xmlns:p1="clr-namespace:OpenEphys.Onix1.DataFrameWriter;assembly=OpenEphys.Onix1"
@@ -25,12 +25,14 @@
         <Selector>AnalogData</Selector>
       </Expression>
       <Expression xsi:type="ephysviz:WaveformScope">
-        <ephysviz:RangeAmplitude>20</ephysviz:RangeAmplitude>
+        <ephysviz:Timebase>10</ephysviz:Timebase>
+        <ephysviz:RangeAmplitude>25</ephysviz:RangeAmplitude>
+        <ephysviz:RangeHeatmap>10</ephysviz:RangeHeatmap>
+        <ephysviz:FitChannels>true</ephysviz:FitChannels>
+        <ephysviz:Palette>Glasbey</ephysviz:Palette>
         <ephysviz:SampleRate>100000</ephysviz:SampleRate>
-        <ephysviz:Scale>1</ephysviz:Scale>
-        <ephysviz:Offset>0</ephysviz:Offset>
-        <ephysviz:SaturationLow>-9.9</ephysviz:SaturationLow>
-        <ephysviz:SaturationHigh>9.9</ephysviz:SaturationHigh>
+        <ephysviz:SaturationLow xsi:nil="true" />
+        <ephysviz:SaturationHigh xsi:nil="true" />
         <ephysviz:HistorySize>138</ephysviz:HistorySize>
       </Expression>
     </Nodes>

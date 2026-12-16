@@ -1,6 +1,6 @@
 ---
 uid: np1e_workflow
-title: NeuropixelsV1e Headstage Example Workflow
+title: Example Workflow
 ---
 
 The example workflow below can be copy/pasted into the Bonsai editor using the

@@ -1,6 +1,6 @@
 ---
 uid: rhs2116_configuration
-title: Headstage Rhs2116 Configuration
+title: Configuration
 hardware: Headstage Rhs2116
 configuration: true
 operator: ConfigureHeadstageRhs2116

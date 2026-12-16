@@ -1,6 +1,6 @@
 ---
 uid: breakout_clock-output
-title: Breakout Board Clock Output
+title: Clock Output
 hardware: true
 device: clock output
 ---

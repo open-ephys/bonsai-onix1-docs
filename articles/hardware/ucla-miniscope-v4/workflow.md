@@ -1,6 +1,6 @@
 ---
 uid: ucla-miniscope-v4_workflow
-title: UCLA Miniscope v4 Example Workflow
+title: Example Workflow
 ---
 
 The example workflow below can be copy/pasted into the Bonsai editor using the

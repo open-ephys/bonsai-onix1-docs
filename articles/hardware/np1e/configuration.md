@@ -1,6 +1,6 @@
 ---
 uid: np1e_configuration
-title: NeuropixelsV1e Headstage Configuration
+title: Configuration
 hardware: NeuropixelsV1e Headstage
 configuration: true
 operator: ConfigureHeadstageNeuropixelsV1e
@@ -22,6 +22,6 @@ Default values for the headstage are:
 > [!IMPORTANT]
 > The workflow will not run unless gain calibration, ADC calibration, and ProbeInterface files are
 > provided. Choose them, and the electrodes to record from, in the headstage's configuration GUI.
-> See <xref:np1e_gui>.
+> See [NeuropixelsV1e probe configuration](xref:np1e_gui).
 
 [!INCLUDE [timestamp-info](../../../includes/configuration-timestamp.md)]

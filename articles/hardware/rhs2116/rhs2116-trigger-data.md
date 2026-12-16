@@ -28,4 +28,3 @@ The <xref:OpenEphys.Onix1.DataFrameWriter.DataFrameWriter> operator writes each
 - **Origin**: specifies whether the stimulus was triggered by writing to a register, setting a local
   GPIO pin, or via an external synchronization source
   
-[!INCLUDE [data-writing](../../../includes/data-writing.md)]
